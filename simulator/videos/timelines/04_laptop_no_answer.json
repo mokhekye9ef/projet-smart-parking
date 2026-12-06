@@ -5,19 +5,24 @@
   "title": "Plate unreadable / laptop not answering"
  },
  "constants": {
-  "CAR_CM": 10,
+  "ENTRY_CM": 15,
+  "EXIT_CM": 6,
   "SPOT_CM": 8,
-  "P3_CAR_MV": 1400,
+  "P3_CAR_MV": 1800,
   "FC51_CAR_LEVEL": 0,
   "GATE_CLOSED": 0,
   "GATE_OPEN": 90,
   "BUZZ_MS": 3000,
   "PLATE_WAIT_MS": 8000,
   "REFUSED_SHOW_MS": 6000,
-  "CLEAR_MS": 2000,
+  "CLEAR_MS": 6000,
   "RESERVE_MS": 30000,
   "RESET_WAIT_MS": 3000,
-  "BLINK_MS": 400
+  "BLINK_MS": 400,
+  "NOTICE_MS": 4000,
+  "ALERT_BEEP_MS": 400,
+  "TWIN_EVERY_MS": 2000,
+  "MAX_CHECKS": 2
  },
  "loopMs": 100,
  "setupMs": 1800,
@@ -160,11 +165,11 @@
    "millis": 0,
    "type": "lcd",
    "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l2": "Places libres: 3",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -208,7 +213,51 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 1800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -251,7 +300,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -294,7 +343,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "CHECKING",
     "entryGate": 0,
@@ -418,10 +467,230 @@
    }
   },
   {
+   "t": 3217,
+   "millis": 3200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 000 000 1111 Lecture plaque|Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5200,
+   "millis": 5200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 000 000 1111 Lecture plaque|Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
    "t": 6200,
    "millis": 6200,
    "type": "buzzer",
    "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 8200,
+   "millis": 8200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10217,
+   "millis": 10200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez...",
    "snapshot": {
     "lcd": [
      "Lecture plaque",
@@ -548,6 +817,94 @@
    }
   },
   {
+   "t": 11217,
+   "millis": 11200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 000 000 1111 Plaque illisible|Veuillez partir",
+   "snapshot": {
+    "lcd": [
+     "Plaque illisible",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 000 000 1111 Plaque illisible|Veuillez partir",
+   "snapshot": {
+    "lcd": [
+     "Plaque illisible",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
    "t": 14617,
    "millis": 14600,
    "type": "state",
@@ -595,11 +952,143 @@
    "millis": 14600,
    "type": "lcd",
    "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l2": "Places libres: 3",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 14617,
+   "millis": 14600,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16617,
+   "millis": 16600,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 18617,
+   "millis": 18600,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -642,7 +1131,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -684,7 +1173,51 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 20600,
+   "millis": 20600,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -727,9 +1260,69 @@
    "line": "Parking ready"
   },
   {
+   "t": 1800,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
    "t": 3217,
    "dir": "out",
    "line": "PLATE_REQ 1"
+  },
+  {
+   "t": 3217,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 000 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 5200,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 000 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 6200,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 8200,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 10217,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 0 1 0 000 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 11217,
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 000 000 1111 Plaque illisible|Veuillez partir"
+  },
+  {
+   "t": 13217,
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 000 000 1111 Plaque illisible|Veuillez partir"
+  },
+  {
+   "t": 14617,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 16617,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 18617,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 20600,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
   }
  ],
  "captions": [
@@ -753,11 +1346,5 @@
    "t": 14617,
    "text": "The car backs away, the system is ready again."
   }
- ],
- "video": {
-  "file": "04_laptop_no_answer.mp4",
-  "fps": 60,
-  "frames": 1300,
-  "durationS": 21.67
- }
+ ]
 }

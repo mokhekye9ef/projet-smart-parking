@@ -1,13 +1,14 @@
 {
   "name": "parking-simulator",
   "version": "1.0.0",
-  "description": "",
+  "description": "Firmware-accurate 3D simulator and digital twin of the Smart Parking prototype",
   "main": "index.js",
   "directories": {
     "test": "test"
   },
   "scripts": {
-    "test": "node test/timing.test.mjs"
+    "test": "node test/timing.test.mjs && node test/twin.test.mjs",
+    "timelines": "node timelines.mjs"
   },
   "keywords": [],
   "author": "",

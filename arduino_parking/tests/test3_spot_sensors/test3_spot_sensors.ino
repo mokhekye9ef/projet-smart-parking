@@ -8,7 +8,7 @@ const int P1_TRIG = 13, P1_ECHO = 39;          // shared TRIG bus · VN
 const int P2_FC51 = 32;                        // OUT LOW = car
 const int P3_SHARP = 33;                       // analog (yellow wire)
 const int SPOT_CM = 8;
-const int P3_CAR_MV = 1400;
+const int P3_CAR_MV = 1800;
 
 long readCm(int trig, int echo) {
   digitalWrite(trig, LOW);  delayMicroseconds(2);

@@ -5,19 +5,24 @@
   "title": "Smart Parking — firmware-accurate simulation"
  },
  "constants": {
-  "CAR_CM": 10,
+  "ENTRY_CM": 15,
+  "EXIT_CM": 6,
   "SPOT_CM": 8,
-  "P3_CAR_MV": 1400,
+  "P3_CAR_MV": 1800,
   "FC51_CAR_LEVEL": 0,
   "GATE_CLOSED": 0,
   "GATE_OPEN": 90,
   "BUZZ_MS": 3000,
   "PLATE_WAIT_MS": 8000,
   "REFUSED_SHOW_MS": 6000,
-  "CLEAR_MS": 2000,
+  "CLEAR_MS": 6000,
   "RESERVE_MS": 30000,
   "RESET_WAIT_MS": 3000,
-  "BLINK_MS": 400
+  "BLINK_MS": 400,
+  "NOTICE_MS": 4000,
+  "ALERT_BEEP_MS": 400,
+  "TWIN_EVERY_MS": 2000,
+  "MAX_CHECKS": 2
  },
  "loopMs": 100,
  "setupMs": 1800,
@@ -160,11 +165,11 @@
    "millis": 0,
    "type": "lcd",
    "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l2": "Places libres: 3",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -208,7 +213,95 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 1800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 3817,
+   "millis": 3800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -250,7 +343,51 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5800,
+   "millis": 5800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -291,6 +428,21 @@
    "t": 1800,
    "dir": "out",
    "line": "Parking ready"
+  },
+  {
+   "t": 1800,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 3817,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 5800,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
   }
  ],
  "captions": [
@@ -298,11 +450,5 @@
    "t": 0,
    "text": "Idle parking: W1–W5 white guide LEDs on, all spots blue (free), LCD waiting for a car."
   }
- ],
- "video": {
-  "file": "00_intro.mp4",
-  "fps": 60,
-  "frames": 464,
-  "durationS": 7.73
- }
+ ]
 }

@@ -9,17 +9,21 @@ SERIAL PROTOCOL (115200 baud, one line each) - must match parking_esp32.ino:
   laptop -> ESP32  : "RESULT 5 1 AB123"     plate registered    -> the ESP32 picks a free spot and opens
                      "RESULT 5 0 XY999"     plate not registered -> "Plaque inconnue"
   No answer within 8 s                      -> the ESP32 shows "Plaque illisible"
+  ESP32  -> laptop : "TWIN IDLE 0 0 0 0 0 010 000 1111 Approchez-vous|Places libres: 2"
+                     full state of the board for the digital twin (http://localhost:5000/twin/)
+  ESP32  -> laptop : "WRONG_SPOT P1 expected P2"
   Every other line from the ESP32 is a debug message; the dashboard uses some of them
   ("Spot P2 occupied", "Plate AB123 accepted -> P2", ...).
 
 The ESP32 chooses the spot and detects "parking full" itself: the laptop only says
-whether the plate is registered.
+whether the plate is registered (and whether a visitor pass is still valid).
 
-Install:  pip install pyserial opencv-python easyocr
+Install:  pip install pyserial opencv-python easyocr      (+ "npm install" in ../simulator for the 3D twin)
 Run:      python plate_server.py --port COM5 --camera 0
           python plate_server.py --port COM5 --camera http://192.168.0.103:4747/video
+          python plate_server.py --port COM5 --camera 0 --lan     (twin viewable from a phone on the same Wi-Fi)
           python plate_server.py --list-ports
-          python plate_server.py --add "TN 123" Sami     (--remove PLATE, --plates)
+          python plate_server.py --add "TN 123" Sami [--hours 2]  (--remove PLATE, --plates)
 Close the Arduino Serial Monitor first: only one program can open the port.
 """
 import argparse
@@ -31,6 +35,8 @@ import threading
 import time
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
 
 import serial
 import serial.tools.list_ports
@@ -41,7 +47,11 @@ OCR_DEADLINE_S = 6.0      # the ESP32 gives up after 8 s; keep a margin for the 
 VOTES_TO_DECIDE = 2       # same text read on 2 frames -> answer at once
 MIN_CONF = 0.4
 RESERVE_S = 30            # RESERVE_MS in the sketch
-RETENTION_DAYS = 30       # entry log older than this is deleted at start-up (privacy)
+RETENTION_DAYS = 30       # entry log and stays older than this are deleted at start-up (privacy)
+TWIN_HISTORY_S = 15 * 60  # the twin can replay the last 15 minutes
+SIM_DIR = Path(__file__).resolve().parent.parent / "simulator"   # 3D scene reused by the digital twin
+STATIC_TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript",
+                ".css": "text/css", ".json": "application/json"}
 
 # Demo cars put in a NEW database (plates stored without spaces or dashes). Manage them with --add / --remove.
 SEED = [("AB123", "Sami"), ("CD456", "Lina"), ("EF789", "Omar")]
@@ -57,7 +67,13 @@ state = {
     "reserved_at": {},        # spot -> time it was reserved (the ESP32 frees it silently after 30 s)
     "events": deque(maxlen=20),   # decisions shown on the dashboard
     "serial_log": deque(maxlen=40),
+    "twin": {"line": "", "at": 0.0},  # last TWIN line from the ESP32
+    "spot_plates": {1: "", 2: "", 3: ""},   # plate guided to / parked in each spot
+    "parked_at": {},          # spot -> time its sensor saw the car
+    "entry_plate": "",        # plate of the car at the entry (last read)
+    "last_answer": {},        # plate -> "registered" / "unknown" (to tell "full" from "unknown")
 }
+twin_history = deque()       # (time, TWIN line) for the replay
 manual_plate = {}            # request id -> plate typed on the dashboard (demo fallback)
 
 
@@ -66,24 +82,33 @@ class Database:
     def __init__(self, path):
         self.path = path
         with self._con() as con:
-            con.execute("CREATE TABLE IF NOT EXISTS plates (plate TEXT PRIMARY KEY, owner TEXT)")
+            con.execute("CREATE TABLE IF NOT EXISTS plates (plate TEXT PRIMARY KEY, owner TEXT, until TEXT)")
+            if "until" not in [r[1] for r in con.execute("PRAGMA table_info(plates)")]:   # database from v1
+                con.execute("ALTER TABLE plates ADD COLUMN until TEXT")
             con.execute("CREATE TABLE IF NOT EXISTS events (t TEXT, plate TEXT, result TEXT)")
+            con.execute("CREATE TABLE IF NOT EXISTS stays (plate TEXT, spot INTEGER, t_in TEXT, t_out TEXT, minutes REAL)")
             if con.execute("SELECT COUNT(*) FROM plates").fetchone()[0] == 0:   # new database only
                 con.executemany("INSERT INTO plates (plate, owner) VALUES (?, ?)", SEED)
-            limit = (dt.datetime.now() - dt.timedelta(days=RETENTION_DAYS)).isoformat(" ", "seconds")
+            limit = stamp(dt.datetime.now() - dt.timedelta(days=RETENTION_DAYS))
             con.execute("DELETE FROM events WHERE t < ?", (limit,))
+            con.execute("DELETE FROM stays WHERE t_out < ?", (limit,))
+            con.execute("DELETE FROM plates WHERE until IS NOT NULL AND until < ?", (limit,))   # old visitor passes
 
     def _con(self):
         return sqlite3.connect(self.path)
 
     def owner(self, plate):
+        """Owner of a registered plate, or None (unknown plate or expired visitor pass)."""
         with self._con() as con:
-            row = con.execute("SELECT owner FROM plates WHERE plate = ?", (plate,)).fetchone()
+            row = con.execute("SELECT owner FROM plates WHERE plate = ? AND (until IS NULL OR until > ?)",
+                              (plate, stamp())).fetchone()
         return row[0] if row else None
 
-    def add(self, plate, owner):
+    def add(self, plate, owner, hours=None):
+        until = stamp(dt.datetime.now() + dt.timedelta(hours=hours)) if hours else None
         with self._con() as con:
-            con.execute("INSERT OR REPLACE INTO plates (plate, owner) VALUES (?, ?)", (plate, owner))
+            con.execute("INSERT OR REPLACE INTO plates (plate, owner, until) VALUES (?, ?, ?)", (plate, owner, until))
+        return until
 
     def remove(self, plate):
         with self._con() as con:
@@ -91,12 +116,42 @@ class Database:
 
     def plates(self):
         with self._con() as con:
-            return con.execute("SELECT plate, owner FROM plates ORDER BY plate").fetchall()
+            return con.execute("SELECT plate, owner, until FROM plates ORDER BY until IS NOT NULL, plate").fetchall()
 
     def log(self, plate, result):
         with self._con() as con:
-            con.execute("INSERT INTO events VALUES (?, ?, ?)",
-                        (dt.datetime.now().isoformat(" ", "seconds"), plate, result))
+            con.execute("INSERT INTO events VALUES (?, ?, ?)", (stamp(), plate, result))
+
+    def stay(self, plate, spot, t_in, t_out):
+        with self._con() as con:
+            con.execute("INSERT INTO stays VALUES (?, ?, ?, ?, ?)",
+                        (plate, spot, stamp(dt.datetime.fromtimestamp(t_in)), stamp(dt.datetime.fromtimestamp(t_out)),
+                         round((t_out - t_in) / 60, 2)))
+
+    def stats(self):
+        """Today's figures for the dashboard and the twin."""
+        day = dt.date.today().isoformat()
+        with self._con() as con:
+            counts = dict(con.execute("SELECT result, COUNT(*) FROM events WHERE t >= ? GROUP BY result", (day,)).fetchall())
+            hours = con.execute("SELECT substr(t, 12, 2) h, COUNT(*) n FROM events WHERE t >= ? AND result = 'accepted' "
+                                "GROUP BY h ORDER BY n DESC, h LIMIT 1", (day,)).fetchone()
+            avg = con.execute("SELECT AVG(minutes), COUNT(*) FROM stays WHERE t_out >= ?", (day,)).fetchone()
+        return {
+            "accepted": counts.get("accepted", 0), "unknown": counts.get("unknown", 0),
+            "full": counts.get("full", 0), "unreadable": counts.get("unreadable", 0),
+            "wrong_spot": counts.get("wrong_spot", 0),
+            "busiest_hour": f"{hours[0]}h" if hours else "",
+            "avg_stay_min": round(avg[0], 1) if avg[0] is not None else None, "stays": avg[1],
+        }
+
+
+def stamp(when=None):
+    return (when or dt.datetime.now()).isoformat(" ", "seconds")
+
+
+def mask(plate):
+    """Plate shown to screens on the network (--lan): only the first 2 characters."""
+    return plate[:2] + "•" * max(0, len(plate) - 2) if plate else plate
 
 
 def norm(text):
@@ -114,11 +169,15 @@ class PlateReader:
         self.frame_no = 0
         self.cond = threading.Condition()
         self.reader = None
+        set_state(camera="waiting for the OCR libraries")
         threading.Thread(target=self._load_ocr, daemon=True).start()
-        threading.Thread(target=self._grab, daemon=True).start()
 
     def _load_ocr(self):
-        import easyocr  # slow import (torch): done in the background so the serial link starts at once
+        # Slow import (torch), done in the background so the serial link starts at once.
+        # The camera thread starts only after it: loading torch while OpenCV opens the camera
+        # in another thread sometimes crashed the process on Windows (access violation).
+        import easyocr
+        threading.Thread(target=self._grab, daemon=True).start()
         self.reader = easyocr.Reader(["en"], gpu=False, verbose=False)
         set_state(ocr="ready")
 
@@ -236,6 +295,19 @@ class Esp32Link:
                 time.sleep(2)
 
     def on_line(self, line):
+        if line.startswith("TWIN "):          # several per second: kept for the twin, not printed
+            now = time.time()
+            with lock:
+                state["twin"] = {"line": line, "at": now}
+                twin_history.append((now, line))
+                while twin_history and twin_history[0][0] < now - TWIN_HISTORY_S:
+                    twin_history.popleft()
+                t = parse_twin(line)
+                if t:                          # spot states straight from the board
+                    for i in range(3):
+                        state["spots"][i + 1] = "occupied" if t["occ"][i] else "reserved" if t["res"][i] else "free"
+                    state["reserved_at"].clear()
+            return
         print(f"[esp32] {line}")
         with lock:
             state["serial_log"].appendleft(f"{time.strftime('%H:%M:%S')}  << {line}")
@@ -247,19 +319,50 @@ class Esp32Link:
             return
         m = re.fullmatch(r"Spot P(\d) (occupied|free)", line)
         if m:
+            n, now, stay = int(m.group(1)), time.time(), None
             with lock:
-                state["spots"][int(m.group(1))] = m.group(2)
+                state["spots"][n] = m.group(2)
+                if m.group(2) == "occupied":
+                    state["parked_at"][n] = now
+                else:
+                    if n in state["parked_at"]:
+                        stay = (state["spot_plates"][n], n, state["parked_at"].pop(n), now)
+                    state["spot_plates"][n] = ""
+            if stay:
+                self.db.stay(*stay)
             return
         m = re.fullmatch(r"Plate (\S*) accepted -> P(\d)", line)
         if m:
+            plate, n = m.group(1), int(m.group(2))
             with lock:
-                state["spots"][int(m.group(2))] = "reserved"   # until "Spot Pn occupied" or the 30 s timeout
-                state["reserved_at"][int(m.group(2))] = time.monotonic()
-            add_event(m.group(1), f"barrière ouverte -> P{m.group(2)}")
+                state["spots"][n] = "reserved"   # until "Spot Pn occupied" or the 30 s timeout
+                state["reserved_at"][n] = time.monotonic()
+                state["spot_plates"][n] = plate
+            add_event(plate, f"barrière ouverte -> P{n}")
+            self.db.log(plate, "accepted")
+            return
+        m = re.fullmatch(r"Plate (\S*) refused", line)
+        if m:
+            with lock:
+                full = state["last_answer"].get(m.group(1)) == "registered"
+            if full:                           # registered but no free spot: the car waits in the queue
+                add_event(m.group(1), "parking complet -> file d'attente")
+                self.db.log(m.group(1), "full")
+            return
+        m = re.fullmatch(r"WRONG_SPOT P(\d) expected P(\d)", line)
+        if m:
+            got, expected = int(m.group(1)), int(m.group(2))
+            with lock:
+                plate = state["spot_plates"][expected]
+                state["spot_plates"][got], state["spot_plates"][expected] = plate, ""
+            add_event(plate, f"mauvaise place : P{got} au lieu de P{expected}")
+            self.db.log(plate, "wrong_spot")
             return
         if line == "Parking ready":
             with lock:
                 state["spots"] = {1: "free", 2: "free", 3: "free"}
+                state["spot_plates"] = {1: "", 2: "", 3: ""}
+                state["parked_at"] = {}
                 state["pending"] = None
 
     def handle_request(self, req):
@@ -270,41 +373,77 @@ class Esp32Link:
             if state["pending"] and state["pending"]["id"] == req:
                 state["pending"] = None
         if not plate:
-            # no answer on purpose: after 8 s the ESP32 shows "Plaque illisible"
+            # no answer on purpose: after 8 s the ESP32 shows "Plaque illisible" (and retries once)
             add_event("", "plaque illisible (pas de réponse)")
             self.db.log("", "unreadable")
             return
         owner = self.db.owner(plate)
+        with lock:
+            state["entry_plate"] = plate
+            state["last_answer"][plate] = "registered" if owner else "unknown"
         self.send(f"RESULT {req} {1 if owner else 0} {plate}")
         add_event(plate, "enregistrée" if owner else "inconnue -> refusée", owner)
         self.db.log(plate, "registered" if owner else "unknown")
 
 
+def parse_twin(line):
+    """'TWIN OPEN 90 0 0 1 0 010 100 1000 Bienvenue AB123|Votre place: P1' -> dict (None if malformed).
+    Same format as parseTwin() in simulator/sim/twin.js."""
+    parts = line.split(" ", 10)
+    if len(parts) < 11 or parts[0] != "TWIN":
+        return None
+    try:
+        lcd1, _, lcd2 = parts[10].partition("|")
+        return {"state": parts[1], "entry": int(parts[2]), "exit": int(parts[3]), "buzzer": parts[4] == "1",
+                "car_in": parts[5] == "1", "car_out": parts[6] == "1",
+                "occ": [c == "1" for c in parts[7]], "res": [c == "1" for c in parts[8]],
+                "white": [c == "1" for c in parts[9]], "lcd": [lcd1, lcd2]}
+    except ValueError:
+        return None
+
+
 # ---------- Dashboard ----------
-PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Smart Parking</title>
+PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Parking</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:24px;background:#f5f6f8;color:#111;max-width:900px}
-.bar{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.pill{padding:4px 10px;border-radius:99px;background:#e5e7eb}
+body{font-family:system-ui,sans-serif;margin:24px auto;background:#f5f6f8;color:#111;max-width:960px;padding:0 16px}
+h1{display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1 a{font-size:15px;font-weight:600;background:#111;color:#fff;
+  padding:8px 14px;border-radius:99px;text-decoration:none}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.pill{padding:4px 10px;border-radius:99px;background:#e5e7eb}
 .ok{background:#dcfce7}.bad{background:#fee2e2}
-#grid{display:grid;grid-template-columns:repeat(3,150px);gap:14px;margin:16px 0}
-.spot{height:90px;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;max-width:520px}
+.spot{height:96px;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;
       justify-content:center;font-size:28px;font-weight:700}.spot small{font-size:13px;font-weight:400}
 .free{background:#2563eb}.reserved{background:#2563eb;animation:b .8s infinite}.occupied{background:#16a34a}
 @keyframes b{50%{opacity:.35}}
 #pending{display:none;padding:12px;border-radius:10px;background:#fef3c7;margin:12px 0}
-table{border-collapse:collapse;width:100%}td{padding:4px 10px;border-bottom:1px solid #ddd}
-pre{background:#111;color:#d1fae5;padding:10px;border-radius:8px;height:220px;overflow:auto;font-size:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:#fff;border-radius:10px;padding:10px}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:#555}
+table{border-collapse:collapse;width:100%}td{padding:4px 8px;border-bottom:1px solid #ddd;font-size:14px}
+form.v{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}form.v input{padding:5px;width:90px}
+pre{background:#111;color:#d1fae5;padding:10px;border-radius:8px;height:200px;overflow:auto;font-size:12px}
+button.x{border:0;background:none;color:#b91c1c;cursor:pointer}
 </style></head><body>
-<h1>Smart Parking</h1>
-<div class="bar"><span id="esp" class="pill">ESP32 …</span><span id="cam" class="pill">Caméra …</span><span id="ocr" class="pill">OCR …</span></div>
+<h1>Smart Parking <a href="/twin/">Jumeau numérique 3D →</a></h1>
+<div class="bar"><span id="esp" class="pill">ESP32 …</span><span id="cam" class="pill">Caméra …</span><span id="ocr" class="pill">OCR …</span><span id="twin" class="pill">Jumeau …</span></div>
 <div id="pending">Voiture à l'entrée (demande <b id="req"></b>) - lecture de la plaque…
   <form id="f" style="display:inline"> ou saisie manuelle : <input id="plate" size="8" autocomplete="off">
   <button>Valider</button></form></div>
 <div id="grid"></div>
-<h3>Décisions</h3><table id="log"></table>
+<div class="cols">
+ <div><h3>Aujourd'hui</h3><div class="stats" id="stats"></div>
+  <h3>Décisions</h3><table id="log"></table></div>
+ <div><h3>Plaques autorisées</h3>
+  <form class="v" id="vf"><input id="vp" placeholder="Plaque" required><input id="vo" placeholder="Nom" required>
+   <input id="vh" type="number" min="0" step="0.5" placeholder="Heures"><button>Ajouter</button></form>
+  <small>Heures vide = abonné permanent · sinon pass visiteur qui expire tout seul.</small>
+  <table id="plates"></table></div>
+</div>
 <h3>Liaison série</h3><pre id="serial"></pre>
 <script>
 const label = {free: 'libre', reserved: 'réservée', occupied: 'occupée'};
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 async function tick() {
   const s = await (await fetch('/api/status')).json();
   esp.textContent = s.connected ? 'ESP32 connecté (' + s.port + ')' : 'ESP32 non connecté (' + s.port + ')';
@@ -312,59 +451,150 @@ async function tick() {
   cam.textContent = 'Caméra : ' + s.camera; cam.className = 'pill ' + (s.camera.startsWith('ok') ? 'ok' : s.camera.startsWith('none') ? '' : 'bad');
   ocr.textContent = 'OCR : ' + {loading: 'chargement…', ready: 'prêt', off: 'désactivé'}[s.ocr];
   ocr.className = 'pill ' + (s.ocr === 'loading' ? 'bad' : 'ok');
+  twin.textContent = s.twin_age === null ? 'Jumeau : pas de données' : s.twin_age < 4 ? 'Jumeau : en direct' : 'Jumeau : hors ligne';
+  twin.className = 'pill ' + (s.twin_age !== null && s.twin_age < 4 ? 'ok' : 'bad');
   pending.style.display = s.pending ? 'block' : 'none';
   if (s.pending) req.textContent = '#' + s.pending.id;
   grid.innerHTML = Object.entries(s.spots).map(([id, st]) =>
-    `<div class="spot ${st}">P${id}<small>${label[st] || st}</small></div>`).join('');
+    `<div class="spot ${st}">P${id}<small>${label[st] || st}${s.spot_plates[id] ? ' · ' + esc(s.spot_plates[id]) : ''}</small></div>`).join('');
   log.innerHTML = s.events.map(e =>
-    `<tr><td>${e.t}</td><td><b>${e.plate}</b></td><td>${e.owner}</td><td>${e.result}</td></tr>`).join('');
+    `<tr><td>${e.t}</td><td><b>${esc(e.plate)}</b></td><td>${esc(e.owner)}</td><td>${esc(e.result)}</td></tr>`).join('');
   serial.textContent = s.serial_log.join('\\n');
+  const st = s.stats;
+  stats.innerHTML = [[st.accepted, 'entrées'], [st.unknown, 'plaques inconnues'], [st.full, 'refus parking complet'],
+    [st.unreadable, 'plaques illisibles'], [st.wrong_spot, 'mauvaises places'],
+    [st.avg_stay_min === null ? '–' : st.avg_stay_min + ' min', 'durée moyenne (' + st.stays + ')']]
+    .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('') +
+    (st.busiest_hour ? `<div style="grid-column:span 3"><span>Heure la plus chargée : <b style="display:inline;font-size:15px">${st.busiest_hour}</b></span></div>` : '');
 }
+async function loadPlates() {
+  const list = await (await fetch('/api/plates')).json();
+  plates.innerHTML = list.map(p => `<tr><td><b>${esc(p.plate)}</b></td><td>${esc(p.owner)}</td><td>${p.until ?
+    (p.valid ? 'visiteur jusqu\\'à ' + p.until.slice(11, 16) : 'expiré') : 'abonné'}</td>
+    <td><button class="x" title="Retirer" onclick="removePlate('${esc(p.plate)}')">✕</button></td></tr>`).join('');
+}
+async function removePlate(p) { await fetch('/api/plates/remove', {method: 'POST', body: JSON.stringify({plate: p})}); loadPlates(); }
+vf.onsubmit = async ev => {
+  ev.preventDefault();
+  await fetch('/api/plates/add', {method: 'POST', body: JSON.stringify({plate: vp.value, owner: vo.value, hours: +vh.value || null})});
+  vf.reset(); loadPlates();
+};
 f.onsubmit = async ev => {
   ev.preventDefault();
   await fetch('/api/plate', {method: 'POST', body: JSON.stringify({id: +req.textContent.slice(1), plate: plate.value})});
   plate.value = '';
 };
-setInterval(() => tick().catch(() => {}), 500); tick();
+setInterval(() => tick().catch(() => {}), 500); tick(); loadPlates(); setInterval(loadPlates, 30000);
 </script></body></html>"""
 
 
 class Dashboard(BaseHTTPRequestHandler):
-    def _send(self, code, body, ctype):
-        data = body.encode()
+    db = None          # set in main()
+    lan = False
+
+    def _send(self, code, body, ctype, extra=None):
+        data = body if isinstance(body, bytes) else body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
+    def _json(self, obj):
+        return self._send(200, json.dumps(obj), "application/json")
+
+    def _local(self):
+        return self.client_address[0] in ("127.0.0.1", "::1", "::ffff:127.0.0.1")
+
     def do_GET(self):
-        if self.path == "/":
+        url = urlparse(self.path)
+        path = url.path
+        if path.startswith("/twin"):
+            return self._static(path)
+        if not self._local():          # --lan: other devices only get the twin (plates masked)
+            if path in ("/", "/api/twin", "/api/twin/history"):
+                return self._twin_api(path, url) if path != "/" else self._send(302, "", "text/plain", {"Location": "/twin/"})
+            return self._send(403, "local access only", "text/plain")
+        if path == "/":
             return self._send(200, PAGE, "text/html; charset=utf-8")
-        if self.path == "/api/status":
+        if path == "/api/status":
             with lock:
                 for n, t in list(state["reserved_at"].items()):
                     if state["spots"][n] != "reserved" or time.monotonic() - t >= RESERVE_S:
                         del state["reserved_at"][n]
                         if state["spots"][n] == "reserved":
                             state["spots"][n] = "free"
-                body = {k: v for k, v in state.items() if k != "reserved_at"}
-                body.update(events=list(state["events"]), serial_log=list(state["serial_log"]))
-            return self._send(200, json.dumps(body), "application/json")
+                body = {k: v for k, v in state.items() if k not in ("reserved_at", "twin", "parked_at", "last_answer")}
+                body.update(events=list(state["events"]), serial_log=list(state["serial_log"]),
+                            twin_age=round(time.time() - state["twin"]["at"], 1) if state["twin"]["at"] else None)
+            body["stats"] = self.db.stats()
+            return self._json(body)
+        if path == "/api/stats":
+            return self._json(self.db.stats())
+        if path == "/api/plates":
+            now = stamp()
+            return self._json([{"plate": p, "owner": o, "until": u, "valid": u is None or u > now}
+                               for p, o, u in self.db.plates()])
+        if path in ("/api/twin", "/api/twin/history"):
+            return self._twin_api(path, url)
         self._send(404, "not found", "text/plain")
 
-    def do_POST(self):
-        if self.path != "/api/plate":
+    def _twin_api(self, path, url):
+        hide = (lambda p: p) if self._local() else mask
+        with lock:
+            if path == "/api/twin/history":
+                minutes = float(parse_qs(url.query).get("minutes", ["10"])[0])
+                since = time.time() - minutes * 60
+                return self._json({"now": time.time(), "lines": [[t, l] for t, l in twin_history if t >= since]})
+            body = {
+                "connected": state["connected"], "line": state["twin"]["line"],
+                "age": round(time.time() - state["twin"]["at"], 2) if state["twin"]["at"] else None,
+                "spot_plates": {n: hide(p) for n, p in state["spot_plates"].items()},
+                "entry_plate": hide(state["entry_plate"]),
+                "events": [{**e, "plate": hide(e["plate"]), "owner": e["owner"] if self._local() else ""}
+                           for e in list(state["events"])[:8]],
+            }
+        return self._json(body)
+
+    def _static(self, path):
+        """/twin/... -> files of the simulator folder (3D scene reused by the digital twin)."""
+        if path in ("/twin", "/twin/"):
+            path = "/twin/twin.html"
+        rel = path[len("/twin/"):]
+        try:
+            f = (SIM_DIR / rel).resolve()
+            f.relative_to(SIM_DIR.resolve())          # no ../ outside the simulator folder
+        except (ValueError, OSError):
             return self._send(404, "not found", "text/plain")
+        if f.suffix not in STATIC_TYPES or not f.is_file():
+            hint = " (run 'npm install' in the simulator folder)" if "node_modules" in rel else ""
+            return self._send(404, "not found" + hint, "text/plain")
+        return self._send(200, f.read_bytes(), STATIC_TYPES[f.suffix])
+
+    def do_POST(self):
+        if not self._local():
+            return self._send(403, "local access only", "text/plain")
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
-            plate = norm(str(body["plate"]))
-            req = int(body["id"])
+            if self.path == "/api/plate":
+                plate, req = norm(str(body["plate"])), int(body["id"])
+                if plate:
+                    manual_plate[req] = plate
+                return self._send(200, "ok", "text/plain")
+            if self.path == "/api/plates/add":
+                plate, owner = norm(str(body["plate"])), str(body["owner"]).strip()[:40]
+                hours = float(body["hours"]) if body.get("hours") else None
+                if not plate or not owner:
+                    raise ValueError
+                return self._json({"plate": plate, "until": self.db.add(plate, owner, hours)})
+            if self.path == "/api/plates/remove":
+                return self._json({"removed": self.db.remove(norm(str(body["plate"])))})
         except (ValueError, KeyError, TypeError):
             return self._send(400, "bad request", "text/plain")
-        if plate:
-            manual_plate[req] = plate
-        self._send(200, "ok", "text/plain")
+        self._send(404, "not found", "text/plain")
 
     def log_message(self, *args):   # keep the console for serial messages
         pass
@@ -378,8 +608,11 @@ def main():
                     help="webcam index, stream URL (http://IP:4747/video for DroidCam), image/video file, or 'none'")
     ap.add_argument("--db", default="parking.db", help="SQLite database file (default parking.db)")
     ap.add_argument("--http", type=int, default=5000, help="dashboard port (default 5000)")
+    ap.add_argument("--lan", action="store_true",
+                    help="let phones on the same network open the 3D twin (plates masked; dashboard stays local)")
     ap.add_argument("--list-ports", action="store_true", help="list the serial ports and exit")
     ap.add_argument("--add", nargs=2, metavar=("PLATE", "OWNER"), help="register a plate and exit")
+    ap.add_argument("--hours", type=float, help="with --add: visitor pass valid for this many hours")
     ap.add_argument("--remove", metavar="PLATE", help="unregister a plate and exit")
     ap.add_argument("--plates", action="store_true", help="list the registered plates and exit")
     args = ap.parse_args()
@@ -392,12 +625,12 @@ def main():
     db = Database(args.db)
     if args.add or args.remove or args.plates:
         if args.add:
-            db.add(norm(args.add[0]), args.add[1])
-            print(f"added {norm(args.add[0])} ({args.add[1]})")
+            until = db.add(norm(args.add[0]), args.add[1], args.hours)
+            print(f"added {norm(args.add[0])} ({args.add[1]})" + (f" until {until}" if until else ""))
         if args.remove:
             print(f"removed {norm(args.remove)}" if db.remove(norm(args.remove)) else f"{norm(args.remove)} not found")
-        for plate, owner in db.plates():
-            print(f"{plate:10} {owner}")
+        for plate, owner, until in db.plates():
+            print(f"{plate:10} {owner:16} {'visitor until ' + until if until else 'subscriber'}")
         return
     if args.camera.lower() == "none":
         plates = NoCamera()
@@ -407,9 +640,15 @@ def main():
     set_state(port=args.port)
     threading.Thread(target=Esp32Link(args.port, db, plates).run, daemon=True).start()
 
-    print(f"Dashboard: http://localhost:{args.http}   (Ctrl+C to stop)")
+    Dashboard.db, Dashboard.lan = db, args.lan
+    host = "0.0.0.0" if args.lan else "127.0.0.1"
+    print(f"Dashboard: http://localhost:{args.http}   Digital twin: http://localhost:{args.http}/twin/   (Ctrl+C to stop)")
+    if args.lan:
+        print("--lan: other devices on this network can open the twin (plates masked); the dashboard stays local.")
+    if not (SIM_DIR / "node_modules" / "three").is_dir():
+        print("Note: run 'npm install' in the simulator folder once, the 3D twin needs three.js.")
     try:
-        ThreadingHTTPServer(("127.0.0.1", args.http), Dashboard).serve_forever()
+        ThreadingHTTPServer((host, args.http), Dashboard).serve_forever()
     except KeyboardInterrupt:
         pass
 

@@ -3,17 +3,21 @@
 // It never looks at the scenario script, so it behaves like the real board would.
 
 export const C = {
-  CAR_CM: 10, SPOT_CM: 8,
-  P3_CAR_MV: 1400,
+  ENTRY_CM: 15, EXIT_CM: 6, SPOT_CM: 8,
+  P3_CAR_MV: 1800,
   FC51_CAR_LEVEL: 0,               // LOW
   GATE_CLOSED: 0, GATE_OPEN: 90,
   BUZZ_MS: 3000,
   PLATE_WAIT_MS: 8000,
   REFUSED_SHOW_MS: 6000,
-  CLEAR_MS: 2000,
+  CLEAR_MS: 6000,
   RESERVE_MS: 30000,
   RESET_WAIT_MS: 3000,
   BLINK_MS: 400,
+  NOTICE_MS: 4000,
+  ALERT_BEEP_MS: 400,
+  TWIN_EVERY_MS: 2000,
+  MAX_CHECKS: 2,
 };
 
 // One pass of loop() fires readCm() three times (entry, exit, P1). Each readCm() is
@@ -24,6 +28,7 @@ export const LOOP_MS = 100;
 export const SETUP_MS = 1800;
 
 export const IDLE = 'IDLE', CHECKING = 'CHECKING', OPEN = 'OPEN', REFUSED = 'REFUSED';
+const R_UNKNOWN = 'unknown', R_FULL = 'full', R_UNREADABLE = 'unreadable';
 
 export class Firmware {
   /**
@@ -39,6 +44,7 @@ export class Firmware {
     this.entryState = IDLE;
     this.entryTimer = 0; this.entryClear = 0;
     this.requestId = 0;
+    this.checks = 0; this.sameCar = false; this.refuseReason = R_UNKNOWN;
     this.answerReady = false; this.answerOk = false; this.answerPlate = '';
 
     this.exitOpen = false; this.exitClear = 0;
@@ -49,6 +55,10 @@ export class Firmware {
     this.guideSpot = -1; this.resetPending = false; this.resetAt = 0;
     this.entryCount = 0; this.exitCount = 0;
     this.lcdL1 = ''; this.lcdL2 = '';
+    this.noticeOn = false; this.noticeAt = 0; this.noticeL1 = ''; this.noticeL2 = '';
+    this.alertBeep = false; this.alertAt = 0;
+    this.whiteState = '1111';
+    this.lastTwin = ''; this.lastTwinAt = 0;
 
     // outputs (what the pins / peripherals are doing)
     this.buzzerOn = false;
@@ -73,7 +83,16 @@ export class Firmware {
     this.lcdL1 = a; this.lcdL2 = b;
     this.emit('lcd', { l1: a.substring(0, 16), l2: b.substring(0, 16) });
   }
-  lcdDefault() { this.lcdShow('Approchez-vous', "jusqu'a sonnerie"); }
+  freeSpots() { let n = 0; for (let i = 0; i < 3; i++) if (!this.occupied[i] && !this.reserved[i]) n++; return n; }
+
+  // idle text: a short notice first, then the number of free spots
+  lcdIdle(now) {
+    if (this.noticeOn && now - this.noticeAt < C.NOTICE_MS) { this.lcdShow(this.noticeL1, this.noticeL2); return; }
+    this.noticeOn = false;
+    const n = this.freeSpots();
+    if (n === 0) this.lcdShow('Parking complet', 'Revenez bientot');
+    else this.lcdShow('Approchez-vous', 'Places libres: ' + n);
+  }
 
   writeGate(which, angle) {
     if (which === 'entry') this.entryGate = angle; else this.exitGate = angle;
@@ -114,12 +133,13 @@ export class Firmware {
     for (let i = 0; i < 3; i++) this.digitalWrite('w', i, 1);
     this.digitalWrite('w5', 0, 1);
     if (this.guideSpot !== -1) this.emit('guide', { spot: -1 });
-    this.guideSpot = -1;
+    this.guideSpot = -1; this.whiteState = '1111';
   }
   whiteGuide(s) {
     for (let i = 0; i < 3; i++) this.digitalWrite('w', i, i === s ? 1 : 0);
     this.digitalWrite('w5', 0, 0);
     this.guideSpot = s;
+    this.whiteState = [0, 1, 2, 3].map((k) => (k === s ? '1' : '0')).join('');
     this.emit('guide', { spot: s });
   }
 
@@ -142,6 +162,19 @@ export class Firmware {
           this.reserved[i] = false;
           this.emit('reserve', { spot: i, reserved: false, why: 'parked' });
           if (this.guideSpot === i) { this.resetPending = true; this.resetAt = now + C.RESET_WAIT_MS; }
+        } else if (occ && this.guideSpot >= 0 && this.guideSpot !== i && this.reserved[this.guideSpot]) {
+          // the guided car took another free spot: free its reservation at once and tell the driver
+          const expected = this.guideSpot;
+          this.reserved[expected] = false;
+          this.emit('reserve', { spot: expected, reserved: false, why: 'wrongSpot' });
+          this.resetPending = true; this.resetAt = now + C.RESET_WAIT_MS;
+          this.print(`WRONG_SPOT P${i + 1} expected P${expected + 1}`);
+          this.emit('wrongSpot', { spot: i, expected });
+          this.noticeOn = true; this.noticeAt = now;
+          this.noticeL1 = 'Mauvaise place!';
+          this.noticeL2 = `P${i + 1} au lieu de P${expected + 1}`;
+          if (this.entryState === IDLE || this.entryState === OPEN) this.lcdShow(this.noticeL1, this.noticeL2);
+          if (this.entryState !== CHECKING) { this.buzzer(true); this.alertBeep = true; this.alertAt = now; }
         }
       }
       if (this.reserved[i] && now - this.reservedAt[i] >= C.RESERVE_MS) {
@@ -182,6 +215,17 @@ export class Firmware {
     }
   }
 
+  // ---------- Digital twin ----------
+  sendTwin(now, carIn, carOut) {
+    const bits = (a) => a.map((x) => (x ? '1' : '0')).join('');
+    const t = `TWIN ${this.entryState} ${this.entryGate} ${this.exitGate} ${this.buzzerOn ? 1 : 0} ${carIn ? 1 : 0} ${carOut ? 1 : 0} ` +
+              `${bits(this.occupied)} ${bits(this.reserved)} ${this.whiteState} ${this.lcdL1}|${this.lcdL2}`;
+    if (t !== this.lastTwin || now - this.lastTwinAt >= C.TWIN_EVERY_MS) {
+      this.print(t);
+      this.lastTwin = t; this.lastTwinAt = now;
+    }
+  }
+
   setState(s) {
     if (s !== this.entryState) { this.entryState = s; this.emit('state', { state: s }); }
   }
@@ -196,7 +240,7 @@ export class Firmware {
     // delay(300) + delay(1500) happen here on the real board; the simulation starts loop() at SETUP_MS
   }
   afterSetup() {
-    this.lcdDefault();
+    this.lcdIdle(this.now);
     this.print('Parking ready');
   }
 
@@ -206,22 +250,28 @@ export class Firmware {
     this.readSerial();
 
     // ===== ENTRY =====
-    const carIn = this.debounce(this.readCm('ENTRY') < C.CAR_CM, 'entryCount');
+    const carIn = this.debounce(this.readCm('ENTRY') < C.ENTRY_CM, 'entryCount');
     switch (this.entryState) {
       case IDLE:
         if (carIn) {
+          if (!this.sameCar) this.checks = 0;
+          this.sameCar = false;
+          this.checks++;
           this.requestId++; this.answerReady = false;
-          this.buzzer(true);
+          this.buzzer(true); this.alertBeep = false;
           this.entryTimer = now;
           this.setState(CHECKING);
           this.lcdShow('Lecture plaque', 'Patientez...');
           this.print(`PLATE_REQ ${this.requestId}`);
+        } else {
+          this.sameCar = false;
+          this.lcdIdle(now);                     // free-spot count follows the spot sensors
         }
         break;
 
       case CHECKING:
         if (now - this.entryTimer >= C.BUZZ_MS) this.buzzer(false);
-        if (!carIn && now - this.entryTimer > 1000) { this.buzzer(false); this.setState(IDLE); this.lcdDefault(); break; }
+        if (!carIn && now - this.entryTimer > 1000) { this.buzzer(false); this.setState(IDLE); this.lcdIdle(now); break; }
         if (this.answerReady && now - this.entryTimer >= C.BUZZ_MS) {
           const spot = this.pickAvailableSpot();
           if (this.answerOk && spot >= 0) {
@@ -236,13 +286,13 @@ export class Firmware {
             this.print(`Plate ${this.answerPlate} accepted -> P${spot + 1}`);
           } else {
             this.setState(REFUSED); this.entryClear = now;
-            if (this.answerOk) this.lcdShow('Parking complet', 'Veuillez partir');
-            else               this.lcdShow('Plaque inconnue', 'Veuillez partir');
+            if (this.answerOk) { this.refuseReason = R_FULL;    this.lcdShow('Parking complet', 'Attente place...'); }
+            else               { this.refuseReason = R_UNKNOWN; this.lcdShow('Plaque inconnue', 'Veuillez partir'); }
             this.print(`Plate ${this.answerPlate} refused`);
           }
         } else if (!this.answerReady && now - this.entryTimer >= C.PLATE_WAIT_MS) {
           this.buzzer(false);
-          this.setState(REFUSED); this.entryClear = now;
+          this.setState(REFUSED); this.entryClear = now; this.refuseReason = R_UNREADABLE;
           this.lcdShow('Plaque illisible', 'Veuillez partir');
         }
         break;
@@ -253,18 +303,22 @@ export class Firmware {
           this.writeGate('entry', C.GATE_CLOSED);
           this.print('Entry gate -> CLOSED (car passed)');
           this.setState(IDLE);
-          this.lcdDefault();
+          this.lcdIdle(now);
         }
         break;
 
       case REFUSED:
-        if (carIn) { if (now - this.entryClear >= C.REFUSED_SHOW_MS) { this.setState(IDLE); this.lcdDefault(); } }
-        else { this.setState(IDLE); this.lcdDefault(); }
-        break;
+        if (!carIn) { this.setState(IDLE); this.lcdIdle(now); break; }                     // the car left
+        if (this.refuseReason === R_FULL && this.pickAvailableSpot() >= 0) {               // queue: a spot just freed up
+          this.sameCar = true; this.setState(IDLE); this.emit('queueRecheck', {});
+        } else if (this.refuseReason === R_UNREADABLE && this.checks < C.MAX_CHECKS && now - this.entryClear >= C.REFUSED_SHOW_MS) {
+          this.sameCar = true; this.setState(IDLE);                                        // one more try
+        }
+        break;                                   // unknown plate: stays refused until the car leaves
     }
 
     // ===== EXIT =====
-    const carOut = this.debounce(this.readCm('EXIT') < C.CAR_CM, 'exitCount');
+    const carOut = this.debounce(this.readCm('EXIT') < C.EXIT_CM, 'exitCount');
     if (!this.exitOpen && carOut) { this.writeGate('exit', C.GATE_OPEN); this.exitOpen = true; this.exitClear = now; }
     if (this.exitOpen) {
       if (carOut) this.exitClear = now;
@@ -275,6 +329,9 @@ export class Firmware {
     this.updateSpots(now);
     this.renderSpots(now);
     if (this.resetPending && now - this.resetAt >= 0) { this.whiteInitial(); this.resetPending = false; this.emit('ledsReset', {}); }
+    if (this.alertBeep && now - this.alertAt >= C.ALERT_BEEP_MS) { this.alertBeep = false; if (this.entryState !== CHECKING) this.buzzer(false); }
+
+    this.sendTwin(now, carIn, carOut);
     this.lastLoop = now;
   }
 }

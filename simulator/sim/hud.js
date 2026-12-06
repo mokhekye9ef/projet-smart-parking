@@ -79,9 +79,10 @@ export class HUD {
 
   gateCard(name, which) {
     const root = el('div', 'card');
+    const limit = which === 'entry' ? C.ENTRY_CM : C.EXIT_CM;
     root.append(el('div', 'c-name', name));
     const val = el('div', 'c-val'); const bar = el('div', 'c-bar'); const fill = el('div', 'c-fill'); const thr = el('div', 'c-thr');
-    bar.append(fill, thr); thr.style.left = (C.CAR_CM / 30) * 100 + '%';
+    bar.append(fill, thr); thr.style.left = (limit / 30) * 100 + '%';
     const servo = el('div', 'c-sub');
     root.append(val, bar, servo);
     return { root, val, fill, servo, which };
@@ -141,8 +142,10 @@ export class HUD {
     } else if (fw.entryState === 'REFUSED') {
       const r = fw.now - fw.entryClear;
       frac = Math.min(1, r / C.REFUSED_SHOW_MS);
-      text = `refused · back to IDLE when the car leaves or after ${fmt(C.REFUSED_SHOW_MS)} (${fmt(r)})`;
-    } else text = `waiting for a car < ${C.CAR_CM} cm · requests sent: ${fw.requestId}`;
+      text = fw.refuseReason === 'full' ? `parking full · the car waits, checked again when a spot frees up (${fmt(r)})`
+        : fw.refuseReason === 'unreadable' && fw.checks < C.MAX_CHECKS ? `unreadable · one more try after ${fmt(C.REFUSED_SHOW_MS)} (${fmt(r)})`
+        : `refused · back to IDLE when the car leaves (${fmt(r)})`;
+    } else text = `waiting for a car < ${C.ENTRY_CM} cm · requests sent: ${fw.requestId}`;
     this.set('smf', this.smBarFill, 'width', (frac * 100).toFixed(1) + '%');
     this.set('smfc', this.smBarFill, 'class', 'p-bar-fill ' + fw.entryState.toLowerCase());
     this.set('smm', this.smBarMarks, 'html', marks);
@@ -151,7 +154,7 @@ export class HUD {
     // gates
     for (const g of [this.gEntry, this.gExit]) {
       const cm = g.which === 'entry' ? w.sensorLast.ENTRY : w.sensorLast.EXIT;
-      const det = cm < C.CAR_CM;
+      const det = cm < (g.which === 'entry' ? C.ENTRY_CM : C.EXIT_CM);
       this.set(g.which + 'v', g.val, 'html', `${cm >= 999 ? '—' : cm} <small>cm</small> ${det ? '<span class="tag car">CAR</span>' : ''}`);
       this.set(g.which + 'f', g.fill, 'width', Math.min(100, (Math.min(cm, 30) / 30) * 100).toFixed(1) + '%');
       this.set(g.which + 'fc', g.fill, 'class', 'c-fill' + (det ? ' hot' : ''));
@@ -189,7 +192,7 @@ export class HUD {
     }
 
     // console
-    const lines = sim.serialLog.slice(-10);
+    const lines = sim.serialLog.filter((l) => !l.line.startsWith('TWIN ')).slice(-10);
     const html = lines.map((l) => {
       const ts = `<span class="ts">${String(Math.round(l.t)).padStart(6, ' ')}</span>`;
       if (l.dir === 'out') return `<div class="ln out">${ts}<span class="who">ESP32 →</span>${l.line}</div>`;

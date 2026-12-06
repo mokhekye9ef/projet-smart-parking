@@ -3,7 +3,7 @@
 import { P, L } from './world.js';
 import { C } from './firmware.js';
 
-// Registered plates: laptop/parking_server.py seed() + two simulator-only test entries
+// Registered plates: laptop/plate_server.py SEED + two simulator-only test entries
 const DB = { AB123: 'Sami', CD456: 'Lina', EF789: 'Omar', GH012: 'Yasmine (sim)', JK345: 'Karim (sim)' };
 
 const COLORS = { red: '#c8102e', blue: '#1f5fbf', yellow: '#f2b705', white: '#e8e8e8', green: '#1d7a46', orange: '#e8641b', black: '#22252a', teal: '#138d90' };
@@ -52,10 +52,10 @@ export const SCENARIOS = [
     cars: [{ id: 'a', plate: 'AB123', color: COLORS.red, script: visitor() }],
     captions: [
       { text: 'Empty parking. The LCD asks drivers to come forward until the buzzer sounds.' },
-      { when: st('CHECKING'), text: 'Entry HC-SR04 sees the car (< 10 cm): buzzer for 3 s, LCD "Lecture plaque", the ESP32 sends PLATE_REQ over USB.' },
+      { when: st('CHECKING'), text: 'Entry HC-SR04 sees the car (< 15 cm): buzzer for 3 s, LCD "Lecture plaque", the ESP32 sends PLATE_REQ over USB.' },
       { when: (c) => c.seen('laptop'), text: 'The laptop reads the plate from the iPhone camera (OCR) — AB123 is registered → RESULT … 1 AB123.' },
       { when: st('OPEN'), text: (c) => `Accepted after the 3 s buzzer: random free spot ${spotName(c.fw.guideSpot)}, barrier opens, ${spotName(c.fw.guideSpot)} flashes blue, only its white LED stays on.` },
-      { when: (c) => c.seen('gate', (e) => e.gate === 'entry' && e.angle === 0 && e.t > 4000), text: 'The car left the entry sensor 2 s ago: barrier closes, LCD back to "Approchez-vous".' },
+      { when: (c) => c.seen('gate', (e) => e.gate === 'entry' && e.angle === 0 && e.t > 4000), text: 'The car left the entry sensor 6 s ago: barrier closes, LCD back to "Approchez-vous / Places libres".' },
       { when: (c) => c.seen('spot', (e) => e.occupied), text: (c) => { const i = c.fw.occupied.indexOf(true); return `Spot sensor confirms the car: ${spotName(i)} turns green and its reservation is cleared.`; } },
       { when: (c) => c.seen('ledsReset'), text: '3 s after parking the white LEDs return to idle (W2–W5 on). Done.' },
     ],
@@ -87,8 +87,8 @@ export const SCENARIOS = [
       { text: 'P1, P2 and P3 are occupied: all spot LEDs are green.' },
       { when: st('CHECKING'), text: 'AB123 arrives: buzzer, PLATE_REQ.' },
       { when: (c) => c.seen('laptop'), text: 'AB123 is registered → RESULT … 1 AB123.' },
-      { when: st('REFUSED'), text: 'But pickAvailableSpot() finds no free spot → LCD "Parking complet / Veuillez partir".' },
-      { when: (c) => c.seen('state', (e) => e.state === 'IDLE' && e.t > 8000), text: 'The car leaves, the LCD resets.' },
+      { when: st('REFUSED'), text: 'But pickAvailableSpot() finds no free spot → LCD "Parking complet / Attente place...".' },
+      { when: (c) => c.seen('state', (e) => e.state === 'IDLE' && e.t > 8000), text: 'This driver does not wait: the car leaves, the LCD shows "Parking complet / Revenez bientot".' },
     ],
     end: (c) => c.car('a').done && c.fw.entryState === 'IDLE',
   },
@@ -149,7 +149,7 @@ export const SCENARIOS = [
   },
   {
     id: 7, slug: 'wrong_spot', title: 'Car parks in the wrong spot', seed: 17, db: DB,
-    summary: 'The driver ignores the guide light and takes another free spot.',
+    summary: 'The driver ignores the guide light: the ESP32 detects it, warns and frees the reserved spot.',
     cars: [
       { id: 'p3', plate: 'EF789', color: COLORS.white, spot: 2 },
       {
@@ -158,22 +158,18 @@ export const SCENARIOS = [
         })],
       },
     ],
-    rate: (c) => {
-      const p = c.sim.events.find((e) => e.type === 'carParked');
-      return p && !c.seen('reserve', (e) => e.why === 'expired') && c.t - p.t > 3500 ? 8 : 1;
-    },
     captions: [
       { text: 'P3 is taken. A registered car arrives.' },
       { when: st('OPEN'), text: (c) => `The ESP32 assigns ${spotName(c.fw.guideSpot)} and lights its guide LED…` },
-      { when: (c) => c.seen('spot', (e) => e.occupied && e.t > 3000), text: (c) => { const e = c.sim.events.find((x) => x.type === 'spot' && x.occupied && x.t > 3000); return `…but the driver parks in ${spotName(e.spot)}. It turns green — the firmware accepts any free spot.`; } },
-      { when: (c) => c.sim.rate > 1, text: (c) => `${spotName(c.car('a').assigned)} keeps flashing: it is still reserved for a car that will never come. Fast-forward ×8.` },
-      { when: (c) => c.seen('reserve', (e) => e.why === 'expired'), text: 'After 30 s the reservation expires and the guide LEDs return to idle.' },
+      { when: (c) => c.seen('wrongSpot'), text: (c) => { const e = c.sim.events.find((x) => x.type === 'wrongSpot'); return `…but the driver parks in ${spotName(e.spot)}. The ESP32 notices it: short beep, LCD "Mauvaise place! / ${spotName(e.spot)} au lieu de ${spotName(e.expected)}", WRONG_SPOT sent to the laptop.`; } },
+      { when: (c) => c.seen('reserve', (e) => e.why === 'wrongSpot'), text: (c) => `${spotName(c.car('a').assigned)} is released at once (solid blue) instead of staying reserved for 30 s.` },
+      { when: (c) => c.seen('ledsReset'), text: 'The guide LEDs return to idle 3 s later.' },
     ],
-    end: (c) => c.seen('reserve', (e) => e.why === 'expired') && c.t > (c.sim.events.find((e) => e.why === 'expired').t + 1500),
+    end: (c) => c.seen('ledsReset', (e) => c.seen('wrongSpot') && e.t > c.sim.events.find((x) => x.type === 'wrongSpot').t) && c.fw.entryState === 'IDLE',
   },
   {
     id: 8, slug: 'car_exits', title: 'A car leaves the parking', seed: 18, db: DB,
-    summary: 'Spot frees up, exit barrier opens on the exit sensor and closes 2 s after.',
+    summary: 'Spot frees up, exit barrier opens on the exit sensor and closes 6 s after.',
     cars: [
       { id: 'p1', plate: 'CD456', color: COLORS.yellow, spot: 0 },
       { id: 'a', plate: 'AB123', color: COLORS.red, spot: 1, script: [{ do: 'wait', ms: 3200 }, ...leaveSpot(1)] },
@@ -182,8 +178,8 @@ export const SCENARIOS = [
       { text: 'P1 and P2 are occupied (green).' },
       { when: (c) => c.car('a').v > 0.5, text: 'The car in P2 reverses out…' },
       { when: (c) => c.seen('spot', (e) => !e.occupied), text: 'P2 sensor clears → P2 back to blue (free).' },
-      { when: (c) => c.fw.exitOpen, text: 'Exit HC-SR04 sees the car (< 10 cm) → exit barrier opens. No plate check on the way out.' },
-      { when: (c) => c.seen('gate', (e) => e.gate === 'exit' && e.angle === 0 && e.t > 5000), text: 'The car has passed: the exit barrier closes 2 s after the sensor clears.' },
+      { when: (c) => c.fw.exitOpen, text: 'Exit HC-SR04 sees the car (< 6 cm) → exit barrier opens. No plate check on the way out.' },
+      { when: (c) => c.seen('gate', (e) => e.gate === 'exit' && e.angle === 0 && e.t > 5000), text: 'The car has passed: the exit barrier closes 6 s after the sensor clears.' },
     ],
     end: (c) => c.car('a').done && !c.fw.exitOpen,
   },
@@ -224,23 +220,76 @@ export const SCENARIOS = [
   },
   {
     id: 10, slug: 'refused_car_stays', title: 'Refused car that does not leave', seed: 20, db: DB,
-    summary: 'Firmware behaviour worth knowing: the plate check restarts every ~9 s.',
+    summary: 'An unknown plate stays refused: no new buzzer or plate check while the car stays.',
     cars: [{
       id: 'a', plate: 'XY999', color: COLORS.black, script: [
         approach(),
-        { do: 'waitFor', cond: (c) => c.count('serial', (e) => e.line.startsWith('PLATE_REQ')) >= 3 && c.fw.entryState === 'REFUSED' },
-        { do: 'wait', ms: 1500 },
+        { do: 'waitFor', cond: st('REFUSED') },
+        { do: 'wait', ms: 14000 },
         backOut(),
       ],
     }],
     captions: [
       { text: 'An unknown car arrives and simply stays in front of the barrier.' },
       { when: st('REFUSED'), text: '"Plaque inconnue / Veuillez partir" — but the driver does not move.' },
-      { when: (c) => c.count('serial', (e) => e.line.startsWith('PLATE_REQ')) >= 2, text: 'After REFUSED_SHOW_MS (6 s) the ESP32 returns to IDLE, sees the same car again → new PLATE_REQ, buzzer again.' },
-      { when: (c) => c.count('serial', (e) => e.line.startsWith('PLATE_REQ')) >= 3, text: 'This repeats every ~9 s for as long as the car stays (simulated as written, not fixed).' },
-      { when: (c) => c.car('a').reversing, text: 'The driver finally backs away.' },
+      { when: (c) => c.seen('state', (e) => e.state === 'REFUSED') && c.t - c.sim.events.find((e) => e.type === 'state' && e.state === 'REFUSED').t > 7000, text: 'The ESP32 keeps the refusal on the LCD: no new buzzer, no new plate check for the same unknown car.' },
+      { when: (c) => c.car('a').reversing, text: 'The driver finally backs away; the entry is ready for the next car.' },
     ],
     end: (c) => c.car('a').done && c.fw.entryState === 'IDLE',
+  },
+  {
+    id: 11, slug: 'queue_when_full', title: 'Waiting queue when the parking is full', seed: 21, db: DB,
+    summary: 'A registered car waits at the full entry and is let in as soon as a spot frees up.',
+    cars: [
+      { id: 'p1', plate: 'CD456', color: COLORS.yellow, spot: 0 },
+      {
+        id: 'p2', plate: 'EF789', color: COLORS.white, spot: 1, script: [
+          { do: 'waitFor', cond: st('REFUSED') }, { do: 'wait', ms: 3500 }, ...leaveSpot(1),
+        ],
+      },
+      { id: 'p3', plate: 'JK345', color: COLORS.green, spot: 2 },
+      {
+        id: 'a', plate: 'AB123', color: COLORS.red, script: [
+          { do: 'wait', ms: 2600 }, approach(),
+          { do: 'waitFor', cond: st('OPEN') },
+          { do: 'call', fn: (c, car) => { car.assigned = c.fw.guideSpot; } }, { do: 'wait', ms: 700 },
+          park((c, car) => car.assigned),
+        ],
+      },
+    ],
+    captions: [
+      { text: 'All 3 spots are taken. LCD: "Parking complet / Revenez bientot".' },
+      { when: st('CHECKING'), text: 'AB123 arrives anyway: buzzer, PLATE_REQ.' },
+      { when: st('REFUSED'), text: 'Registered but no free spot → "Parking complet / Attente place...". The car waits at the barrier.' },
+      { when: (c) => c.seen('spot', (e) => !e.occupied), text: 'The car in P2 leaves: P2 turns blue.' },
+      { when: (c) => c.seen('queueRecheck'), text: 'The ESP32 sees a free spot while the car is still waiting → new plate check at once.' },
+      { when: st('OPEN'), text: (c) => `Accepted → ${spotName(c.fw.guideSpot)}. The waiting car enters without leaving and coming back.` },
+    ],
+    end: (c) => c.seen('carParked', (e) => e.car === 'a') && c.seen('ledsReset', (e) => e.t > c.sim.events.find((x) => x.type === 'carParked' && x.car === 'a').t),
+    maxMs: 120000,
+  },
+  {
+    id: 12, slug: 'second_chance', title: 'Unreadable plate: second chance', seed: 22, db: DB, laptopOnline: false,
+    summary: 'The first plate read fails (no answer); the ESP32 retries once on its own and the car gets in.',
+    cars: [{
+      id: 'a', plate: 'AB123', color: COLORS.orange, script: [
+        approach(),
+        { do: 'waitFor', cond: st('REFUSED') },
+        { do: 'call', fn: (c) => { c.laptop.online = true; } },
+        { do: 'waitFor', cond: st('OPEN') },
+        { do: 'call', fn: (c, car) => { car.assigned = c.fw.guideSpot; } }, { do: 'wait', ms: 700 },
+        park((c, car) => car.assigned),
+      ],
+    }],
+    captions: [
+      { text: 'The camera is blocked for a moment (glare, a hand in front of the lens…).' },
+      { when: st('CHECKING'), text: 'Car detected: buzzer, PLATE_REQ… no answer.' },
+      { when: st('REFUSED'), text: '8 s without answer → "Plaque illisible". The camera is clear again, the car stays.' },
+      { when: (c) => c.count('serial', (e) => e.line.startsWith('PLATE_REQ')) >= 2, text: '6 s later the ESP32 tries once more (MAX_CHECKS = 2): new buzzer, new PLATE_REQ.' },
+      { when: st('OPEN'), text: (c) => `This time the plate is read: AB123 accepted → ${spotName(c.fw.guideSpot)}.` },
+    ],
+    end: (c) => c.seen('carParked', (e) => e.car === 'a') && c.seen('ledsReset'),
+    maxMs: 120000,
   },
 ];
 

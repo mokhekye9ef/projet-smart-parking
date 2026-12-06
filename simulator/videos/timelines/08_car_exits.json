@@ -5,23 +5,28 @@
   "title": "A car leaves the parking"
  },
  "constants": {
-  "CAR_CM": 10,
+  "ENTRY_CM": 15,
+  "EXIT_CM": 6,
   "SPOT_CM": 8,
-  "P3_CAR_MV": 1400,
+  "P3_CAR_MV": 1800,
   "FC51_CAR_LEVEL": 0,
   "GATE_CLOSED": 0,
   "GATE_OPEN": 90,
   "BUZZ_MS": 3000,
   "PLATE_WAIT_MS": 8000,
   "REFUSED_SHOW_MS": 6000,
-  "CLEAR_MS": 2000,
+  "CLEAR_MS": 6000,
   "RESERVE_MS": 30000,
   "RESET_WAIT_MS": 3000,
-  "BLINK_MS": 400
+  "BLINK_MS": 400,
+  "NOTICE_MS": 4000,
+  "ALERT_BEEP_MS": 400,
+  "TWIN_EVERY_MS": 2000,
+  "MAX_CHECKS": 2
  },
  "loopMs": 100,
  "setupMs": 1800,
- "durationMs": 19067,
+ "durationMs": 21633,
  "events": [
   {
    "t": 0,
@@ -160,11 +165,11 @@
    "millis": 0,
    "type": "lcd",
    "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l2": "Places libres: 3",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -208,7 +213,51 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 1800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -252,7 +301,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -296,7 +345,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -340,7 +389,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -384,7 +433,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -420,6 +469,182 @@
    }
   },
   {
+   "t": 1900,
+   "millis": 1900,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 2000,
+   "millis": 2000,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "Places libres: 1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 1"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 2000,
+   "millis": 2000,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 1"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 4017,
+   "millis": 4000,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 1"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
    "t": 4117,
    "millis": 4100,
    "type": "serial",
@@ -428,7 +653,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 1"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -472,7 +697,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 1"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -508,15 +733,279 @@
    }
   },
   {
-   "t": 12117,
-   "millis": 12100,
+   "t": 4117,
+   "millis": 4100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 1"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 4217,
+   "millis": 4200,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 4217,
+   "millis": 4200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 8200,
+   "millis": 8200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10217,
+   "millis": 10200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12217,
+   "millis": 12200,
    "type": "gate",
    "gate": "exit",
    "angle": 90,
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 2"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -552,15 +1041,234 @@
    }
   },
   {
-   "t": 15017,
-   "millis": 15000,
+   "t": 12217,
+   "millis": 12200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 1 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 15217,
+   "millis": 15200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16633,
+   "millis": 16600,
+   "type": "carGone",
+   "car": "a",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 17217,
+   "millis": 17200,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 19117,
+   "millis": 19100,
    "type": "gate",
    "gate": "exit",
    "angle": 0,
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 2"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -596,14 +1304,15 @@
    }
   },
   {
-   "t": 16550,
-   "millis": 16500,
-   "type": "carGone",
-   "car": "a",
+   "t": 19117,
+   "millis": 19100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 2"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -639,13 +1348,57 @@
    }
   },
   {
-   "t": 16550,
-   "millis": 16500,
+   "t": 19117,
+   "millis": 19100,
    "type": "scenarioEnd",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      1
+     ],
+     "green": [
+      1,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 21100,
+   "millis": 21100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 2"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -688,6 +1441,11 @@
    "line": "Parking ready"
   },
   {
+   "t": 1800,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
    "t": 1900,
    "dir": "out",
    "line": "Spot P1 occupied"
@@ -698,9 +1456,79 @@
    "line": "Spot P2 occupied"
   },
   {
+   "t": 1900,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 2000,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 1"
+  },
+  {
+   "t": 4017,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 110 000 1111 Approchez-vous|Places libres: 1"
+  },
+  {
    "t": 4117,
    "dir": "out",
    "line": "Spot P2 free"
+  },
+  {
+   "t": 4117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 1"
+  },
+  {
+   "t": 4217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 6200,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 8200,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 10217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 12217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 1 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 13217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 15217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 17217,
+   "dir": "out",
+   "line": "TWIN IDLE 0 90 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 19117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
+  },
+  {
+   "t": 21100,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 100 000 1111 Approchez-vous|Places libres: 2"
   }
  ],
  "captions": [
@@ -717,18 +1545,12 @@
    "text": "P2 sensor clears → P2 back to blue (free)."
   },
   {
-   "t": 12117,
-   "text": "Exit HC-SR04 sees the car (< 10 cm) → exit barrier opens. No plate check on the way out."
+   "t": 12217,
+   "text": "Exit HC-SR04 sees the car (< 6 cm) → exit barrier opens. No plate check on the way out."
   },
   {
-   "t": 15017,
-   "text": "The car has passed: the exit barrier closes 2 s after the sensor clears."
+   "t": 19117,
+   "text": "The car has passed: the exit barrier closes 6 s after the sensor clears."
   }
- ],
- "video": {
-  "file": "08_car_exits.mp4",
-  "fps": 60,
-  "frames": 1145,
-  "durationS": 19.08
- }
+ ]
 }

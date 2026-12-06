@@ -15,8 +15,13 @@ import time
 import urllib.request
 from pathlib import Path
 
+import http.client
+
 import cv2
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import plate_server  # noqa: E402  (unit tests of the parser and the plate masking)
 
 SERVER = Path(__file__).resolve().parent.parent / "plate_server.py"
 ESP32_WAIT_S = 8.0          # PLATE_WAIT_MS in the sketch
@@ -89,6 +94,20 @@ class FakeEsp32:
         with urllib.request.urlopen(req, timeout=3) as r:
             data = r.read().decode()
         return json.loads(data) if path == "/api/status" else data
+
+    def get(self, path):
+        """GET without any URL normalisation: returns (status, body text)."""
+        c = http.client.HTTPConnection("127.0.0.1", self.http, timeout=3)
+        c.request("GET", path)
+        r = c.getresponse()
+        body = r.read().decode(errors="replace")
+        c.close()
+        return r.status, body
+
+    def json(self, path, body=None):
+        if body is None:
+            return json.loads(self.get(path)[1])
+        return json.loads(self.api(path, body))
 
     def wait_status(self, cond, timeout):
         end = time.monotonic() + timeout
@@ -169,6 +188,82 @@ def main():
             check("unreadable -> no answer, ESP32 shows 'Plaque illisible'", line is None, repr(line))
         finally:
             esp.close()
+
+        print("6. Digital twin, wrong spot, statistics, visitor pass, twin files")
+        esp = FakeEsp32("none", tmp)
+        try:
+            esp.send("TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3")
+            tw = None
+            for _ in range(15):
+                tw = esp.json("/api/twin")
+                if tw["line"]:
+                    break
+                time.sleep(0.2)
+            check("TWIN line relayed on /api/twin", tw["line"].endswith("Places libres: 3") and tw["age"] < 4, repr(tw))
+            esp.send("TWIN OPEN 90 0 0 1 0 000 010 0100 Bienvenue AB123|Votre place: P2")
+            check("spot states taken from the TWIN line",
+                  esp.wait_status(lambda s: s["spots"]["2"] == "reserved" and s["twin_age"] < 4, 3) is not None)
+            esp.send("Plate AB123 accepted -> P2")
+            esp.send("WRONG_SPOT P1 expected P2")
+            s = esp.wait_status(lambda s: s["spot_plates"]["1"] == "AB123" and s["spot_plates"]["2"] == "", 3)
+            check("wrong spot moves the plate to P1", s is not None)
+            check("wrong spot shown in the decisions", s and any("mauvaise place" in e["result"] for e in s["events"]))
+            esp.send("Spot P1 occupied")
+            time.sleep(1.2)
+            esp.send("Spot P1 free")
+            st = None
+            for _ in range(15):
+                st = esp.json("/api/stats")
+                if st["stays"] == 1:
+                    break
+                time.sleep(0.2)
+            check("stay recorded with its duration", st["stays"] == 1 and st["avg_stay_min"] is not None, repr(st))
+            check("stats count accepted + wrong spot", st["accepted"] == 1 and st["wrong_spot"] == 1, repr(st))
+            hist = esp.json("/api/twin/history?minutes=5")
+            check("twin history kept for the replay", len(hist["lines"]) == 2, f"{len(hist['lines'])} lines")
+
+            esp.send("PLATE_REQ 9")
+            time.sleep(0.3)
+            esp.api("/api/plate", {"id": 9, "plate": "AB123"})
+            check("registered plate answered", esp.wait_line("RESULT", ESP32_WAIT_S) == "RESULT 9 1 AB123")
+            esp.send("Plate AB123 refused")
+            check("registered but refused = parking full", esp.wait_status(
+                lambda s: s["stats"]["full"] == 1 and any("parking complet" in e["result"] for e in s["events"]), 3) is not None)
+
+            esp.json("/api/plates/add", {"plate": "vi-001", "owner": "Visiteur", "hours": 0.0006})   # ~2 s pass
+            plates = esp.json("/api/plates")
+            check("visitor pass listed", any(p["plate"] == "VI001" and p["until"] and p["valid"] for p in plates))
+            esp.send("PLATE_REQ 10")
+            time.sleep(0.3)
+            esp.api("/api/plate", {"id": 10, "plate": "VI001"})
+            check("visitor accepted while the pass is valid", esp.wait_line("RESULT", ESP32_WAIT_S) == "RESULT 10 1 VI001")
+            time.sleep(2.5)
+            esp.send("PLATE_REQ 11")
+            time.sleep(0.3)
+            esp.api("/api/plate", {"id": 11, "plate": "VI001"})
+            check("visitor refused once the pass expired", esp.wait_line("RESULT", ESP32_WAIT_S) == "RESULT 11 0 VI001")
+            check("plate removed from the dashboard", esp.json("/api/plates/remove", {"plate": "CD456"})["removed"] == 1)
+
+            code, body = esp.get("/twin/")
+            check("twin page served", code == 200 and "JUMEAU" in body.upper())
+            code, body = esp.get("/twin/sim/twinmodel.js")
+            check("twin model served", code == 200 and "parseTwin" in body)
+            check("no access outside the simulator folder", esp.get("/twin/../laptop/plate_server.py")[0] == 404
+                  and esp.get("/twin/%2e%2e/laptop/plate_server.py")[0] == 404)
+            if (plate_server.SIM_DIR / "node_modules" / "three").is_dir():
+                check("three.js served for the 3D scene", esp.get("/twin/node_modules/three/build/three.module.js")[0] == 200)
+        finally:
+            esp.close()
+
+        print("7. Parser and privacy helpers")
+        t = plate_server.parse_twin("TWIN OPEN 90 0 1 1 0 010 100 1000 Bienvenue AB123|Votre place: P1")
+        check("parse_twin reads every field", t == {
+            "state": "OPEN", "entry": 90, "exit": 0, "buzzer": True, "car_in": True, "car_out": False,
+            "occ": [False, True, False], "res": [True, False, False], "white": [True, False, False, False],
+            "lcd": ["Bienvenue AB123", "Votre place: P1"]}, repr(t))
+        check("parse_twin rejects other lines", plate_server.parse_twin("Spot P1 free") is None
+              and plate_server.parse_twin("TWIN OPEN x") is None)
+        check("plates masked for screens on the network", plate_server.mask("AB123") == "AB\u2022\u2022\u2022")
 
     print("\nALL PASSED" if not failures else f"\n{len(failures)} FAILED: {failures}")
     sys.exit(1 if failures else 0)

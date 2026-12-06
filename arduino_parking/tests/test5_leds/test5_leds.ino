@@ -7,7 +7,7 @@
 
 const int SPOT_BLUE[3]  = {4, 17, 14};      // P1, P2, P3 blue leg
 const int SPOT_GREEN[3] = {16, 5, 26};      // P1, P2, P3 green leg
-const int WHITE[4]      = {23, 27, 15, 2};  // W2, W3, W4, W5
+const int WHITE[4]      = {23, 15, 2, 27};  // W2, W3, W4, W5 (as wired on the board)
 const char* WNAME[4]    = {"W2 (in front of P1)", "W3 (in front of P2)", "W4 (in front of P3)", "W5 (exit)"};
 
 void allOff() {

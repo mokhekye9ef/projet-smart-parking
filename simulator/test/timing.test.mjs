@@ -49,7 +49,8 @@ for (const sc of SCENARIOS) {
         // the entry gate closes CLEAR_MS after the entry sensor stopped seeing the car
         const close = find('gate', (e) => e.gate === 'entry' && e.angle === 0, decision.millis);
         check('entry gate closes after the car passed', !!close);
-        if (close) check('LCD back to default when the barrier closes', close.snapshot.lcd[0] === 'Approchez-vous' || find('lcd', (e) => e.l1 === 'Approchez-vous', close.millis)?.millis - close.millis < 5);
+        const idleText = ['Approchez-vous', 'Parking complet', 'Mauvaise place!'];
+        if (close) check('LCD back to the idle text when the barrier closes', idleText.includes(close.snapshot.lcd[0]) || find('lcd', (e) => idleText.includes(e.l1), close.millis)?.millis - close.millis < 5);
       }
       if (decision.state === 'REFUSED' && lcd === 'Plaque inconnue') check('unknown plate never opens the barrier', !find('gate', (e) => e.gate === 'entry' && e.angle === 90, decision.millis) || sc.slug === 'rush_hour');
     }
@@ -74,8 +75,23 @@ for (const sc of SCENARIOS) {
   const expectLcd = { registered_car: 'Bienvenue AB123', unknown_plate: 'Plaque inconnue', parking_full: 'Parking complet', laptop_no_answer: 'Plaque illisible' };
   if (expectLcd[sc.slug]) check(`LCD shows "${expectLcd[sc.slug]}"`, lcds.includes(expectLcd[sc.slug]));
   if (sc.slug === 'car_leaves_early') check('late RESULT ignored', !!find('answerIgnored'));
-  if (sc.slug === 'reservation_timeout' || sc.slug === 'wrong_spot') check('reservation expired', !!find('reserve', (e) => e.why === 'expired'));
-  if (sc.slug === 'refused_car_stays') check('plate check restarts while the car stays', all('serial', (e) => e.line.startsWith('PLATE_REQ')).length >= 3);
+  const reqs = all('serial', (e) => e.line.startsWith('PLATE_REQ')).length;
+  if (sc.slug === 'reservation_timeout') check('reservation expired', !!find('reserve', (e) => e.why === 'expired'));
+  if (sc.slug === 'wrong_spot') {
+    check('wrong spot detected and reported', !!find('wrongSpot') && !!find('serial', (e) => e.line.startsWith('WRONG_SPOT')));
+    check('reserved spot freed at once', !!find('reserve', (e) => e.why === 'wrongSpot') && !find('reserve', (e) => e.why === 'expired'));
+    check('LCD shows "Mauvaise place!"', lcds.includes('Mauvaise place!'));
+  }
+  if (sc.slug === 'refused_car_stays') check('unknown car that stays is checked only once', reqs === 1, `${reqs} PLATE_REQ`);
+  if (sc.slug === 'queue_when_full') {
+    check('waiting car re-checked when a spot frees up', !!find('queueRecheck'));
+    check('waiting car finally accepted', lcds.includes('Parking complet') && !!find('state', (e) => e.state === 'OPEN'));
+  }
+  if (sc.slug === 'second_chance') check('unreadable plate retried once, then accepted', reqs === 2 && lcds.includes('Plaque illisible') && !!find('state', (e) => e.state === 'OPEN'), `${reqs} PLATE_REQ`);
+  if (sc.slug === 'laptop_no_answer') check('unreadable plate retried at most MAX_CHECKS times', reqs <= C.MAX_CHECKS, `${reqs} PLATE_REQ`);
+  // the TWIN line is sent on every change and at least every TWIN_EVERY_MS
+  const twins = all('serial', (e) => e.line.startsWith('TWIN '));
+  check('TWIN heartbeat', twins.length > 0 && twins.every((e, i) => i === 0 || e.millis - twins[i - 1].millis <= C.TWIN_EVERY_MS + TOL));
   if (sc.slug === 'rush_hour') {
     check('rush hour: 4 accepted', all('reserve', (e) => e.reserved).length === 4, `${all('reserve', (e) => e.reserved).length}`);
     check('rush hour: unknown + full refusals', lcds.includes('Plaque inconnue') && lcds.includes('Parking complet'));

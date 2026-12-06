@@ -5,19 +5,24 @@
   "title": "Parking full"
  },
  "constants": {
-  "CAR_CM": 10,
+  "ENTRY_CM": 15,
+  "EXIT_CM": 6,
   "SPOT_CM": 8,
-  "P3_CAR_MV": 1400,
+  "P3_CAR_MV": 1800,
   "FC51_CAR_LEVEL": 0,
   "GATE_CLOSED": 0,
   "GATE_OPEN": 90,
   "BUZZ_MS": 3000,
   "PLATE_WAIT_MS": 8000,
   "REFUSED_SHOW_MS": 6000,
-  "CLEAR_MS": 2000,
+  "CLEAR_MS": 6000,
   "RESERVE_MS": 30000,
   "RESET_WAIT_MS": 3000,
-  "BLINK_MS": 400
+  "BLINK_MS": 400,
+  "NOTICE_MS": 4000,
+  "ALERT_BEEP_MS": 400,
+  "TWIN_EVERY_MS": 2000,
+  "MAX_CHECKS": 2
  },
  "loopMs": 100,
  "setupMs": 1800,
@@ -160,11 +165,11 @@
    "millis": 0,
    "type": "lcd",
    "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l2": "Places libres: 3",
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -208,7 +213,51 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 1800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -252,7 +301,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -296,7 +345,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -340,7 +389,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -384,7 +433,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -428,7 +477,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -472,7 +521,7 @@
    "snapshot": {
     "lcd": [
      "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Places libres: 3"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -508,14 +557,190 @@
    }
   },
   {
+   "t": 1900,
+   "millis": 1900,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Approchez-vous|Places libres: 3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "Places libres: 3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 2000,
+   "millis": 2000,
+   "type": "lcd",
+   "l1": "Parking complet",
+   "l2": "Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 2000,
+   "millis": 2000,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 4017,
+   "millis": 4000,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
    "t": 5800,
    "millis": 5800,
    "type": "buzzer",
    "on": true,
    "snapshot": {
     "lcd": [
-     "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Parking complet",
+     "Revenez bientot"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -557,8 +782,8 @@
    "state": "CHECKING",
    "snapshot": {
     "lcd": [
-     "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Parking complet",
+     "Revenez bientot"
     ],
     "state": "CHECKING",
     "entryGate": 0,
@@ -643,6 +868,94 @@
    "type": "serial",
    "dir": "out",
    "line": "PLATE_REQ 1",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5800,
+   "millis": 5800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 111 000 1111 Lecture plaque|Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 7800,
+   "millis": 7800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 111 000 1111 Lecture plaque|Patientez...",
    "snapshot": {
     "lcd": [
      "Lecture plaque",
@@ -862,11 +1175,11 @@
    "millis": 8800,
    "type": "lcd",
    "l1": "Parking complet",
-   "l2": "Veuillez partir",
+   "l2": "Attente place...",
    "snapshot": {
     "lcd": [
      "Parking complet",
-     "Veuillez partir"
+     "Attente place..."
     ],
     "state": "REFUSED",
     "entryGate": 0,
@@ -910,7 +1223,95 @@
    "snapshot": {
     "lcd": [
      "Parking complet",
-     "Veuillez partir"
+     "Attente place..."
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 8800,
+   "millis": 8800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 111 000 1111 Parking complet|Attente place...",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Attente place..."
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10817,
+   "millis": 10800,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 111 000 1111 Parking complet|Attente place...",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Attente place..."
     ],
     "state": "REFUSED",
     "entryGate": 0,
@@ -953,7 +1354,7 @@
    "snapshot": {
     "lcd": [
      "Parking complet",
-     "Veuillez partir"
+     "Attente place..."
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -992,12 +1393,144 @@
    "t": 12117,
    "millis": 12100,
    "type": "lcd",
-   "l1": "Approchez-vous",
-   "l2": "jusqu'a sonnerie",
+   "l1": "Parking complet",
+   "l2": "Revenez bientot",
    "snapshot": {
     "lcd": [
-     "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12117,
+   "millis": 12100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 14117,
+   "millis": 14100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16117,
+   "millis": 16100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -1039,8 +1572,8 @@
    "car": "a",
    "snapshot": {
     "lcd": [
-     "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Parking complet",
+     "Revenez bientot"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -1081,8 +1614,52 @@
    "type": "scenarioEnd",
    "snapshot": {
     "lcd": [
-     "Approchez-vous",
-     "jusqu'a sonnerie"
+     "Parking complet",
+     "Revenez bientot"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 18117,
+   "millis": 18100,
+   "type": "serial",
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Revenez bientot"
     ],
     "state": "IDLE",
     "entryGate": 0,
@@ -1125,6 +1702,11 @@
    "line": "Parking ready"
   },
   {
+   "t": 1800,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 000 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
    "t": 1900,
    "dir": "out",
    "line": "Spot P1 occupied"
@@ -1140,9 +1722,34 @@
    "line": "Spot P3 occupied"
   },
   {
+   "t": 1900,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Approchez-vous|Places libres: 3"
+  },
+  {
+   "t": 2000,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
+  },
+  {
+   "t": 4017,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
+  },
+  {
    "t": 5800,
    "dir": "out",
    "line": "PLATE_REQ 1"
+  },
+  {
+   "t": 5800,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 111 000 1111 Lecture plaque|Patientez..."
+  },
+  {
+   "t": 7800,
+   "dir": "out",
+   "line": "TWIN CHECKING 0 0 1 1 0 111 000 1111 Lecture plaque|Patientez..."
   },
   {
    "t": 8000,
@@ -1153,6 +1760,36 @@
    "t": 8800,
    "dir": "out",
    "line": "Plate AB123 refused"
+  },
+  {
+   "t": 8800,
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 111 000 1111 Parking complet|Attente place..."
+  },
+  {
+   "t": 10817,
+   "dir": "out",
+   "line": "TWIN REFUSED 0 0 0 1 0 111 000 1111 Parking complet|Attente place..."
+  },
+  {
+   "t": 12117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
+  },
+  {
+   "t": 14117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
+  },
+  {
+   "t": 16117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
+  },
+  {
+   "t": 18117,
+   "dir": "out",
+   "line": "TWIN IDLE 0 0 0 0 0 111 000 1111 Parking complet|Revenez bientot"
   }
  ],
  "captions": [
@@ -1170,17 +1807,11 @@
   },
   {
    "t": 8800,
-   "text": "But pickAvailableSpot() finds no free spot → LCD \"Parking complet / Veuillez partir\"."
+   "text": "But pickAvailableSpot() finds no free spot → LCD \"Parking complet / Attente place...\"."
   },
   {
    "t": 12117,
-   "text": "The car leaves, the LCD resets."
+   "text": "This driver does not wait: the car leaves, the LCD shows \"Parking complet / Revenez bientot\"."
   }
- ],
- "video": {
-  "file": "03_parking_full.mp4",
-  "fps": 60,
-  "frames": 1152,
-  "durationS": 19.2
- }
+ ]
 }
