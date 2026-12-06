@@ -1,0 +1,6046 @@
+{
+ "scenario": {
+  "id": 9,
+  "slug": "rush_hour",
+  "title": "Rush hour"
+ },
+ "constants": {
+  "CAR_CM": 10,
+  "SPOT_CM": 8,
+  "P3_CAR_MV": 1400,
+  "FC51_CAR_LEVEL": 0,
+  "GATE_CLOSED": 0,
+  "GATE_OPEN": 90,
+  "BUZZ_MS": 3000,
+  "PLATE_WAIT_MS": 8000,
+  "REFUSED_SHOW_MS": 6000,
+  "CLEAR_MS": 2000,
+  "RESERVE_MS": 30000,
+  "RESET_WAIT_MS": 3000,
+  "BLINK_MS": 400
+ },
+ "loopMs": 100,
+ "setupMs": 1800,
+ "durationMs": 93217,
+ "events": [
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "",
+     ""
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "gate",
+   "gate": "exit",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "",
+     ""
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "lcd",
+   "l1": "Smart Parking",
+   "l2": "Demarrage...",
+   "snapshot": {
+    "lcd": [
+     "Smart Parking",
+     "Demarrage..."
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 0,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 0,
+   "type": "serial",
+   "dir": "out",
+   "line": "Parking ready",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 3217,
+   "millis": 3200,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 3217,
+   "millis": 3200,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 3217,
+   "millis": 3200,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 3217,
+   "millis": 3200,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 1",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5417,
+   "millis": 5400,
+   "type": "laptop",
+   "line": "RESULT 1 1 AB123",
+   "plate": "AB123",
+   "ok": true,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5500,
+   "millis": 5500,
+   "type": "answer",
+   "id": 1,
+   "ok": true,
+   "plate": "AB123",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "reserve",
+   "spot": 1,
+   "reserved": true,
+   "plate": "AB123",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "guide",
+   "spot": 1,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 90,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "state",
+   "state": "OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "lcd",
+   "l1": "Bienvenue AB123",
+   "l2": "Votre place: P2",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue AB123",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 6200,
+   "millis": 6200,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate AB123 accepted -> P2",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue AB123",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10017,
+   "millis": 10000,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "Bienvenue AB123",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10017,
+   "millis": 10000,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue AB123",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10017,
+   "millis": 10000,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue AB123",
+     "Votre place: P2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 10017,
+   "millis": 10000,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12417,
+   "millis": 12400,
+   "type": "serial",
+   "dir": "out",
+   "line": "Spot P2 occupied",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12417,
+   "millis": 12400,
+   "type": "spot",
+   "spot": 1,
+   "occupied": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12417,
+   "millis": 12400,
+   "type": "reserve",
+   "spot": 1,
+   "reserved": false,
+   "why": "parked",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 12833,
+   "millis": 12800,
+   "type": "carParked",
+   "car": "c1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 13217,
+   "millis": 13200,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 2",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 15417,
+   "millis": 15400,
+   "type": "guide",
+   "spot": -1,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 15417,
+   "millis": 15400,
+   "type": "ledsReset",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 15433,
+   "millis": 15400,
+   "type": "laptop",
+   "line": "RESULT 2 0 XY999",
+   "plate": "XY999",
+   "ok": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 15517,
+   "millis": 15500,
+   "type": "answer",
+   "id": 2,
+   "ok": false,
+   "plate": "XY999",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16217,
+   "millis": 16200,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16217,
+   "millis": 16200,
+   "type": "state",
+   "state": "REFUSED",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16217,
+   "millis": 16200,
+   "type": "lcd",
+   "l1": "Plaque inconnue",
+   "l2": "Veuillez partir",
+   "snapshot": {
+    "lcd": [
+     "Plaque inconnue",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 16217,
+   "millis": 16200,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate XY999 refused",
+   "snapshot": {
+    "lcd": [
+     "Plaque inconnue",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 18817,
+   "millis": 18800,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Plaque inconnue",
+     "Veuillez partir"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 18817,
+   "millis": 18800,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 23283,
+   "millis": 23200,
+   "type": "carGone",
+   "car": "c2",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 26500,
+   "millis": 26500,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 26500,
+   "millis": 26500,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 26500,
+   "millis": 26500,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 26500,
+   "millis": 26500,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 3",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 28700,
+   "millis": 28700,
+   "type": "laptop",
+   "line": "RESULT 3 1 CD456",
+   "plate": "CD456",
+   "ok": true,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 28800,
+   "millis": 28800,
+   "type": "answer",
+   "id": 3,
+   "ok": true,
+   "plate": "CD456",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "reserve",
+   "spot": 0,
+   "reserved": true,
+   "plate": "CD456",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "guide",
+   "spot": 0,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 90,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "state",
+   "state": "OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "lcd",
+   "l1": "Bienvenue CD456",
+   "l2": "Votre place: P1",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue CD456",
+     "Votre place: P1"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 29500,
+   "millis": 29500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate CD456 accepted -> P1",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue CD456",
+     "Votre place: P1"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 33300,
+   "millis": 33300,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "Bienvenue CD456",
+     "Votre place: P1"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 33300,
+   "millis": 33300,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue CD456",
+     "Votre place: P1"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 33300,
+   "millis": 33300,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue CD456",
+     "Votre place: P1"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 33300,
+   "millis": 33300,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     false,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 34500,
+   "millis": 34500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Spot P1 occupied",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 34500,
+   "millis": 34500,
+   "type": "spot",
+   "spot": 0,
+   "occupied": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 34500,
+   "millis": 34500,
+   "type": "reserve",
+   "spot": 0,
+   "reserved": false,
+   "why": "parked",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      0,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 35033,
+   "millis": 35000,
+   "type": "carParked",
+   "car": "c3",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 36500,
+   "millis": 36500,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 36500,
+   "millis": 36500,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 36500,
+   "millis": 36500,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 36500,
+   "millis": 36500,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 4",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 0,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 37500,
+   "millis": 37500,
+   "type": "guide",
+   "spot": -1,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 37500,
+   "millis": 37500,
+   "type": "ledsReset",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 38717,
+   "millis": 38700,
+   "type": "laptop",
+   "line": "RESULT 4 1 EF789",
+   "plate": "EF789",
+   "ok": true,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 38800,
+   "millis": 38800,
+   "type": "answer",
+   "id": 4,
+   "ok": true,
+   "plate": "EF789",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "reserve",
+   "spot": 2,
+   "reserved": true,
+   "plate": "EF789",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "guide",
+   "spot": 2,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 90,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "state",
+   "state": "OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "lcd",
+   "l1": "Bienvenue EF789",
+   "l2": "Votre place: P3",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue EF789",
+     "Votre place: P3"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 39517,
+   "millis": 39500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate EF789 accepted -> P3",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue EF789",
+     "Votre place: P3"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      1
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 43317,
+   "millis": 43300,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "Bienvenue EF789",
+     "Votre place: P3"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 43317,
+   "millis": 43300,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue EF789",
+     "Votre place: P3"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 43317,
+   "millis": 43300,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue EF789",
+     "Votre place: P3"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 43317,
+   "millis": 43300,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 46717,
+   "millis": 46700,
+   "type": "serial",
+   "dir": "out",
+   "line": "Spot P3 occupied",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 46717,
+   "millis": 46700,
+   "type": "spot",
+   "spot": 2,
+   "occupied": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "t": 46717,
+   "millis": 46700,
+   "type": "reserve",
+   "spot": 2,
+   "reserved": false,
+   "why": "parked",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      0
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 47267,
+   "millis": 47200,
+   "type": "carParked",
+   "car": "c4",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 0,
+     "W4": 1,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 49717,
+   "millis": 49700,
+   "type": "guide",
+   "spot": -1,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 49717,
+   "millis": 49700,
+   "type": "ledsReset",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 50517,
+   "millis": 50500,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 50517,
+   "millis": 50500,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 50517,
+   "millis": 50500,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 50517,
+   "millis": 50500,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 5",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 52733,
+   "millis": 52700,
+   "type": "laptop",
+   "line": "RESULT 5 1 GH012",
+   "plate": "GH012",
+   "ok": true,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 52817,
+   "millis": 52800,
+   "type": "answer",
+   "id": 5,
+   "ok": true,
+   "plate": "GH012",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 53517,
+   "millis": 53500,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 53517,
+   "millis": 53500,
+   "type": "state",
+   "state": "REFUSED",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 53517,
+   "millis": 53500,
+   "type": "lcd",
+   "l1": "Parking complet",
+   "l2": "Veuillez partir",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 53517,
+   "millis": 53500,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate GH012 refused",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Veuillez partir"
+    ],
+    "state": "REFUSED",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 56517,
+   "millis": 56500,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Parking complet",
+     "Veuillez partir"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 56517,
+   "millis": 56500,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 61067,
+   "millis": 61000,
+   "type": "carGone",
+   "car": "c5",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 62817,
+   "millis": 62800,
+   "type": "serial",
+   "dir": "out",
+   "line": "Spot P2 free",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 62817,
+   "millis": 62800,
+   "type": "spot",
+   "spot": 1,
+   "occupied": false,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 70817,
+   "millis": 70800,
+   "type": "gate",
+   "gate": "exit",
+   "angle": 90,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 90,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 73717,
+   "millis": 73700,
+   "type": "gate",
+   "gate": "exit",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 75233,
+   "millis": 75200,
+   "type": "carGone",
+   "car": "c1",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 78417,
+   "millis": 78400,
+   "type": "buzzer",
+   "on": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 78417,
+   "millis": 78400,
+   "type": "state",
+   "state": "CHECKING",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 78417,
+   "millis": 78400,
+   "type": "lcd",
+   "l1": "Lecture plaque",
+   "l2": "Patientez...",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 78417,
+   "millis": 78400,
+   "type": "serial",
+   "dir": "out",
+   "line": "PLATE_REQ 6",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 80617,
+   "millis": 80600,
+   "type": "laptop",
+   "line": "RESULT 6 1 GH012",
+   "plate": "GH012",
+   "ok": true,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 80700,
+   "millis": 80700,
+   "type": "answer",
+   "id": 6,
+   "ok": true,
+   "plate": "GH012",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": true,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "buzzer",
+   "on": false,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "reserve",
+   "spot": 1,
+   "reserved": true,
+   "plate": "GH012",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "guide",
+   "spot": 1,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 90,
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "CHECKING",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "state",
+   "state": "OPEN",
+   "snapshot": {
+    "lcd": [
+     "Lecture plaque",
+     "Patientez..."
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "lcd",
+   "l1": "Bienvenue GH012",
+   "l2": "Votre place: P2",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue GH012",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 81400,
+   "millis": 81400,
+   "type": "serial",
+   "dir": "out",
+   "line": "Plate GH012 accepted -> P2",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue GH012",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 90,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 85200,
+   "millis": 85200,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "Bienvenue GH012",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 85200,
+   "millis": 85200,
+   "type": "serial",
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue GH012",
+     "Votre place: P2"
+    ],
+    "state": "OPEN",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 85200,
+   "millis": 85200,
+   "type": "state",
+   "state": "IDLE",
+   "snapshot": {
+    "lcd": [
+     "Bienvenue GH012",
+     "Votre place: P2"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 85200,
+   "millis": 85200,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     false,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 87700,
+   "millis": 87700,
+   "type": "serial",
+   "dir": "out",
+   "line": "Spot P2 occupied",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 87700,
+   "millis": 87700,
+   "type": "spot",
+   "spot": 1,
+   "occupied": true,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "t": 87700,
+   "millis": 87700,
+   "type": "reserve",
+   "spot": 1,
+   "reserved": false,
+   "why": "parked",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      1,
+      0
+     ],
+     "green": [
+      1,
+      0,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 88067,
+   "millis": 88000,
+   "type": "carParked",
+   "car": "c1x",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 0,
+     "W3": 1,
+     "W4": 0,
+     "W5": 0
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 90700,
+   "millis": 90700,
+   "type": "guide",
+   "spot": -1,
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 90700,
+   "millis": 90700,
+   "type": "ledsReset",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 90700,
+   "millis": 90700,
+   "type": "scenarioEnd",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      0,
+      0,
+      0
+     ],
+     "green": [
+      1,
+      1,
+      1
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     true,
+     true,
+     true
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  }
+ ],
+ "serial": [
+  {
+   "t": 1800,
+   "dir": "out",
+   "line": "Parking ready"
+  },
+  {
+   "t": 3217,
+   "dir": "out",
+   "line": "PLATE_REQ 1"
+  },
+  {
+   "t": 5417,
+   "dir": "in",
+   "line": "RESULT 1 1 AB123"
+  },
+  {
+   "t": 6200,
+   "dir": "out",
+   "line": "Entry gate -> OPEN"
+  },
+  {
+   "t": 6200,
+   "dir": "out",
+   "line": "Plate AB123 accepted -> P2"
+  },
+  {
+   "t": 10017,
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)"
+  },
+  {
+   "t": 12417,
+   "dir": "out",
+   "line": "Spot P2 occupied"
+  },
+  {
+   "t": 13217,
+   "dir": "out",
+   "line": "PLATE_REQ 2"
+  },
+  {
+   "t": 15433,
+   "dir": "in",
+   "line": "RESULT 2 0 XY999"
+  },
+  {
+   "t": 16217,
+   "dir": "out",
+   "line": "Plate XY999 refused"
+  },
+  {
+   "t": 26500,
+   "dir": "out",
+   "line": "PLATE_REQ 3"
+  },
+  {
+   "t": 28700,
+   "dir": "in",
+   "line": "RESULT 3 1 CD456"
+  },
+  {
+   "t": 29500,
+   "dir": "out",
+   "line": "Entry gate -> OPEN"
+  },
+  {
+   "t": 29500,
+   "dir": "out",
+   "line": "Plate CD456 accepted -> P1"
+  },
+  {
+   "t": 33300,
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)"
+  },
+  {
+   "t": 34500,
+   "dir": "out",
+   "line": "Spot P1 occupied"
+  },
+  {
+   "t": 36500,
+   "dir": "out",
+   "line": "PLATE_REQ 4"
+  },
+  {
+   "t": 38717,
+   "dir": "in",
+   "line": "RESULT 4 1 EF789"
+  },
+  {
+   "t": 39517,
+   "dir": "out",
+   "line": "Entry gate -> OPEN"
+  },
+  {
+   "t": 39517,
+   "dir": "out",
+   "line": "Plate EF789 accepted -> P3"
+  },
+  {
+   "t": 43317,
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)"
+  },
+  {
+   "t": 46717,
+   "dir": "out",
+   "line": "Spot P3 occupied"
+  },
+  {
+   "t": 50517,
+   "dir": "out",
+   "line": "PLATE_REQ 5"
+  },
+  {
+   "t": 52733,
+   "dir": "in",
+   "line": "RESULT 5 1 GH012"
+  },
+  {
+   "t": 53517,
+   "dir": "out",
+   "line": "Plate GH012 refused"
+  },
+  {
+   "t": 62817,
+   "dir": "out",
+   "line": "Spot P2 free"
+  },
+  {
+   "t": 78417,
+   "dir": "out",
+   "line": "PLATE_REQ 6"
+  },
+  {
+   "t": 80617,
+   "dir": "in",
+   "line": "RESULT 6 1 GH012"
+  },
+  {
+   "t": 81400,
+   "dir": "out",
+   "line": "Entry gate -> OPEN"
+  },
+  {
+   "t": 81400,
+   "dir": "out",
+   "line": "Plate GH012 accepted -> P2"
+  },
+  {
+   "t": 85200,
+   "dir": "out",
+   "line": "Entry gate -> CLOSED (car passed)"
+  },
+  {
+   "t": 87700,
+   "dir": "out",
+   "line": "Spot P2 occupied"
+  }
+ ],
+ "captions": [
+  {
+   "t": 0,
+   "text": "Rush hour: cars arrive one after another."
+  },
+  {
+   "t": 6200,
+   "text": "AB123 accepted → P2."
+  },
+  {
+   "t": 16217,
+   "text": "XY999 is unknown → refused."
+  },
+  {
+   "t": 29500,
+   "text": "CD456 accepted → P1."
+  },
+  {
+   "t": 39517,
+   "text": "EF789 accepted → P3 — last free spot."
+  },
+  {
+   "t": 53517,
+   "text": "GH012 is registered but the parking is full → \"Parking complet\"."
+  },
+  {
+   "t": 61917,
+   "text": "AB123 leaves: its spot turns blue, the exit barrier opens."
+  },
+  {
+   "t": 81400,
+   "text": "GH012 comes back and gets the freed spot P2."
+  }
+ ],
+ "video": {
+  "file": "09_rush_hour.mp4",
+  "fps": 60,
+  "frames": 5594,
+  "durationS": 93.23
+ }
+}

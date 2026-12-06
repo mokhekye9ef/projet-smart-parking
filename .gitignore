@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Databases created by plate_server.py (registered plates and entry log: personal data)
+*.db
+*.sqlite
+
+# Node
+node_modules/
+
+# Rendered simulator videos and frames (too large for Git, regenerate with simulator/render.py;
+# the demo video is handed in separately)
+simulator/videos/*.mp4
+simulator/videos/*.log
+simulator/test/frames/
+simulator/test/stills/
+
+# Duplicates
+wiring-schematic - Copy.svg
+
+# Local Claude Code settings
+.claude/settings.local.json

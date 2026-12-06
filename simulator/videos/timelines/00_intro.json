@@ -1,0 +1,308 @@
+{
+ "scenario": {
+  "id": 0,
+  "slug": "intro",
+  "title": "Smart Parking — firmware-accurate simulation"
+ },
+ "constants": {
+  "CAR_CM": 10,
+  "SPOT_CM": 8,
+  "P3_CAR_MV": 1400,
+  "FC51_CAR_LEVEL": 0,
+  "GATE_CLOSED": 0,
+  "GATE_OPEN": 90,
+  "BUZZ_MS": 3000,
+  "PLATE_WAIT_MS": 8000,
+  "REFUSED_SHOW_MS": 6000,
+  "CLEAR_MS": 2000,
+  "RESERVE_MS": 30000,
+  "RESET_WAIT_MS": 3000,
+  "BLINK_MS": 400
+ },
+ "loopMs": 100,
+ "setupMs": 1800,
+ "durationMs": 7717,
+ "events": [
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "gate",
+   "gate": "entry",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "",
+     ""
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "gate",
+   "gate": "exit",
+   "angle": 0,
+   "snapshot": {
+    "lcd": [
+     "",
+     ""
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 0,
+   "millis": 0,
+   "type": "lcd",
+   "l1": "Smart Parking",
+   "l2": "Demarrage...",
+   "snapshot": {
+    "lcd": [
+     "Smart Parking",
+     "Demarrage..."
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 0,
+   "type": "lcd",
+   "l1": "Approchez-vous",
+   "l2": "jusqu'a sonnerie",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 1800,
+   "millis": 0,
+   "type": "serial",
+   "dir": "out",
+   "line": "Parking ready",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "t": 5200,
+   "millis": 5200,
+   "type": "scenarioEnd",
+   "snapshot": {
+    "lcd": [
+     "Approchez-vous",
+     "jusqu'a sonnerie"
+    ],
+    "state": "IDLE",
+    "entryGate": 0,
+    "exitGate": 0,
+    "buzzer": false,
+    "leds": {
+     "blue": [
+      1,
+      1,
+      1
+     ],
+     "green": [
+      0,
+      0,
+      0
+     ],
+     "W1": 1,
+     "W2": 1,
+     "W3": 1,
+     "W4": 1,
+     "W5": 1
+    },
+    "occupied": [
+     false,
+     false,
+     false
+    ],
+    "reserved": [
+     false,
+     false,
+     false
+    ]
+   }
+  }
+ ],
+ "serial": [
+  {
+   "t": 1800,
+   "dir": "out",
+   "line": "Parking ready"
+  }
+ ],
+ "captions": [
+  {
+   "t": 0,
+   "text": "Idle parking: W1–W5 white guide LEDs on, all spots blue (free), LCD waiting for a car."
+  }
+ ],
+ "video": {
+  "file": "00_intro.mp4",
+  "fps": 60,
+  "frames": 464,
+  "durationS": 7.73
+ }
+}

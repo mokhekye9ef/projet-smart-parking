@@ -1,0 +1,714 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1560" width="1760" height="1560" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1760" height="1560" fill="#ffffff"/>
+<text x="40" y="46" font-size="28" text-anchor="start" fill="#111827" font-weight="700">Smart Parking IoT · Full wiring schematic</text>
+<text x="40" y="74" font-size="14" text-anchor="start" fill="#475569" font-weight="400">ESP32 DevKit 38-pin · 4× 74HCT595 · 6× RGB + 8× white LED · 6× KY-033 · 2× HC-SR04 · 2× SG90 · LCD1602 I2C · buzzer</text>
+<path d="M1060,40 L1090,40" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<text x="1098" y="44" font-size="12" text-anchor="start" fill="#334155" font-weight="400">sensor signal</text>
+<path d="M1290,40 L1320,40" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+<text x="1328" y="44" font-size="12" text-anchor="start" fill="#334155" font-weight="400">shift-register bus</text>
+<path d="M1520,40 L1550,40" fill="none" stroke="#0d9488" stroke-width="3" stroke-linejoin="round"/>
+<text x="1558" y="44" font-size="12" text-anchor="start" fill="#334155" font-weight="400">I2C</text>
+<path d="M1060,64 L1090,64" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/>
+<text x="1098" y="68" font-size="12" text-anchor="start" fill="#334155" font-weight="400">servo PWM</text>
+<path d="M1290,64 L1320,64" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="1328" y="68" font-size="12" text-anchor="start" fill="#334155" font-weight="400">+5V</text>
+<path d="M1520,64 L1550,64" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1558" y="68" font-size="12" text-anchor="start" fill="#334155" font-weight="400">+3.3V</text>
+<rect x="700" y="160" width="200" height="770" rx="8" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="780" y="140" width="40" height="20" rx="3" fill="#94a3b8" stroke="#334155"/>
+<text x="800" y="132" font-size="11" text-anchor="middle" fill="#334155" font-weight="600">USB ← laptop (power + serial)</text>
+<text x="800" y="186" font-size="15" text-anchor="middle" fill="#111827" font-weight="700">ESP32-WROOM-32</text>
+<text x="800" y="203" font-size="11" text-anchor="middle" fill="#475569" font-weight="400">DevKit 38-pin</text>
+<text x="708" y="234" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GND</text>
+<text x="708" y="294" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO36 (VP)</text>
+<text x="708" y="354" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO39 (VN)</text>
+<text x="708" y="414" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO32</text>
+<text x="708" y="474" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO33</text>
+<text x="708" y="534" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO25</text>
+<text x="708" y="594" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO26</text>
+<text x="708" y="654" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO13</text>
+<text x="708" y="714" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO34</text>
+<text x="708" y="774" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO14</text>
+<text x="708" y="834" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO35</text>
+<text x="708" y="894" font-size="11" text-anchor="start" fill="#111827" font-weight="600">GPIO27</text>
+<text x="892" y="234" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GND</text>
+<text x="892" y="294" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO23</text>
+<text x="892" y="354" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO4</text>
+<text x="892" y="414" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO16</text>
+<text x="892" y="474" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO17</text>
+<text x="892" y="534" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO21</text>
+<text x="892" y="594" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO22</text>
+<text x="892" y="654" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO18</text>
+<text x="892" y="714" font-size="11" text-anchor="end" fill="#111827" font-weight="600">GPIO19</text>
+<path d="M700,230 L680,230" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M680,230 L680,236" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M671,236 L689,236" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M674,240 L686,240" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M677.5,244 L682.5,244" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M900,230 L920,230" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M920,230 L920,236" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M911,236 L929,236" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M914,240 L926,240" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M917.5,244 L922.5,244" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="420" y="270" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="287" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P1</text>
+<text x="490" y="302" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="285" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="304" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="294" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,282 L402,282" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="286" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,298 L406,298" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,298 L406,304" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,304 L415,304" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,308 L412,308" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,312 L408.5,312" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,290 L700,290" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="285" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P1 occupied (LOW)</text>
+<rect x="420" y="330" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="347" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P2</text>
+<text x="490" y="362" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="345" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="364" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="354" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,342 L402,342" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="346" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,358 L406,358" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,358 L406,364" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,364 L415,364" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,368 L412,368" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,372 L408.5,372" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,350 L700,350" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="345" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P2 occupied (LOW)</text>
+<rect x="420" y="390" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="407" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P3</text>
+<text x="490" y="422" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="405" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="424" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="414" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,402 L402,402" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="406" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,418 L406,418" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,418 L406,424" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,424 L415,424" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,428 L412,428" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,432 L408.5,432" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,410 L700,410" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="405" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P3 occupied (LOW)</text>
+<rect x="420" y="450" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="467" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P4</text>
+<text x="490" y="482" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="465" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="484" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="474" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,462 L402,462" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="466" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,478 L406,478" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,478 L406,484" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,484 L415,484" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,488 L412,488" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,492 L408.5,492" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,470 L700,470" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="465" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P4 occupied (LOW)</text>
+<rect x="420" y="510" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="527" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P5</text>
+<text x="490" y="542" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="525" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="544" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="534" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,522 L402,522" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="526" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,538 L406,538" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,538 L406,544" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,544 L415,544" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,548 L412,548" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,552 L408.5,552" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,530 L700,530" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="525" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P5 occupied (LOW)</text>
+<rect x="420" y="570" width="140" height="40" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.6"/>
+<text x="490" y="587" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">IR spot P6</text>
+<text x="490" y="602" font-size="9" text-anchor="middle" fill="#78350f" font-weight="400">KY-033 / TCRT5000</text>
+<text x="426" y="585" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">VCC</text>
+<text x="426" y="604" font-size="8" text-anchor="start" fill="#78350f" font-weight="400">GND</text>
+<text x="554" y="594" font-size="8" text-anchor="end" fill="#78350f" font-weight="400">OUT</text>
+<path d="M420,582 L402,582" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<text x="398" y="586" font-size="11" text-anchor="end" fill="#ea580c" font-weight="700">+3V3</text>
+<path d="M420,598 L406,598" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M406,598 L406,604" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M397,604 L415,604" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400,608 L412,608" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M403.5,612 L408.5,612" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M560,590 L700,590" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="585" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">P6 occupied (LOW)</text>
+<rect x="140" y="625" width="160" height="110" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="220" y="684.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="700">HC-SR04 ENTRY</text>
+<text x="146" y="644" font-size="9" text-anchor="start" fill="#1e3a8a" font-weight="400">VCC</text>
+<text x="146" y="726" font-size="9" text-anchor="start" fill="#1e3a8a" font-weight="400">GND</text>
+<text x="294" y="654" font-size="9" text-anchor="end" fill="#1e3a8a" font-weight="400">TRIG</text>
+<text x="294" y="714" font-size="9" text-anchor="end" fill="#1e3a8a" font-weight="400">ECHO</text>
+<path d="M140,640 L122,640" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="118" y="644" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M140,723 L126,723" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M126,723 L126,729" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M117,729 L135,729" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M120,733 L132,733" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M123.5,737 L128.5,737" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M300,650 L700,650" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="645" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">TRIG1</text>
+<path d="M300,710 L380,710" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M380,710 L388,710 L391.6666666666667,705 L399.0,715 L406.3333333333333,705 L413.6666666666667,715 L421.0,705 L428.3333333333333,715 L432,710 L440,710" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="410.0" y="701" font-size="10" text-anchor="middle" fill="#475569" font-weight="400">1kΩ</text>
+<path d="M440,710 L700,710" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="500" cy="710" r="4" fill="#1d4ed8"/>
+<path d="M500,710 L500,716 L495,717.5 L505,720.5 L495,723.5 L505,726.5 L495,729.5 L505,732.5 L500,734 L500,740" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="509" y="729.0" font-size="10" text-anchor="start" fill="#475569" font-weight="400">2kΩ</text>
+<path d="M500,740 L500,746" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M491,746 L509,746" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M494,750 L506,750" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M497.5,754 L502.5,754" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="705" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">ECHO1 (5V→3.3V)</text>
+<rect x="140" y="745" width="160" height="110" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="220" y="804.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="700">HC-SR04 EXIT</text>
+<text x="146" y="764" font-size="9" text-anchor="start" fill="#1e3a8a" font-weight="400">VCC</text>
+<text x="146" y="846" font-size="9" text-anchor="start" fill="#1e3a8a" font-weight="400">GND</text>
+<text x="294" y="774" font-size="9" text-anchor="end" fill="#1e3a8a" font-weight="400">TRIG</text>
+<text x="294" y="834" font-size="9" text-anchor="end" fill="#1e3a8a" font-weight="400">ECHO</text>
+<path d="M140,760 L122,760" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="118" y="764" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M140,843 L126,843" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M126,843 L126,849" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M117,849 L135,849" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M120,853 L132,853" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M123.5,857 L128.5,857" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M300,770 L700,770" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="765" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">TRIG2</text>
+<path d="M300,830 L380,830" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M380,830 L388,830 L391.6666666666667,825 L399.0,835 L406.3333333333333,825 L413.6666666666667,835 L421.0,825 L428.3333333333333,835 L432,830 L440,830" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="410.0" y="821" font-size="10" text-anchor="middle" fill="#475569" font-weight="400">1kΩ</text>
+<path d="M440,830 L700,830" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="500" cy="830" r="4" fill="#1d4ed8"/>
+<path d="M500,830 L500,836 L495,837.5 L505,840.5 L495,843.5 L505,846.5 L495,849.5 L505,852.5 L500,854 L500,860" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="509" y="849.0" font-size="10" text-anchor="start" fill="#475569" font-weight="400">2kΩ</text>
+<path d="M500,860 L500,866" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M491,866 L509,866" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M494,870 L506,870" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M497.5,874 L502.5,874" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="630" y="825" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">ECHO2 (5V→3.3V)</text>
+<path d="M700,890 L600,890 L600,1000" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="650" y="885" font-size="9" text-anchor="middle" fill="#1e40af" font-weight="400">BUZZER</text>
+<path d="M540,1000 L548,1000 L551.6666666666666,995 L559.0,1005 L566.3333333333334,995 L573.6666666666666,1005 L581.0,995 L588.3333333333334,1005 L592,1000 L600,1000" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="570.0" y="991" font-size="10" text-anchor="middle" fill="#475569" font-weight="400">1kΩ</text>
+<path d="M540,1000 L492,1000" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<path d="M490,984 L490,1016" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<path d="M490,992 L465,976 L465,960" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M490,1008 L465,1024 L465,1036" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="465,1024 475,1023 470,1015" fill="#111"/>
+<path d="M465,1036 L465,1042" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M456,1042 L474,1042" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M459,1046 L471,1046" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M462.5,1050 L467.5,1050" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="500" y="1036" font-size="10" text-anchor="start" fill="#111827" font-weight="700">Q1 NPN</text>
+<text x="500" y="1049" font-size="9" text-anchor="start" fill="#475569" font-weight="400">2N2222 / BC547</text>
+<circle cx="465" cy="938" r="22" fill="#e5e7eb" stroke="#111" stroke-width="1.6"/>
+<text x="465" y="942" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">BZ</text>
+<text x="459" y="926" font-size="10" text-anchor="middle" fill="#111827" font-weight="400">+</text>
+<path d="M465,916 L465,904" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="465" y="900" font-size="11" text-anchor="middle" fill="#dc2626" font-weight="700">+5V</text>
+<text x="438" y="942" font-size="10" text-anchor="end" fill="#475569" font-weight="400">Active buzzer 5V</text>
+<path d="M900,290 L1115,290 L1115,190 L1260,190" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M1130,250 L1130,1120" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M900,350 L1130,350" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1130" cy="350" r="4" fill="#7c3aed"/>
+<path d="M1130,250 L1260,250" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1130" cy="250" r="4" fill="#7c3aed"/>
+<path d="M1130,540 L1260,540" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1130" cy="540" r="4" fill="#7c3aed"/>
+<path d="M1130,830 L1260,830" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1130" cy="830" r="4" fill="#7c3aed"/>
+<path d="M1130,1120 L1260,1120" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1130" cy="1120" r="4" fill="#7c3aed"/>
+<path d="M1150,280 L1150,1150" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M900,410 L1150,410" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1150" cy="410" r="4" fill="#7c3aed"/>
+<path d="M1150,280 L1260,280" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1150" cy="280" r="4" fill="#7c3aed"/>
+<path d="M1150,570 L1260,570" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1150" cy="570" r="4" fill="#7c3aed"/>
+<path d="M1150,860 L1260,860" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1150" cy="860" r="4" fill="#7c3aed"/>
+<path d="M1150,1150 L1260,1150" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1150" cy="1150" r="4" fill="#7c3aed"/>
+<path d="M1170,310 L1170,1180" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M900,470 L1170,470" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1170" cy="470" r="4" fill="#7c3aed"/>
+<path d="M1170,310 L1260,310" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1170" cy="310" r="4" fill="#7c3aed"/>
+<path d="M1170,600 L1260,600" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1170" cy="600" r="4" fill="#7c3aed"/>
+<path d="M1170,890 L1260,890" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1170" cy="890" r="4" fill="#7c3aed"/>
+<path d="M1170,1180 L1260,1180" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1170" cy="1180" r="4" fill="#7c3aed"/>
+<text x="1000" y="285" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">DATA → DS</text>
+<text x="1000" y="345" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">CLOCK → SH_CP</text>
+<text x="1000" y="405" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">LATCH → ST_CP</text>
+<text x="1000" y="465" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">OE (or tie to GND)</text>
+<rect x="940" y="505" width="110" height="110" rx="4" fill="#dcfce7" stroke="#166534" stroke-width="1.6"/>
+<text x="995" y="550" font-size="12" text-anchor="middle" fill="#111827" font-weight="700">LCD 1602</text>
+<text x="995" y="565" font-size="9" text-anchor="middle" fill="#166534" font-weight="400">I2C backpack</text>
+<text x="995" y="578" font-size="9" text-anchor="middle" fill="#166534" font-weight="400">addr 0x27</text>
+<text x="946" y="534" font-size="8" text-anchor="start" fill="#166534" font-weight="400">SDA</text>
+<text x="946" y="594" font-size="8" text-anchor="start" fill="#166534" font-weight="400">SCL</text>
+<text x="1044" y="524" font-size="8" text-anchor="end" fill="#166534" font-weight="400">VCC</text>
+<text x="1044" y="604" font-size="8" text-anchor="end" fill="#166534" font-weight="400">GND</text>
+<path d="M900,530 L940,530" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M900,590 L940,590" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M1050,520 L1066,520" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1069" y="524" font-size="11" text-anchor="start" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1050,600 L1066,600" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1066,600 L1066,606" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1057,606 L1075,606" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1060,610 L1072,610" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1063.5,614 L1068.5,614" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="940" y="628" width="110" height="48" rx="4" fill="#ffedd5" stroke="#9a3412" stroke-width="1.6"/>
+<text x="995" y="644" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">SG90 ENTRY</text>
+<text x="946" y="665" font-size="8" text-anchor="start" fill="#9a3412" font-weight="400">orange=SIG</text>
+<path d="M900,650 L940,650" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M1050,638 L1066,638" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1069" y="642" font-size="11" text-anchor="start" fill="#dc2626" font-weight="700">+5V red</text>
+<path d="M1050,664 L1066,664" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1066,664 L1066,670" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1057,670 L1075,670" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1060,674 L1072,674" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1063.5,678 L1068.5,678" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="940" y="688" width="110" height="48" rx="4" fill="#ffedd5" stroke="#9a3412" stroke-width="1.6"/>
+<text x="995" y="704" font-size="11" text-anchor="middle" fill="#111827" font-weight="700">SG90 EXIT</text>
+<text x="946" y="725" font-size="8" text-anchor="start" fill="#9a3412" font-weight="400">orange=SIG</text>
+<path d="M900,710 L940,710" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M1050,698 L1066,698" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1069" y="702" font-size="11" text-anchor="start" fill="#dc2626" font-weight="700">+5V red</text>
+<path d="M1050,724 L1066,724" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1066,724 L1066,730" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1057,730 L1075,730" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1060,734 L1072,734" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1063.5,738 L1068.5,738" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="1000" y="622" font-size="9" text-anchor="start" fill="#111827" font-weight="400"></text>
+<text x="1330" y="146" font-size="12" text-anchor="middle" fill="#5b21b6" font-weight="700">4× 74HCT595 (daisy-chained) · 100nF VCC–GND at each chip</text>
+<text x="1455" y="146" font-size="10" text-anchor="start" fill="#111827" font-weight="400"></text>
+<rect x="1260" y="160" width="140" height="250" rx="4" fill="#ede9fe" stroke="#4c1d95" stroke-width="1.6"/>
+<text x="1330" y="285" font-size="14" text-anchor="middle" fill="#4c1d95" font-weight="700" transform="rotate(90 1330 285)">U1 74HCT595</text>
+<text x="1265" y="194" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">DS 14</text>
+<text x="1265" y="224" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">VCC 16</text>
+<text x="1265" y="254" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">SH_CP 11</text>
+<text x="1265" y="284" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">ST_CP 12</text>
+<text x="1265" y="314" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">OE 13</text>
+<text x="1265" y="344" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">MR 10</text>
+<text x="1265" y="374" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">GND 8</text>
+<text x="1395" y="186" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">15 Q0</text>
+<text x="1395" y="212" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">1 Q1</text>
+<text x="1395" y="238" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">2 Q2</text>
+<text x="1395" y="264" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">3 Q3</text>
+<text x="1395" y="290" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">4 Q4</text>
+<text x="1395" y="316" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">5 Q5</text>
+<text x="1395" y="342" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">6 Q6</text>
+<text x="1395" y="368" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">7 Q7</text>
+<text x="1395" y="394" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">9 Q7'</text>
+<path d="M1260,220 L1232,220" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="224" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,340 L1232,340" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="344" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,370 L1236,370" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1236,370 L1236,376" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1227,376 L1245,376" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1230,380 L1242,380" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1233.5,384 L1238.5,384" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1400,390 L1412,390 L1412,430 L1244,430 L1244,480 L1260,480" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<text x="1330" y="426" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">Q7' → U2 DS</text>
+<path d="M1400,182 L1425,182" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,182 L1433,182 L1436.6666666666667,177 L1444.0,187 L1451.3333333333333,177 L1458.6666666666667,187 L1466.0,177 L1473.3333333333333,187 L1477,182 L1485,182" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,182 L1515,182" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,176 1515,188 1527,182" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,176 L1527,188" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,182 L1550,182" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="178" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,208 L1425,208" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,208 L1433,208 L1436.6666666666667,203 L1444.0,213 L1451.3333333333333,203 L1458.6666666666667,213 L1466.0,203 L1473.3333333333333,213 L1477,208 L1485,208" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,208 L1515,208" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,202 1515,214 1527,208" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,202 L1527,214" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,208 L1550,208" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="204" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,234 L1425,234" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,234 L1433,234 L1436.6666666666667,229 L1444.0,239 L1451.3333333333333,229 L1458.6666666666667,239 L1466.0,229 L1473.3333333333333,239 L1477,234 L1485,234" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,234 L1515,234" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,228 1515,240 1527,234" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,228 L1527,240" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,234 L1550,234" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="230" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,182 L1550,234" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="208" r="4" fill="#111"/>
+<path d="M1550,208 L1572,208 L1572,238" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,238 L1572,244" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,244 L1581,244" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,248 L1578,248" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,252 L1574.5,252" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="171" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="206" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P1 RGB LED</text>
+<text x="1590" y="220" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<path d="M1400,260 L1425,260" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,260 L1433,260 L1436.6666666666667,255 L1444.0,265 L1451.3333333333333,255 L1458.6666666666667,265 L1466.0,255 L1473.3333333333333,265 L1477,260 L1485,260" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,260 L1515,260" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,254 1515,266 1527,260" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,254 L1527,266" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,260 L1550,260" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="256" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,286 L1425,286" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,286 L1433,286 L1436.6666666666667,281 L1444.0,291 L1451.3333333333333,281 L1458.6666666666667,291 L1466.0,281 L1473.3333333333333,291 L1477,286 L1485,286" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,286 L1515,286" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,280 1515,292 1527,286" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,280 L1527,292" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,286 L1550,286" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="282" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,312 L1425,312" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,312 L1433,312 L1436.6666666666667,307 L1444.0,317 L1451.3333333333333,307 L1458.6666666666667,317 L1466.0,307 L1473.3333333333333,317 L1477,312 L1485,312" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,312 L1515,312" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,306 1515,318 1527,312" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,306 L1527,318" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,312 L1550,312" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="308" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,260 L1550,312" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="286" r="4" fill="#111"/>
+<path d="M1550,286 L1572,286 L1572,316" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,316 L1572,322" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,322 L1581,322" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,326 L1578,326" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,330 L1574.5,330" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="249" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="284" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P2 RGB LED</text>
+<text x="1590" y="298" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<text x="1406" y="342" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1406" y="368" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1455" y="162" font-size="9" text-anchor="middle" fill="#475569" font-weight="400">220Ω ×6</text>
+<rect x="1260" y="450" width="140" height="250" rx="4" fill="#ede9fe" stroke="#4c1d95" stroke-width="1.6"/>
+<text x="1330" y="575" font-size="14" text-anchor="middle" fill="#4c1d95" font-weight="700" transform="rotate(90 1330 575)">U2 74HCT595</text>
+<text x="1265" y="484" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">DS 14</text>
+<text x="1265" y="514" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">VCC 16</text>
+<text x="1265" y="544" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">SH_CP 11</text>
+<text x="1265" y="574" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">ST_CP 12</text>
+<text x="1265" y="604" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">OE 13</text>
+<text x="1265" y="634" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">MR 10</text>
+<text x="1265" y="664" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">GND 8</text>
+<text x="1395" y="476" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">15 Q0</text>
+<text x="1395" y="502" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">1 Q1</text>
+<text x="1395" y="528" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">2 Q2</text>
+<text x="1395" y="554" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">3 Q3</text>
+<text x="1395" y="580" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">4 Q4</text>
+<text x="1395" y="606" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">5 Q5</text>
+<text x="1395" y="632" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">6 Q6</text>
+<text x="1395" y="658" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">7 Q7</text>
+<text x="1395" y="684" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">9 Q7'</text>
+<path d="M1260,510 L1232,510" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="514" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,630 L1232,630" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="634" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,660 L1236,660" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1236,660 L1236,666" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1227,666 L1245,666" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1230,670 L1242,670" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1233.5,674 L1238.5,674" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1400,680 L1412,680 L1412,720 L1244,720 L1244,770 L1260,770" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<text x="1330" y="716" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">Q7' → U3 DS</text>
+<path d="M1400,472 L1425,472" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,472 L1433,472 L1436.6666666666667,467 L1444.0,477 L1451.3333333333333,467 L1458.6666666666667,477 L1466.0,467 L1473.3333333333333,477 L1477,472 L1485,472" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,472 L1515,472" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,466 1515,478 1527,472" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,466 L1527,478" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,472 L1550,472" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="468" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,498 L1425,498" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,498 L1433,498 L1436.6666666666667,493 L1444.0,503 L1451.3333333333333,493 L1458.6666666666667,503 L1466.0,493 L1473.3333333333333,503 L1477,498 L1485,498" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,498 L1515,498" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,492 1515,504 1527,498" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,492 L1527,504" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,498 L1550,498" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="494" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,524 L1425,524" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,524 L1433,524 L1436.6666666666667,519 L1444.0,529 L1451.3333333333333,519 L1458.6666666666667,529 L1466.0,519 L1473.3333333333333,529 L1477,524 L1485,524" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,524 L1515,524" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,518 1515,530 1527,524" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,518 L1527,530" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,524 L1550,524" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="520" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,472 L1550,524" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="498" r="4" fill="#111"/>
+<path d="M1550,498 L1572,498 L1572,528" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,528 L1572,534" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,534 L1581,534" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,538 L1578,538" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,542 L1574.5,542" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="461" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="496" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P3 RGB LED</text>
+<text x="1590" y="510" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<path d="M1400,550 L1425,550" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,550 L1433,550 L1436.6666666666667,545 L1444.0,555 L1451.3333333333333,545 L1458.6666666666667,555 L1466.0,545 L1473.3333333333333,555 L1477,550 L1485,550" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,550 L1515,550" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,544 1515,556 1527,550" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,544 L1527,556" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,550 L1550,550" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="546" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,576 L1425,576" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,576 L1433,576 L1436.6666666666667,571 L1444.0,581 L1451.3333333333333,571 L1458.6666666666667,581 L1466.0,571 L1473.3333333333333,581 L1477,576 L1485,576" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,576 L1515,576" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,570 1515,582 1527,576" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,570 L1527,582" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,576 L1550,576" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="572" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,602 L1425,602" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,602 L1433,602 L1436.6666666666667,597 L1444.0,607 L1451.3333333333333,597 L1458.6666666666667,607 L1466.0,597 L1473.3333333333333,607 L1477,602 L1485,602" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,602 L1515,602" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,596 1515,608 1527,602" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,596 L1527,608" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,602 L1550,602" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="598" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,550 L1550,602" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="576" r="4" fill="#111"/>
+<path d="M1550,576 L1572,576 L1572,606" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,606 L1572,612" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,612 L1581,612" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,616 L1578,616" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,620 L1574.5,620" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="539" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="574" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P4 RGB LED</text>
+<text x="1590" y="588" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<text x="1406" y="632" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1406" y="658" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1455" y="452" font-size="9" text-anchor="middle" fill="#475569" font-weight="400">220Ω ×6</text>
+<rect x="1260" y="740" width="140" height="250" rx="4" fill="#ede9fe" stroke="#4c1d95" stroke-width="1.6"/>
+<text x="1330" y="865" font-size="14" text-anchor="middle" fill="#4c1d95" font-weight="700" transform="rotate(90 1330 865)">U3 74HCT595</text>
+<text x="1265" y="774" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">DS 14</text>
+<text x="1265" y="804" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">VCC 16</text>
+<text x="1265" y="834" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">SH_CP 11</text>
+<text x="1265" y="864" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">ST_CP 12</text>
+<text x="1265" y="894" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">OE 13</text>
+<text x="1265" y="924" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">MR 10</text>
+<text x="1265" y="954" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">GND 8</text>
+<text x="1395" y="766" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">15 Q0</text>
+<text x="1395" y="792" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">1 Q1</text>
+<text x="1395" y="818" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">2 Q2</text>
+<text x="1395" y="844" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">3 Q3</text>
+<text x="1395" y="870" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">4 Q4</text>
+<text x="1395" y="896" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">5 Q5</text>
+<text x="1395" y="922" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">6 Q6</text>
+<text x="1395" y="948" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">7 Q7</text>
+<text x="1395" y="974" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">9 Q7'</text>
+<path d="M1260,800 L1232,800" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="804" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,920 L1232,920" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="924" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,950 L1236,950" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1236,950 L1236,956" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1227,956 L1245,956" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1230,960 L1242,960" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1233.5,964 L1238.5,964" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1400,970 L1412,970 L1412,1010 L1244,1010 L1244,1060 L1260,1060" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+<text x="1330" y="1006" font-size="9" text-anchor="middle" fill="#5b21b6" font-weight="400">Q7' → U4 DS</text>
+<path d="M1400,762 L1425,762" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,762 L1433,762 L1436.6666666666667,757 L1444.0,767 L1451.3333333333333,757 L1458.6666666666667,767 L1466.0,757 L1473.3333333333333,767 L1477,762 L1485,762" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,762 L1515,762" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,756 1515,768 1527,762" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,756 L1527,768" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,762 L1550,762" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="758" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,788 L1425,788" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,788 L1433,788 L1436.6666666666667,783 L1444.0,793 L1451.3333333333333,783 L1458.6666666666667,793 L1466.0,783 L1473.3333333333333,793 L1477,788 L1485,788" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,788 L1515,788" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,782 1515,794 1527,788" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,782 L1527,794" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,788 L1550,788" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="784" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,814 L1425,814" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,814 L1433,814 L1436.6666666666667,809 L1444.0,819 L1451.3333333333333,809 L1458.6666666666667,819 L1466.0,809 L1473.3333333333333,819 L1477,814 L1485,814" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,814 L1515,814" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,808 1515,820 1527,814" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,808 L1527,820" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,814 L1550,814" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="810" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,762 L1550,814" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="788" r="4" fill="#111"/>
+<path d="M1550,788 L1572,788 L1572,818" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,818 L1572,824" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,824 L1581,824" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,828 L1578,828" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,832 L1574.5,832" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="751" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="786" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P5 RGB LED</text>
+<text x="1590" y="800" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<path d="M1400,840 L1425,840" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,840 L1433,840 L1436.6666666666667,835 L1444.0,845 L1451.3333333333333,835 L1458.6666666666667,845 L1466.0,835 L1473.3333333333333,845 L1477,840 L1485,840" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,840 L1515,840" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,834 1515,846 1527,840" fill="#ef4444" stroke="#111" stroke-width="1"/>
+<path d="M1527,834 L1527,846" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,840 L1550,840" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="836" font-size="8" text-anchor="end" fill="#ef4444" font-weight="700">R</text>
+<path d="M1400,866 L1425,866" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,866 L1433,866 L1436.6666666666667,861 L1444.0,871 L1451.3333333333333,861 L1458.6666666666667,871 L1466.0,861 L1473.3333333333333,871 L1477,866 L1485,866" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,866 L1515,866" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,860 1515,872 1527,866" fill="#22c55e" stroke="#111" stroke-width="1"/>
+<path d="M1527,860 L1527,872" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,866 L1550,866" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="862" font-size="8" text-anchor="end" fill="#22c55e" font-weight="700">G</text>
+<path d="M1400,892 L1425,892" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,892 L1433,892 L1436.6666666666667,887 L1444.0,897 L1451.3333333333333,887 L1458.6666666666667,897 L1466.0,887 L1473.3333333333333,897 L1477,892 L1485,892" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,892 L1515,892" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,886 1515,898 1527,892" fill="#3b82f6" stroke="#111" stroke-width="1"/>
+<path d="M1527,886 L1527,898" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,892 L1550,892" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1508" y="888" font-size="8" text-anchor="end" fill="#3b82f6" font-weight="700">B</text>
+<path d="M1550,840 L1550,892" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1550" cy="866" r="4" fill="#111"/>
+<path d="M1550,866 L1572,866 L1572,896" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1572,896 L1572,902" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1563,902 L1581,902" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1566,906 L1578,906" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1569.5,910 L1574.5,910" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1500" y="829" width="58" height="74" rx="4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="1590" y="864" font-size="11" text-anchor="start" fill="#111827" font-weight="700">P6 RGB LED</text>
+<text x="1590" y="878" font-size="9" text-anchor="start" fill="#475569" font-weight="400">common cathode</text>
+<text x="1406" y="922" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1406" y="948" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC (spare)</text>
+<text x="1455" y="742" font-size="9" text-anchor="middle" fill="#475569" font-weight="400">220Ω ×6</text>
+<rect x="1260" y="1030" width="140" height="250" rx="4" fill="#ede9fe" stroke="#4c1d95" stroke-width="1.6"/>
+<text x="1330" y="1155" font-size="14" text-anchor="middle" fill="#4c1d95" font-weight="700" transform="rotate(90 1330 1155)">U4 74HCT595</text>
+<text x="1265" y="1064" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">DS 14</text>
+<text x="1265" y="1094" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">VCC 16</text>
+<text x="1265" y="1124" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">SH_CP 11</text>
+<text x="1265" y="1154" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">ST_CP 12</text>
+<text x="1265" y="1184" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">OE 13</text>
+<text x="1265" y="1214" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">MR 10</text>
+<text x="1265" y="1244" font-size="9" text-anchor="start" fill="#4c1d95" font-weight="400">GND 8</text>
+<text x="1395" y="1056" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">15 Q0</text>
+<text x="1395" y="1082" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">1 Q1</text>
+<text x="1395" y="1108" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">2 Q2</text>
+<text x="1395" y="1134" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">3 Q3</text>
+<text x="1395" y="1160" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">4 Q4</text>
+<text x="1395" y="1186" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">5 Q5</text>
+<text x="1395" y="1212" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">6 Q6</text>
+<text x="1395" y="1238" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">7 Q7</text>
+<text x="1395" y="1264" font-size="9" text-anchor="end" fill="#4c1d95" font-weight="400">9 Q7'</text>
+<path d="M1260,1090 L1232,1090" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="1094" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,1210 L1232,1210" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1228" y="1214" font-size="11" text-anchor="end" fill="#dc2626" font-weight="700">+5V</text>
+<path d="M1260,1240 L1236,1240" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1236,1240 L1236,1246" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1227,1246 L1245,1246" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1230,1250 L1242,1250" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1233.5,1254 L1238.5,1254" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="1406" y="1264" font-size="9" text-anchor="start" fill="#94a3b8" font-weight="400">NC</text>
+<path d="M1400,1052 L1425,1052" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1052 L1433,1052 L1436.6666666666667,1047 L1444.0,1057 L1451.3333333333333,1047 L1458.6666666666667,1057 L1466.0,1047 L1473.3333333333333,1057 L1477,1052 L1485,1052" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1052 L1515,1052" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1046 1515,1058 1527,1052" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1046 L1527,1058" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1052 L1550,1052" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1056" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W1</text>
+<path d="M1400,1078 L1425,1078" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1078 L1433,1078 L1436.6666666666667,1073 L1444.0,1083 L1451.3333333333333,1073 L1458.6666666666667,1083 L1466.0,1073 L1473.3333333333333,1083 L1477,1078 L1485,1078" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1078 L1515,1078" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1072 1515,1084 1527,1078" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1072 L1527,1084" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1078 L1550,1078" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1082" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W2</text>
+<path d="M1400,1104 L1425,1104" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1104 L1433,1104 L1436.6666666666667,1099 L1444.0,1109 L1451.3333333333333,1099 L1458.6666666666667,1109 L1466.0,1099 L1473.3333333333333,1109 L1477,1104 L1485,1104" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1104 L1515,1104" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1098 1515,1110 1527,1104" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1098 L1527,1110" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1104 L1550,1104" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1108" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W3</text>
+<path d="M1400,1130 L1425,1130" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1130 L1433,1130 L1436.6666666666667,1125 L1444.0,1135 L1451.3333333333333,1125 L1458.6666666666667,1135 L1466.0,1125 L1473.3333333333333,1135 L1477,1130 L1485,1130" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1130 L1515,1130" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1124 1515,1136 1527,1130" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1124 L1527,1136" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1130 L1550,1130" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1134" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W4</text>
+<path d="M1400,1156 L1425,1156" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1156 L1433,1156 L1436.6666666666667,1151 L1444.0,1161 L1451.3333333333333,1151 L1458.6666666666667,1161 L1466.0,1151 L1473.3333333333333,1161 L1477,1156 L1485,1156" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1156 L1515,1156" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1150 1515,1162 1527,1156" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1150 L1527,1162" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1156 L1550,1156" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1160" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W5</text>
+<path d="M1400,1182 L1425,1182" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1182 L1433,1182 L1436.6666666666667,1177 L1444.0,1187 L1451.3333333333333,1177 L1458.6666666666667,1187 L1466.0,1177 L1473.3333333333333,1187 L1477,1182 L1485,1182" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1182 L1515,1182" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1176 1515,1188 1527,1182" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1176 L1527,1188" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1182 L1550,1182" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1186" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W6</text>
+<path d="M1400,1208 L1425,1208" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1208 L1433,1208 L1436.6666666666667,1203 L1444.0,1213 L1451.3333333333333,1203 L1458.6666666666667,1213 L1466.0,1203 L1473.3333333333333,1213 L1477,1208 L1485,1208" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1208 L1515,1208" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1202 1515,1214 1527,1208" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1202 L1527,1214" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1208 L1550,1208" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1212" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W7</text>
+<path d="M1400,1234 L1425,1234" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1425,1234 L1433,1234 L1436.6666666666667,1229 L1444.0,1239 L1451.3333333333333,1229 L1458.6666666666667,1239 L1466.0,1229 L1473.3333333333333,1239 L1477,1234 L1485,1234" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1485,1234 L1515,1234" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1515,1228 1515,1240 1527,1234" fill="#f8fafc" stroke="#111" stroke-width="1"/>
+<path d="M1527,1228 L1527,1240" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1527,1234 L1550,1234" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="1560" y="1238" font-size="10" text-anchor="start" fill="#111827" font-weight="700">W8</text>
+<path d="M1550,1052 L1550,1248" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1550,1248 L1550,1254" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1541,1254 L1559,1254" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1544,1258 L1556,1258" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1547.5,1262 L1552.5,1262" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="1590" y="1130" font-size="11" text-anchor="start" fill="#111827" font-weight="700">8× white path LEDs</text>
+<text x="1590" y="1144" font-size="9" text-anchor="start" fill="#475569" font-weight="400">W1 = entry … W8 = exit</text>
+<text x="1455" y="1032" font-size="9" text-anchor="middle" fill="#475569" font-weight="400">220Ω ×8 (330Ω better)</text>
+<text x="40" y="1110" font-size="15" text-anchor="start" fill="#111827" font-weight="700">POWER DISTRIBUTION (MB102 on breadboard)</text>
+<rect x="40" y="1140" width="160" height="60" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+<text x="120" y="1166" font-size="12" text-anchor="middle" fill="#111827" font-weight="700">5V 2A USB adapter</text>
+<text x="120" y="1184" font-size="9" text-anchor="middle" fill="#475569" font-weight="400">(skips the hot AMS1117)</text>
+<path d="M200,1170 L260,1170" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<rect x="260" y="1130" width="160" height="130" rx="6" fill="#1f2937" stroke="#111827" stroke-width="1.6"/>
+<text x="340" y="1160" font-size="15" text-anchor="middle" fill="#f9fafb" font-weight="700">MB102</text>
+<text x="340" y="1180" font-size="10" text-anchor="middle" fill="#e5e7eb" font-weight="400">rail A jumper: 5V</text>
+<text x="340" y="1196" font-size="10" text-anchor="middle" fill="#e5e7eb" font-weight="400">rail B jumper: 3.3V</text>
+<path d="M420,1150 L1060,1150" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<text x="1068" y="1155" font-size="13" text-anchor="start" fill="#dc2626" font-weight="700">+5V rail</text>
+<path d="M420,1200 L1060,1200" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+<text x="1068" y="1205" font-size="13" text-anchor="start" fill="#111827" font-weight="700">GND rail</text>
+<path d="M420,1245 L1060,1245" fill="none" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
+<text x="1068" y="1250" font-size="13" text-anchor="start" fill="#ea580c" font-weight="700">+3.3V rail</text>
+<path d="M520,1150 L520,1170" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<path d="M506,1170 L534,1170" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<path d="M506,1182 Q520,1174 534,1182" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M520,1179 L520,1200" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="520" cy="1150" r="4" fill="#dc2626"/>
+<circle cx="520" cy="1200" r="4" fill="#111827"/>
+<text x="502" y="1172" font-size="12" text-anchor="end" fill="#111827" font-weight="700">+</text>
+<text x="542" y="1180" font-size="10" text-anchor="start" fill="#475569" font-weight="400">C1 1000µF / 16V (servo buffer)</text>
+<rect x="40" y="1290" width="160" height="56" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+<text x="120" y="1314" font-size="12" text-anchor="middle" fill="#111827" font-weight="700">Laptop USB</text>
+<text x="120" y="1331" font-size="10" text-anchor="middle" fill="#475569" font-weight="400">→ ESP32 micro-USB</text>
+<text x="230" y="1300" font-size="12" text-anchor="start" fill="#dc2626" font-weight="700">+5V rail →</text>
+<text x="340" y="1300" font-size="12" text-anchor="start" fill="#334155" font-weight="400">HC-SR04 VCC ×2 · SG90 red ×2 · 74HCT595 VCC(16)+MR(10) ×4 · LCD VCC · buzzer (+)</text>
+<text x="230" y="1324" font-size="12" text-anchor="start" fill="#ea580c" font-weight="700">+3.3V rail →</text>
+<text x="340" y="1324" font-size="12" text-anchor="start" fill="#334155" font-weight="400">KY-033 VCC ×6 (keeps their OUT pins safe for the ESP32)</text>
+<text x="230" y="1348" font-size="12" text-anchor="start" fill="#111827" font-weight="700">GND rail →</text>
+<text x="340" y="1348" font-size="12" text-anchor="start" fill="#334155" font-weight="400">every ⏚ symbol on this sheet + ESP32 GND pin  ← COMMON GROUND IS MANDATORY</text>
+<text x="230" y="1372" font-size="12" text-anchor="start" fill="#334155" font-weight="700">ESP32 power →</text>
+<text x="340" y="1372" font-size="12" text-anchor="start" fill="#334155" font-weight="400">laptop USB only. Do NOT also feed ESP32 VIN / 3V3 from the MB102.</text>
+<text x="230" y="1396" font-size="12" text-anchor="start" fill="#334155" font-weight="700">Camera →</text>
+<text x="340" y="1396" font-size="12" text-anchor="start" fill="#334155" font-weight="400">iPhone → laptop (plate OCR) → ESP32 over Wi-Fi. No wires to the board.</text>
+<rect x="40" y="1430" width="1680" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="60" y="1456" font-size="13" text-anchor="start" fill="#111827" font-weight="700">Build notes</text>
+<text x="60" y="1478" font-size="11" text-anchor="start" fill="#334155" font-weight="400">• Use 74HCT595 (not HC): the ESP32's 3.3V logic is only a reliable HIGH for HCT chips running at 5V.</text>
+<text x="60" y="1496" font-size="11" text-anchor="start" fill="#334155" font-weight="400">• Each 595 output: 220Ω in series → LED anode; RGB common cathodes and white LED cathodes go to GND. Only one colour per spot is on at a time.</text>
+<text x="60" y="1514" font-size="11" text-anchor="start" fill="#334155" font-weight="400">• HC-SR04 ECHO outputs 5V: always through the 1kΩ / 2kΩ divider. GPIO34/35/36/39 are input-only and have no internal pull-ups.</text>
+<text x="60" y="1532" font-size="11" text-anchor="start" fill="#334155" font-weight="400">• Move only one servo at a time; place C1 close to the servo connectors. Ground symbols = GND rail. IR OUT goes LOW when a car is over the sensor.</text>
+</svg>

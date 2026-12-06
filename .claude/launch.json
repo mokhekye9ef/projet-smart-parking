@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "parking-html",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "arduino_parking"],
+      "port": 8765
+    },
+    {
+      "name": "simulator",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8770", "--directory", "simulator"],
+      "port": 8770
+    },
+    {
+      "name": "plate-server-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["laptop/plate_server.py", "--port", "COM99", "--camera", "none", "--db", "laptop/demo.db"],
+      "port": 5000
+    }
+  ]
+}
