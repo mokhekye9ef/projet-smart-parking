@@ -110,6 +110,17 @@ def synth_audio(states, fps, path):
 
 
 # ---------- video ----------
+def capture(cdp, tries=8):
+    """Headless Edge sometimes refuses one screenshot ("Unable to capture screenshot"): retry it."""
+    for i in range(tries):
+        try:
+            return cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 92, "optimizeForSpeed": True})
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(0.25 * (i + 1))
+
+
 def render_scenario(page, sc, fps, ff):
     info = page.evaluate(f"SIM.load({sc['id']})")
     name = f"{sc['id']:02d}_{sc['slug']}" if sc["id"] else "00_intro"
@@ -118,13 +129,15 @@ def render_scenario(page, sc, fps, ff):
     cdp = page.context.new_cdp_session(page)
     enc = subprocess.Popen(
         [ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent)],
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+         "-threads", "4", "-x264-params", "rc-lookahead=20",   # less RAM: the OCR server may run at the same time
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent)],
         stdin=subprocess.PIPE)
     states = []
     t0 = time.time()
     while True:
         st = page.evaluate("SIM.renderFrame()")
-        shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 92, "optimizeForSpeed": True})
+        shot = capture(cdp)
         enc.stdin.write(base64.b64decode(shot["data"]))
         states.append(st)
         if len(states) % (fps * 10) == 0:

@@ -265,6 +265,20 @@ def main():
               and plate_server.parse_twin("TWIN OPEN x") is None)
         check("plates masked for screens on the network", plate_server.mask("AB123") == "AB\u2022\u2022\u2022")
 
+        print("8. Tunisian plates (--model): normalisation and number / gap / number check")
+        n = plate_server.norm
+        check("199 \u062a\u0648\u0646\u0633 199, 199 TUN 199, 199TU199 -> 199TU199",
+              n("199 \u062a\u0648\u0646\u0633 199") == n("199 TUN 199") == n("199TU199") == "199TU199")
+        check("other plates unchanged", n("ab-123") == "AB123" and n("TN 123") == "TN123")
+
+        def box(x, w, txt, y=50, h=40, conf=0.9):   # EasyOCR result: (corner points, text, confidence)
+            return ([[x, y - h / 2], [x + w, y - h / 2], [x + w, y + h / 2], [x, y + h / 2]], txt, conf)
+        pfb = plate_server.plate_from_boxes
+        check("two numbers with the Arabic word between them", pfb([box(10, 60, "199"), box(160, 60, "199")]) == "199TU199")
+        check("a date is not a plate", pfb([box(10, 200, "27.01.2022"), box(226, 100, "17:36")]) is None)
+        check("text on another line is ignored", pfb([box(10, 60, "199"), box(160, 60, "199", y=200)]) is None)
+        check("YOLO half boxes merged", plate_server.merge_boxes([[0, 0, 50, 20], [45, 2, 100, 21]]) == [[0, 0, 100, 21]])
+
     print("\nALL PASSED" if not failures else f"\n{len(failures)} FAILED: {failures}")
     sys.exit(1 if failures else 0)
 

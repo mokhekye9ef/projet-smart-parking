@@ -32,8 +32,8 @@ Rôles :
 - **ESP32** : temps réel et sécurité physique. Il lit tous les capteurs, choisit la place, pilote les barrières,
   le LCD et les LED. Il fonctionne seul si le PC ne répond pas : après 8 s, il refuse l'entrée
   (« Plaque illisible »). Il envoie aussi son état complet (ligne `TWIN`) pour le jumeau numérique.
-- **PC** : il fait uniquement ce que l'ESP32 ne peut pas faire : la lecture de plaque (réseau de neurones
-  EasyOCR), la base des plaques autorisées, l'historique et l'affichage. Il répond seulement « enregistrée » (1)
+- **PC** : il fait uniquement ce que l'ESP32 ne peut pas faire : la lecture de plaque (réseaux de neurones
+  YOLOv8 et EasyOCR), la base des plaques autorisées, l'historique et l'affichage. Il répond seulement « enregistrée » (1)
   ou « inconnue » (0).
 
 ### Protocole série (une ligne par message)
@@ -145,9 +145,10 @@ barrière, 6 s), `MAX_CHECKS` (lectures par voiture, 2), angles des barrières, 
 
 ### 2. PC (Python 3.10 ou plus)
 ```
-pip install pyserial opencv-python easyocr
+pip install pyserial opencv-python easyocr ultralytics
 ```
 Au premier lancement, EasyOCR télécharge son modèle (environ 100 Mo, connexion Internet requise une fois).
+`ultralytics` (YOLOv8) n'est nécessaire que pour les plaques tunisiennes (option `--model`, voir Utilisation).
 
 ### 3. Jumeau numérique (une seule fois, Node.js requis)
 ```
@@ -166,10 +167,17 @@ Cette commande installe three.js (moteur 3D) dans `simulator/node_modules/`.
    ```
 3. Lancer le serveur avec ce port et la caméra :
    ```
-   python laptop/plate_server.py --port COM5 --camera http://192.168.0.103:4747/video
+   python laptop/plate_server.py --port COM3 --camera http://192.168.0.103:4747/video --model best.pt
    ```
    `--camera` accepte un numéro de webcam (`0`), l'URL de DroidCam affichée sur le téléphone, un fichier image
    ou vidéo, ou `none` (saisie manuelle uniquement).
+
+   `--model` donne le détecteur YOLOv8 entraîné sur les plaques tunisiennes (`best.pt`, non versionné). YOLO
+   trouve la plaque, puis EasyOCR lit les deux nombres sur un petit recadrage : « 199 تونس 199 » devient
+   `199TU199`. Le mot arabe est reconnu par sa place (un espace d'au moins une hauteur de chiffre entre les deux
+   nombres, sur la même ligne), ce qui écarte les dates et le texte autour de la plaque. Une plaque doit être lue
+   sur 2 images différentes pour être acceptée. Sans `--model`, EasyOCR lit l'image entière (plaques du type
+   `AB123`), ce qui est moins fiable et demande beaucoup plus de mémoire.
 4. Ouvrir le tableau de bord : http://localhost:5000. Attendre « OCR : prêt » (10 à 15 s) avant de présenter
    une voiture.
 
@@ -200,6 +208,7 @@ http://localhost:8770/twin.html?source=sim&scenario=9.
 
 ### Plaques enregistrées et passes visiteurs
 Une nouvelle base (`parking.db`) contient trois plaques de démonstration : AB123, CD456, EF789.
+Les plaques tunisiennes s'écrivent indifféremment `"199 TU 199"`, `"199 TUN 199"` ou `"199 تونس 199"` (stockées `199TU199`).
 ```
 python laptop/plate_server.py --plates
 python laptop/plate_server.py --add "TN 123" Sami
@@ -220,7 +229,7 @@ stationnement (mesurée par les capteurs des places).
 | Test | Commande | Ce qui est vérifié |
 |---|---|---|
 | Matériel, étape par étape | sketchs de [arduino_parking/tests/](arduino_parking/tests/) | chaque capteur et actionneur séparément |
-| Serveur PC sans matériel (34 vérifications) | `python laptop/tests/test_plate_server.py` | un faux ESP32 (même protocole) : plaque connue/inconnue lue par OCR, délai < 8 s, tableau de bord, reconnexion après reset, saisie manuelle, absence de réponse, jumeau (`/api/twin`, historique, fichiers 3D, accès hors dossier refusé), mauvaise place, statistiques, passe visiteur expiré, masquage des plaques |
+| Serveur PC sans matériel (39 vérifications) | `python laptop/tests/test_plate_server.py` | un faux ESP32 (même protocole) : plaque connue/inconnue lue par OCR, délai < 8 s, tableau de bord, reconnexion après reset, saisie manuelle, absence de réponse, jumeau (`/api/twin`, historique, fichiers 3D, accès hors dossier refusé), mauvaise place, statistiques, passe visiteur expiré, masquage des plaques, lecture des plaques tunisiennes (nombre / espace / nombre, dates rejetées) |
 | Logique du firmware (113 vérifications) | `cd simulator` puis `npm test` | durées du buzzer, du refus, de la fermeture, de la réservation comparées aux constantes du `.ino` ; mauvaise place, file d'attente, seconde chance, une seule lecture pour une plaque inconnue, battement `TWIN` |
 | Jumeau numérique (78 vérifications) | inclus dans `npm test` | chaque scénario rejoué à partir des seules lignes `TWIN` : LCD, état, barrières, une voiture par place occupée, aucune voiture bloquée, plaques, mauvaise place dans les 4 directions |
 | Simulation 3D | voir [simulator/README.md](simulator/README.md) | 12 scénarios (voiture connue, inconnue, parking complet, PC muet, mauvaise place, file d'attente, seconde chance...) |

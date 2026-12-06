@@ -18,10 +18,11 @@ SERIAL PROTOCOL (115200 baud, one line each) - must match parking_esp32.ino:
 The ESP32 chooses the spot and detects "parking full" itself: the laptop only says
 whether the plate is registered (and whether a visitor pass is still valid).
 
-Install:  pip install pyserial opencv-python easyocr      (+ "npm install" in ../simulator for the 3D twin)
+Install:  pip install pyserial opencv-python easyocr   (+ ultralytics for --model, "npm install" in ../simulator for the 3D twin)
 Run:      python plate_server.py --port COM5 --camera 0
           python plate_server.py --port COM5 --camera http://192.168.0.103:4747/video
           python plate_server.py --port COM5 --camera 0 --lan     (twin viewable from a phone on the same Wi-Fi)
+          python plate_server.py --port COM3 --camera http://IP:4747/video --model best.pt   (Tunisian plates, YOLOv8)
           python plate_server.py --list-ports
           python plate_server.py --add "TN 123" Sami [--hours 2]  (--remove PLATE, --plates)
 Close the Arduino Serial Monitor first: only one program can open the port.
@@ -46,6 +47,8 @@ BAUD = 115200
 OCR_DEADLINE_S = 6.0      # the ESP32 gives up after 8 s; keep a margin for the serial answer
 VOTES_TO_DECIDE = 2       # same text read on 2 frames -> answer at once
 MIN_CONF = 0.4
+YOLO_CONF = 0.25          # --model: minimum YOLO confidence for a plate box (low: half boxes get merged)
+TN_PLATE = re.compile(r"^[0-9]{1,3}TU[0-9]{1,4}$")   # Tunisian plate 199 تونس 199, stored as 199TU199
 RESERVE_S = 30            # RESERVE_MS in the sketch
 RETENTION_DAYS = 30       # entry log and stays older than this are deleted at start-up (privacy)
 TWIN_HISTORY_S = 15 * 60  # the twin can replay the last 15 minutes
@@ -155,16 +158,69 @@ def mask(plate):
 
 
 def norm(text):
+    """'AB-123' -> 'AB123'. Tunisian plates: '199 TU 199', '199 TUN 199', '199 تونس 199' -> '199TU199'."""
+    m = re.fullmatch(r"\s*([0-9]{1,3})\s*(?:TUN|TU|TN|تونس)\s*([0-9]{1,4})\s*", text.upper())
+    if m:
+        return f"{m.group(1)}TU{m.group(2)}"
     return re.sub(r"[^A-Z0-9]", "", text.upper())
+
+
+def merge_boxes(boxes):
+    """YOLO sometimes returns 2 boxes for one long plate (left half / right half): join overlapping ones."""
+    out = []
+    for b in sorted(boxes):
+        if out:
+            a = out[-1]
+            overlap_y = min(a[3], b[3]) - max(a[1], b[1])
+            if b[0] <= a[2] + 10 and overlap_y > 0.5 * min(a[3] - a[1], b[3] - b[1]):
+                out[-1] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+                continue
+        out.append(list(b))
+    return out
+
+
+def plate_from_boxes(results):
+    """EasyOCR boxes (digits only) -> '199TU199', or None.
+    A Tunisian plate is two numbers on the same line, same size, with the Arabic word تونس between them,
+    so the gap between them is at least ~1 digit height wide. This rejects:
+    - a date '27.01.2022 17:36' (numbers separated by a dot or a space only)
+    - small text under the plate read as digits: another line / another size
+    - the Arabic word forced into digits: low confidence"""
+    boxes = []
+    for pts, txt, conf in results:
+        d = re.sub(r"[^0-9]", "", txt)
+        if d and conf >= MIN_CONF:
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            boxes.append((min(xs), max(xs), (min(ys) + max(ys)) / 2, max(ys) - min(ys), d))
+    boxes.sort()
+    found = []
+    for i, (l1, r1, y1, h1, left) in enumerate(boxes):
+        line = [b for b in boxes if b is not boxes[i] and abs(b[2] - y1) < 0.4 * h1 and 0.7 < b[3] / h1 < 1.4]
+        after = [b for b in line if b[0] > l1]
+        # a whole number has free space on its outer side ('27' in '27.01.2022' has not)
+        if any(0 <= l1 - b[1] < 0.5 * h1 for b in line if b[0] < l1):
+            continue
+        for j, (l2, r2, y2, h2, right) in enumerate(after[:2]):   # next number, or the one after a piece
+            h = (h1 + h2) / 2                                    # of the Arabic word read as a digit
+            glued_after = any(0 <= b[0] - r2 < 0.5 * h for b in after[j + 1:])
+            if len(left) <= 3 and len(right) <= 4 and 0.8 * h < l2 - r1 < 5 * h and not glued_after:
+                found.append((h, f"{left}TU{right}"))
+                break
+    return max(found)[1] if found else None             # several candidates: the biggest text wins
 
 
 # ---------- Camera + OCR ----------
 class PlateReader:
     """Keeps the newest camera frame in memory (IP streams lag if frames are not consumed)
-    and runs EasyOCR on demand."""
+    and reads the plate on demand.
+    Without --model: EasyOCR on the whole frame (plates like AB123).
+    With --model:    YOLOv8 finds the plate, EasyOCR reads the two numbers of a Tunisian plate (199TU199)
+                     on a small crop - more reliable, and much less memory than OCR on the whole frame."""
 
-    def __init__(self, source):
+    def __init__(self, source, model=None):
         self.source = int(source) if str(source).isdigit() else source
+        self.model = model
+        self.yolo = None
         self.frame = None
         self.frame_no = 0
         self.cond = threading.Condition()
@@ -177,6 +233,9 @@ class PlateReader:
         # The camera thread starts only after it: loading torch while OpenCV opens the camera
         # in another thread sometimes crashed the process on Windows (access violation).
         import easyocr
+        if self.model:
+            from ultralytics import YOLO
+            self.yolo = YOLO(self.model)
         threading.Thread(target=self._grab, daemon=True).start()
         self.reader = easyocr.Reader(["en"], gpu=False, verbose=False)
         set_state(ocr="ready")
@@ -213,7 +272,9 @@ class PlateReader:
 
     def read(self, deadline, stop):
         """Read frames until one text is seen VOTES_TO_DECIDE times, stop() is true or the deadline passes.
-        Returns the plate seen most often, or "" if nothing readable."""
+        Returns the plate seen most often, or "" if nothing readable.
+        With --model a plate must be read on VOTES_TO_DECIDE different frames: the plates are almost all
+        digits and matched exactly, so one misread frame must not decide."""
         import cv2
         votes, last_no = Counter(), -1
         while time.monotonic() < deadline and not stop():
@@ -223,14 +284,46 @@ class PlateReader:
             frame, last_no = self._next_frame(last_no, timeout=0.5)
             if frame is None:
                 continue
-            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            for _, text, conf in self.reader.readtext(gray, allowlist="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"):
-                plate = norm(text)
-                if conf >= MIN_CONF and 4 <= len(plate) <= 10:
-                    votes[plate] += 1
+            if self.yolo is not None:
+                votes.update(self._read_tunisian(frame))
+            else:
+                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                for _, text, conf in self.reader.readtext(gray, allowlist="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"):
+                    plate = norm(text)
+                    if conf >= MIN_CONF and 4 <= len(plate) <= 10:
+                        votes[plate] += 1
             if votes and votes.most_common(1)[0][1] >= VOTES_TO_DECIDE:
                 break
-        return votes.most_common(1)[0][0] if votes else ""
+        if not votes:
+            return ""
+        plate, n = votes.most_common(1)[0]
+        return plate if self.yolo is None or n >= VOTES_TO_DECIDE else ""
+
+    def _read_tunisian(self, frame):
+        """One frame -> {'199TU199'} or an empty set (one vote per frame, even if YOLO gives 2 boxes)."""
+        import cv2
+        res = self.yolo(frame, conf=YOLO_CONF, verbose=False)[0]
+        boxes = merge_boxes([list(map(int, b.xyxy[0])) for b in res.boxes])
+        boxes.sort(key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)   # biggest box (the plate) first
+        for x1, y1, x2, y2 in boxes:
+            # YOLO often boxes only half of the plate: widen the crop by the box width on each side
+            # (plate_from_boxes only accepts number/gap/number, extra background is harmless), and add
+            # 20 % above and below so the digits are not cut ('228' read as '44').
+            px, py = x2 - x1, int(0.2 * (y2 - y1)) + 4
+            crop = frame[max(0, y1 - py):y2 + py, max(0, x1 - px):x2 + px]
+            if crop.size == 0:
+                continue
+            gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+            gray = cv2.resize(gray, None, fx=120 / gray.shape[0], fy=120 / gray.shape[0],
+                              interpolation=cv2.INTER_CUBIC)                 # plate height -> 120 px
+            otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
+            for img in (gray, otsu, 255 - otsu):         # try versions until one gives a valid plate
+                # small width_ths + high link_threshold: do not glue "199", the Arabic word and "199" together
+                p = plate_from_boxes(self.reader.readtext(img, allowlist="0123456789", width_ths=0.1,
+                                                          link_threshold=0.9))
+                if p and TN_PLATE.match(p):
+                    return {p}   # one car at the gate: stop at the first plate read (OCR is slow on the CPU)
+        return set()
 
 
 class NoCamera:
@@ -606,6 +699,8 @@ def main():
     ap.add_argument("--port", default="COM5", help="ESP32 serial port, e.g. COM5 or /dev/ttyUSB0 (default COM5)")
     ap.add_argument("--camera", default="0",
                     help="webcam index, stream URL (http://IP:4747/video for DroidCam), image/video file, or 'none'")
+    ap.add_argument("--model", help="YOLOv8 plate detector (best.pt) for Tunisian plates 199TU199; "
+                                    "without it, EasyOCR reads plates like AB123 on the whole frame")
     ap.add_argument("--db", default="parking.db", help="SQLite database file (default parking.db)")
     ap.add_argument("--http", type=int, default=5000, help="dashboard port (default 5000)")
     ap.add_argument("--lan", action="store_true",
@@ -636,7 +731,9 @@ def main():
         plates = NoCamera()
         set_state(camera="none (manual entry on the dashboard)", ocr="off")
     else:
-        plates = PlateReader(args.camera)
+        if args.model and not Path(args.model).is_file():
+            raise SystemExit(f"--model: {args.model} not found")
+        plates = PlateReader(args.camera, args.model)
     set_state(port=args.port)
     threading.Thread(target=Esp32Link(args.port, db, plates).run, daemon=True).start()
 

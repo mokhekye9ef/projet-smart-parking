@@ -21,3 +21,6 @@ wiring-schematic - Copy.svg
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Trained YOLO weights (passed with --model, kept out of the public repo)
+*.pt
