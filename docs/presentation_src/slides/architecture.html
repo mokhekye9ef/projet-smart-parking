@@ -1,0 +1,37 @@
+<section id="architecture">
+<p class="eyebrow">Architecture</p>
+<h2>Trois blocs, un seul qui décide d’ouvrir</h2>
+<div class="row grow" style="gap:0;align-items:center">
+<div class="card rise d1" style="flex:none;width:280px">
+<p class="tag">Caméra</p>
+<h3>Smartphone</h3>
+<p class="txt">DroidCam filme l’entrée</p>
+</div>
+<div class="col fade d2" style="width:170px;align-items:center">
+<p class="txt" style="font-size:24px;text-align:center">Wi-Fi</p>
+<svg width="150" height="40" viewBox="0 0 170 40" aria-label="flèche vers le PC"><line x1="8" y1="20" x2="148" y2="20" stroke="#12203A" stroke-width="4"/><polygon points="148,8 168,20 148,32" fill="#12203A"/></svg>
+<p class="txt" style="font-size:24px;text-align:center">images</p>
+</div>
+<div class="card rise d2" style="flex:none;width:460px;background:#12203A">
+<p class="tag" style="color:#7DB8FF">PC · plate_server.py</p>
+<h3 style="color:#F6F5F0">Lecture et base</h3>
+<p class="txt" style="color:#C3CEDD">YOLOv8 + EasyOCR lisent la plaque</p>
+<p class="txt" style="color:#C3CEDD">SQLite : plaques autorisées, passes, journal</p>
+<p class="txt" style="color:#C3CEDD">Tableau de bord et jumeau 3D</p>
+</div>
+<div class="col fade d3" style="width:240px;align-items:center">
+<p class="txt" style="font-size:24px;text-align:center">USB série 115200</p>
+<svg width="210" height="64" viewBox="0 0 240 64" aria-label="flèches dans les deux sens entre le PC et l’ESP32"><line x1="30" y1="18" x2="230" y2="18" stroke="#1667C9" stroke-width="4"/><polygon points="10,18 30,7 30,29" fill="#1667C9"/><line x1="10" y1="46" x2="210" y2="46" stroke="#1667C9" stroke-width="4"/><polygon points="230,46 210,35 210,57" fill="#1667C9"/></svg>
+<p class="txt" style="font-size:24px;text-align:center">PLATE_REQ · RESULT · TWIN</p>
+</div>
+<div class="card blue rise d3" style="flex:1">
+<p class="tag">Contrôleur</p>
+<h3>ESP32</h3>
+<p class="txt">5 capteurs de présence</p>
+<p class="txt">2 barrières, buzzer, LCD et 8 LED</p>
+<p class="txt"><b>choisit la place</b></p>
+</div>
+</div>
+<p class="note rise d4">Le PC répond seulement « oui » ou « non » pour une plaque. L’ESP32 garde la main : il connaît les places, applique les délais et refuse si la réponse n’arrive pas en 8 s.</p>
+<aside>Trois blocs. La caméra n’alimente que le PC. Le PC lit la plaque et consulte la base. L’ESP32 pilote tout ce qui bouge ou s’allume. Ils échangent des lignes de texte sur le câble USB : PLATE_REQ pour demander une lecture, RESULT pour la réponse, TWIN pour l’état complet envoyé au jumeau. Pas de Wi-Fi à configurer sur l’ESP32 le jour de la démo.</aside>
+</section>

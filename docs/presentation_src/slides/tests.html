@@ -1,0 +1,12 @@
+<section id="tests">
+<p class="eyebrow">Tests</p>
+<h2>230 vérifications automatiques, sans matériel</h2>
+<div class="row">
+<div class="card blue rise d1"><p class="num blue">39</p><h3>Serveur PC</h3><p class="txt">Un faux ESP32 parle le même protocole : plaques connues, inconnues, illisibles, délais, tableau de bord, jumeau, masquage.</p></div>
+<div class="card blue rise d2"><p class="num blue">113</p><h3>Logique du firmware</h3><p class="txt">Durées comparées aux constantes du .ino ; mauvaise place, file d’attente, seconde chance.</p></div>
+<div class="card blue rise d3"><p class="num blue">78</p><h3>Jumeau numérique</h3><p class="txt">Chaque scénario rejoué à partir des seules lignes TWIN : barrières, LCD, voitures.</p></div>
+</div>
+<div class="grow"></div>
+<p class="note rise d4">Côté matériel : un sketch de test par planche de câblage (5 planches), chacune validée avant de passer à la suivante.</p>
+<aside>Les 230 vérifications tournent sans la maquette : python laptop/tests/test_plate_server.py pour le serveur, npm test dans simulator pour le firmware et le jumeau. Elles passent toutes. Le simulateur est un portage du firmware ; ses délais sont vérifiés contre les constantes du fichier .ino.</aside>
+</section>

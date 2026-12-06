@@ -1,0 +1,21 @@
+<section id="lecture">
+<p class="eyebrow">Lecture de plaque</p>
+<h2>Lire une plaque tunisienne en deux étapes</h2>
+<div class="steps">
+<div class="step rise d1"><p class="tag">Image</p><p class="txt">Dernière image du flux, jamais enregistrée</p></div>
+<div class="step rise d1"><p class="tag">YOLOv8n</p><p class="txt">Localise la plaque dans l’image</p></div>
+<div class="step rise d2"><p class="tag">Recadrage</p><p class="txt">Mis à 120 px de haut</p></div>
+<div class="step rise d2"><p class="tag">EasyOCR</p><p class="txt">3 versions : gris, Otsu, inversé ; chiffres seuls</p></div>
+<div class="step rise d3"><p class="tag">Règle</p><p class="txt">Nombre · espace · nombre ; dates écartées</p></div>
+<div class="step hl rise d3"><p class="tag">Vote</p><h3>199TU199</h3><p class="txt">2 lectures identiques</p></div>
+</div>
+<div class="row" style="margin-top:64px;align-items:center">
+<div class="card blue rise d4"><p class="num blue">0,992</p><p class="txt">précision</p></div>
+<div class="card blue rise d4"><p class="num blue">0,965</p><p class="txt">rappel</p></div>
+<div class="card blue rise d5"><p class="num blue">0,994</p><p class="txt">mAP50</p></div>
+<div class="col rise d5" style="flex:1.6;justify-content:center;padding-left:16px">
+<p class="txt">Détecteur YOLOv8n entraîné sur un jeu de données public de plaques tunisiennes (Roboflow, 702 images). Scores mesurés sur les 142 images de validation.</p>
+</div>
+</div>
+<aside>Sur l’image entière, EasyOCR lisait le mot arabe et le décor comme des chiffres, et consommait assez de mémoire pour faire planter le serveur. YOLO trouve d’abord la plaque ; l’OCR ne lit plus qu’un petit recadrage. Le mot تونس n’est pas lu : il est reconnu par sa place entre les deux nombres. Le résultat est écrit 199TU199 et comparé exactement à la base.</aside>
+</section>

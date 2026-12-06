@@ -1,0 +1,93 @@
+:root {
+  --ink: #12203A;
+  --paper: #F6F5F0;
+  --panel: #E9E7DF;
+  --body: #4A5568;
+  --body-dark: #C3CEDD;
+  --blue: #1667C9;
+  --blue-light: #7DB8FF;
+  --green: #1E8A5A;
+  --orange: #E8892B;
+  --panel-dark: #1D2E4F;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--blue); color: var(--paper); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; line-height: 1.0; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 600; margin-bottom: 56px; letter-spacing: -0.01em; }
+h3 { font-size: 30px; line-height: 1.2; font-weight: 600; margin-bottom: 14px; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin: 0 0 20px; }
+.dark .eyebrow, .accent .eyebrow { color: var(--blue-light); }
+.accent .eyebrow { color: #DCEBFF; }
+
+.lead { font-size: 40px; line-height: 1.3; margin: 0; color: var(--body); }
+.dark .lead { color: var(--body-dark); }
+.txt { font-size: 24px; line-height: 1.45; margin: 0; color: var(--body); }
+.dark .txt { color: var(--body-dark); }
+.big { font-size: 30px; line-height: 1.4; margin: 0; color: var(--body); }
+.dark .big { color: var(--body-dark); }
+.accent .big { color: #EAF2FF; }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+
+.card { flex: 1; background: var(--panel); border-radius: 18px; padding: 40px; display: flex; flex-direction: column; }
+.dark .card { background: var(--panel-dark); }
+.card.blue { border-top: 8px solid var(--blue); }
+.card.green { border-top: 8px solid var(--green); }
+.card.orange { border-top: 8px solid var(--orange); }
+
+.tag { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--blue); margin: 0 0 10px; }
+.dark .tag { color: var(--blue-light); }
+
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; line-height: 1; font-weight: 700; margin: 0 0 12px; color: var(--ink); }
+.dark .num { color: var(--paper); }
+.num.blue { color: var(--blue); }
+.num.mid { font-size: 64px; }
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.ph { border: 3px dashed #9AA3B2; border-radius: 18px; background: #EFEDE6; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.ph .txt { color: #5B6475; font-size: 26px; }
+
+.note { font-size: 24px; line-height: 1.4; margin: 0; color: var(--body); border-left: 6px solid var(--orange); padding-left: 24px; }
+.dark .note { color: var(--body-dark); }
+
+/* pipeline / timeline steps */
+.steps { display: flex; gap: 0; align-items: stretch; }
+.step { flex: 1; background: var(--panel); padding: 32px 28px; display: flex; flex-direction: column; border-left: 4px solid var(--paper); }
+.step:first-child { border-left: none; border-radius: 18px 0 0 18px; }
+.step:last-child { border-radius: 0 18px 18px 0; }
+.step.hl { background: var(--ink); }
+.step.hl .tag { color: var(--blue-light); }
+.step.hl .txt { color: var(--body-dark); }
+.step.hl h3 { color: var(--paper); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; }
+th { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; text-align: left; padding: 16px 20px; border-bottom: 3px solid var(--ink); color: var(--ink); }
+td { font-size: 24px; padding: 16px 20px; border-bottom: 1px solid #CFCBBE; color: var(--body); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes fadein { from { opacity: 0; } }
+.rise { animation: rise 0.55s ease-out both; }
+.fade { animation: fadein 0.6s ease-out both; }
+.d1 { animation-delay: 0.12s; }
+.d2 { animation-delay: 0.24s; }
+.d3 { animation-delay: 0.36s; }
+.d4 { animation-delay: 0.48s; }
+.d5 { animation-delay: 0.6s; }
+.d6 { animation-delay: 0.72s; }

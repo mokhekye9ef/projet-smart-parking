@@ -1,0 +1,14 @@
+<section id="materiel">
+<p class="eyebrow">Matériel</p>
+<h2>Trois places, trois technologies de capteur</h2>
+<div class="row">
+<div class="card blue rise d1"><p class="tag">P1 · ultrason</p><h3>HC-SR04</h3><p class="txt">Voiture à moins de 8 cm. ECHO ramené à 3,3 V par un pont 1 kΩ / 2 kΩ.</p></div>
+<div class="card blue rise d2"><p class="tag">P2 · infrarouge</p><h3>FC-51</h3><p class="txt">Sortie numérique : niveau bas quand une voiture est devant.</p></div>
+<div class="card blue rise d3"><p class="tag">P3 · infrarouge analogique</p><h3>Sharp GP2Y0A21</h3><p class="txt">Occupée au-dessus de 1800 mV, libre sous 75 % du seuil (hystérésis).</p></div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card rise d4"><p class="tag">Entrée et sortie</p><h3>2 HC-SR04, TRIG commun</h3><p class="txt">Seuils 15 cm à l’entrée, 6 cm à la sortie. Anti-rebond : 2 lectures concordantes.</p></div>
+<div class="card rise d5"><p class="tag">Actionneurs</p><h3>2 SG90, buzzer, LCD 1602</h3><p class="txt">3 LED RVB d’état des places, 5 LED blanches de guidage (W1 à W5).</p></div>
+</div>
+<aside>Nous avons volontairement utilisé trois technologies différentes pour les places, afin de comparer leur comportement. Les ECHO des HC-SR04 sortent en 5 V : un pont diviseur les ramène à 3,3 V pour l’ESP32. Le guide de câblage, en 5 planches avec un test par planche, est dans le dépôt.</aside>
+</section>

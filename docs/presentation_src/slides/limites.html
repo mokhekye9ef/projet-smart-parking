@@ -1,0 +1,13 @@
+<section id="limites">
+<p class="eyebrow">Limites et suites</p>
+<h2>Ce qui reste à améliorer</h2>
+<table class="rise d1">
+<tr><th style="width:36%">Limite observée</th><th>Amélioration possible</th></tr>
+<tr><td>Le PC doit tourner ; chargement des modèles en 10 à 15 s au démarrage</td><td>Caméra embarquée (ESP32-CAM) et lecture sur un serveur toujours allumé</td></tr>
+<tr><td>Flux vidéo et base non chiffrés</td><td>Caméra en USB ou flux chiffré ; base chiffrée</td></tr>
+<tr><td>Une photo de plaque peut tromper la lecture</td><td>Second facteur : badge, code ou contrôle de présence d’un véhicule</td></tr>
+<tr><td>Lignes série corrompues pendant le mouvement d’une barrière</td><td>Déjà traité : lignes invalides ignorées, état renvoyé toutes les 2 s</td></tr>
+<tr><td>Le capteur ultrason de P1 oscille quand une voiture passe près de lui</td><td>Anti-rebond en place (atténue sans supprimer) ; capteur mieux orienté ou blindé</td></tr>
+</table>
+<aside>Nous présentons les limites telles que nous les avons rencontrées. Les deux dernières lignes sont apparues pendant les essais sur la vraie maquette : les lignes série corrompues sont gérées par le logiciel, l’oscillation de P1 est atténuée par l’anti-rebond mais pas supprimée.</aside>
+</section>

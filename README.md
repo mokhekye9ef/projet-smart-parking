@@ -270,7 +270,8 @@ test_*/                premiers essais de composants
 page_tools/            scripts qui génèrent les pages et schémas de câblage
 docs/
   Rapport_Smart_Parking.pdf       rapport du projet
-  Presentation_Smart_Parking.pdf  diapositives de la soutenance
+  Presentation_Smart_Parking.pdf  diapositives de la soutenance (aussi en .pptx)
+  presentation_src/               sources des diapositives (HTML/CSS) et script d'export
   dashboard.png                   tableau de bord pendant les essais (noms floutés)
 ```
 

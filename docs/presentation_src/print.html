@@ -1,0 +1,349 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Smart Parking — Présentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>:root {
+  --ink: #12203A;
+  --paper: #F6F5F0;
+  --panel: #E9E7DF;
+  --body: #4A5568;
+  --body-dark: #C3CEDD;
+  --blue: #1667C9;
+  --blue-light: #7DB8FF;
+  --green: #1E8A5A;
+  --orange: #E8892B;
+  --panel-dark: #1D2E4F;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--blue); color: var(--paper); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; line-height: 1.0; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 600; margin-bottom: 56px; letter-spacing: -0.01em; }
+h3 { font-size: 30px; line-height: 1.2; font-weight: 600; margin-bottom: 14px; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin: 0 0 20px; }
+.dark .eyebrow, .accent .eyebrow { color: var(--blue-light); }
+.accent .eyebrow { color: #DCEBFF; }
+
+.lead { font-size: 40px; line-height: 1.3; margin: 0; color: var(--body); }
+.dark .lead { color: var(--body-dark); }
+.txt { font-size: 24px; line-height: 1.45; margin: 0; color: var(--body); }
+.dark .txt { color: var(--body-dark); }
+.big { font-size: 30px; line-height: 1.4; margin: 0; color: var(--body); }
+.dark .big { color: var(--body-dark); }
+.accent .big { color: #EAF2FF; }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+
+.card { flex: 1; background: var(--panel); border-radius: 18px; padding: 40px; display: flex; flex-direction: column; }
+.dark .card { background: var(--panel-dark); }
+.card.blue { border-top: 8px solid var(--blue); }
+.card.green { border-top: 8px solid var(--green); }
+.card.orange { border-top: 8px solid var(--orange); }
+
+.tag { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--blue); margin: 0 0 10px; }
+.dark .tag { color: var(--blue-light); }
+
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; line-height: 1; font-weight: 700; margin: 0 0 12px; color: var(--ink); }
+.dark .num { color: var(--paper); }
+.num.blue { color: var(--blue); }
+.num.mid { font-size: 64px; }
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.ph { border: 3px dashed #9AA3B2; border-radius: 18px; background: #EFEDE6; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.ph .txt { color: #5B6475; font-size: 26px; }
+
+.note { font-size: 24px; line-height: 1.4; margin: 0; color: var(--body); border-left: 6px solid var(--orange); padding-left: 24px; }
+.dark .note { color: var(--body-dark); }
+
+/* pipeline / timeline steps */
+.steps { display: flex; gap: 0; align-items: stretch; }
+.step { flex: 1; background: var(--panel); padding: 32px 28px; display: flex; flex-direction: column; border-left: 4px solid var(--paper); }
+.step:first-child { border-left: none; border-radius: 18px 0 0 18px; }
+.step:last-child { border-radius: 0 18px 18px 0; }
+.step.hl { background: var(--ink); }
+.step.hl .tag { color: var(--blue-light); }
+.step.hl .txt { color: var(--body-dark); }
+.step.hl h3 { color: var(--paper); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; }
+th { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; text-align: left; padding: 16px 20px; border-bottom: 3px solid var(--ink); color: var(--ink); }
+td { font-size: 24px; padding: 16px 20px; border-bottom: 1px solid #CFCBBE; color: var(--body); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes fadein { from { opacity: 0; } }
+.rise { animation: rise 0.55s ease-out both; }
+.fade { animation: fadein 0.6s ease-out both; }
+.d1 { animation-delay: 0.12s; }
+.d2 { animation-delay: 0.24s; }
+.d3 { animation-delay: 0.36s; }
+.d4 { animation-delay: 0.48s; }
+.d5 { animation-delay: 0.6s; }
+.d6 { animation-delay: 0.72s; }
+
+@page{size:1920px 1080px;margin:0} html,body{margin:0}
+body>section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style></head><body><section id="cover" class="dark" data-transition="fade">
+<div class="row grow" style="align-items:center;gap:64px">
+<div class="col" style="flex:1.25">
+<p class="eyebrow rise">Projet IoT · ISIMS · 2026–2027</p>
+<h1 class="rise d1">Smart Parking</h1>
+<p class="lead rise d2" style="margin-top:32px;width:900px">Un parking intelligent qui lit les plaques tunisiennes et guide chaque voiture vers sa place.</p>
+</div>
+<svg class="fade d3" width="560" height="520" viewBox="0 0 560 520" aria-label="Trois places de parking vues de dessus : P1 et P2 libres en bleu, P3 occupée en vert">
+<rect x="20" y="40" width="520" height="90" rx="14" fill="#1D2E4F"/>
+<line x1="60" y1="85" x2="500" y2="85" stroke="#7DB8FF" stroke-width="4" stroke-dasharray="22 18"/>
+<rect x="20" y="170" width="160" height="300" rx="14" fill="none" stroke="#7DB8FF" stroke-width="4"/>
+<rect x="200" y="170" width="160" height="300" rx="14" fill="none" stroke="#7DB8FF" stroke-width="4"/>
+<rect x="380" y="170" width="160" height="300" rx="14" fill="none" stroke="#5FD39B" stroke-width="4"/>
+<rect x="410" y="250" width="100" height="170" rx="22" fill="#5FD39B" opacity="0.9"/>
+<circle cx="100" cy="210" r="16" fill="#7DB8FF"/>
+<circle cx="280" cy="210" r="16" fill="#7DB8FF"/>
+<circle cx="460" cy="210" r="16" fill="#5FD39B"/>
+<text x="100" y="330" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="600" fill="#F6F5F0">P1</text>
+<text x="280" y="330" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="600" fill="#F6F5F0">P2</text>
+<text x="460" y="500" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="30" font-weight="600" fill="#5FD39B">P3</text>
+</svg>
+</div>
+<div class="row rise d4" style="justify-content:space-between;align-items:flex-end;border-top:2px solid #2E4470;padding-top:32px">
+<div class="col">
+<p class="big" style="color:#F6F5F0">Elyes Sallem · Hassen Krichen · Mohamed Amine Rebai</p>
+<p class="txt">Institut Supérieur d’Informatique et Multimédia de Sfax</p>
+</div>
+<div class="col" style="align-items:flex-end">
+<p class="txt">Module IoT · Enseignante : Mme Lamia Chaari</p>
+<p class="txt">Décembre 2026</p>
+</div>
+</div>
+
+</section>
+<section id="probleme">
+<p class="eyebrow">Le besoin</p>
+<h2 style="width:1500px">Contrôler l’entrée d’un parking privé sans gardien ni badge</h2>
+<div class="row grow" style="gap:64px">
+<div class="col" style="flex:1;gap:44px;justify-content:center">
+<div class="rise d1"><h3>La plaque sert de badge</h3><p class="txt">Une caméra lit la plaque ; seules les plaques enregistrées (ou un passe visiteur valide) ouvrent la barrière.</p></div>
+<div class="rise d2"><h3>La place est choisie et indiquée</h3><p class="txt">Le système connaît l’occupation réelle, attribue une place libre et guide le conducteur avec des LED.</p></div>
+<div class="rise d3"><h3>Dans le doute, la barrière reste fermée</h3><p class="txt">Pas de réponse, plaque illisible ou inconnue : refus. Une erreur ne peut jamais ouvrir.</p></div>
+</div>
+<div class="ph fade d2" style="width:760px"><p class="txt">[Photo : vue d’ensemble de la maquette]</p></div>
+</div>
+
+</section>
+<section id="architecture">
+<p class="eyebrow">Architecture</p>
+<h2>Trois blocs, un seul qui décide d’ouvrir</h2>
+<div class="row grow" style="gap:0;align-items:center">
+<div class="card rise d1" style="flex:none;width:280px">
+<p class="tag">Caméra</p>
+<h3>Smartphone</h3>
+<p class="txt">DroidCam filme l’entrée</p>
+</div>
+<div class="col fade d2" style="width:170px;align-items:center">
+<p class="txt" style="font-size:24px;text-align:center">Wi-Fi</p>
+<svg width="150" height="40" viewBox="0 0 170 40" aria-label="flèche vers le PC"><line x1="8" y1="20" x2="148" y2="20" stroke="#12203A" stroke-width="4"/><polygon points="148,8 168,20 148,32" fill="#12203A"/></svg>
+<p class="txt" style="font-size:24px;text-align:center">images</p>
+</div>
+<div class="card rise d2" style="flex:none;width:460px;background:#12203A">
+<p class="tag" style="color:#7DB8FF">PC · plate_server.py</p>
+<h3 style="color:#F6F5F0">Lecture et base</h3>
+<p class="txt" style="color:#C3CEDD">YOLOv8 + EasyOCR lisent la plaque</p>
+<p class="txt" style="color:#C3CEDD">SQLite : plaques autorisées, passes, journal</p>
+<p class="txt" style="color:#C3CEDD">Tableau de bord et jumeau 3D</p>
+</div>
+<div class="col fade d3" style="width:240px;align-items:center">
+<p class="txt" style="font-size:24px;text-align:center">USB série 115200</p>
+<svg width="210" height="64" viewBox="0 0 240 64" aria-label="flèches dans les deux sens entre le PC et l’ESP32"><line x1="30" y1="18" x2="230" y2="18" stroke="#1667C9" stroke-width="4"/><polygon points="10,18 30,7 30,29" fill="#1667C9"/><line x1="10" y1="46" x2="210" y2="46" stroke="#1667C9" stroke-width="4"/><polygon points="230,46 210,35 210,57" fill="#1667C9"/></svg>
+<p class="txt" style="font-size:24px;text-align:center">PLATE_REQ · RESULT · TWIN</p>
+</div>
+<div class="card blue rise d3" style="flex:1">
+<p class="tag">Contrôleur</p>
+<h3>ESP32</h3>
+<p class="txt">5 capteurs de présence</p>
+<p class="txt">2 barrières, buzzer, LCD et 8 LED</p>
+<p class="txt"><b>choisit la place</b></p>
+</div>
+</div>
+<p class="note rise d4">Le PC répond seulement « oui » ou « non » pour une plaque. L’ESP32 garde la main : il connaît les places, applique les délais et refuse si la réponse n’arrive pas en 8 s.</p>
+
+</section>
+<section id="materiel">
+<p class="eyebrow">Matériel</p>
+<h2>Trois places, trois technologies de capteur</h2>
+<div class="row">
+<div class="card blue rise d1"><p class="tag">P1 · ultrason</p><h3>HC-SR04</h3><p class="txt">Voiture à moins de 8 cm. ECHO ramené à 3,3 V par un pont 1 kΩ / 2 kΩ.</p></div>
+<div class="card blue rise d2"><p class="tag">P2 · infrarouge</p><h3>FC-51</h3><p class="txt">Sortie numérique : niveau bas quand une voiture est devant.</p></div>
+<div class="card blue rise d3"><p class="tag">P3 · infrarouge analogique</p><h3>Sharp GP2Y0A21</h3><p class="txt">Occupée au-dessus de 1800 mV, libre sous 75 % du seuil (hystérésis).</p></div>
+</div>
+<div class="row" style="margin-top:32px">
+<div class="card rise d4"><p class="tag">Entrée et sortie</p><h3>2 HC-SR04, TRIG commun</h3><p class="txt">Seuils 15 cm à l’entrée, 6 cm à la sortie. Anti-rebond : 2 lectures concordantes.</p></div>
+<div class="card rise d5"><p class="tag">Actionneurs</p><h3>2 SG90, buzzer, LCD 1602</h3><p class="txt">3 LED RVB d’état des places, 5 LED blanches de guidage (W1 à W5).</p></div>
+</div>
+
+</section>
+<section id="parcours">
+<p class="eyebrow">Fonctionnement</p>
+<h2>Le parcours d’une voiture enregistrée</h2>
+<div class="steps">
+<div class="step rise d1"><p class="tag">1</p><h3>Détection</h3><p class="txt">À moins de 15 cm de l’entrée, en ≈ 0,2 s.</p></div>
+<div class="step rise d2"><p class="tag">2</p><h3>Bip de 3 s</h3><p class="txt">LCD « Lecture plaque » et envoi de PLATE_REQ au PC.</p></div>
+<div class="step rise d3"><p class="tag">3</p><h3>Lecture</h3><p class="txt">Le PC lit la plaque en ≈ 0,8 s, pendant le bip, et répond RESULT.</p></div>
+<div class="step rise d4"><p class="tag">4</p><h3>Ouverture</h3><p class="txt">« Votre place: P2 ». P2 clignote en bleu, la LED blanche devant P2 guide.</p></div>
+<div class="step hl rise d5"><p class="tag">5</p><h3>Fermeture</h3><p class="txt">6 s après le passage. P2 passe au vert quand la voiture est garée.</p></div>
+</div>
+<h3 class="rise d5" style="margin-top:48px;margin-bottom:24px">Et si la réponse est non ?</h3>
+<div class="row">
+<div class="card orange rise d6"><p class="tag" style="color:#12203A">Plaque inconnue</p><p class="txt">« Veuillez partir » : la barrière reste fermée jusqu’au départ, sans relecture en boucle.</p></div>
+<div class="card orange rise d6"><p class="tag" style="color:#12203A">Pas de réponse en 8 s</p><p class="txt">« Plaque illisible », puis seconde lecture 6 s après (2 lectures au maximum).</p></div>
+<div class="card orange rise d6"><p class="tag" style="color:#12203A">Parking complet</p><p class="txt">File d’attente : la voiture est revérifiée dès qu’une place se libère.</p></div>
+</div>
+
+</section>
+<section id="lecture">
+<p class="eyebrow">Lecture de plaque</p>
+<h2>Lire une plaque tunisienne en deux étapes</h2>
+<div class="steps">
+<div class="step rise d1"><p class="tag">Image</p><p class="txt">Dernière image du flux, jamais enregistrée</p></div>
+<div class="step rise d1"><p class="tag">YOLOv8n</p><p class="txt">Localise la plaque dans l’image</p></div>
+<div class="step rise d2"><p class="tag">Recadrage</p><p class="txt">Mis à 120 px de haut</p></div>
+<div class="step rise d2"><p class="tag">EasyOCR</p><p class="txt">3 versions : gris, Otsu, inversé ; chiffres seuls</p></div>
+<div class="step rise d3"><p class="tag">Règle</p><p class="txt">Nombre · espace · nombre ; dates écartées</p></div>
+<div class="step hl rise d3"><p class="tag">Vote</p><h3>199TU199</h3><p class="txt">2 lectures identiques</p></div>
+</div>
+<div class="row" style="margin-top:64px;align-items:center">
+<div class="card blue rise d4"><p class="num blue">0,992</p><p class="txt">précision</p></div>
+<div class="card blue rise d4"><p class="num blue">0,965</p><p class="txt">rappel</p></div>
+<div class="card blue rise d5"><p class="num blue">0,994</p><p class="txt">mAP50</p></div>
+<div class="col rise d5" style="flex:1.6;justify-content:center;padding-left:16px">
+<p class="txt">Détecteur YOLOv8n entraîné sur un jeu de données public de plaques tunisiennes (Roboflow, 702 images). Scores mesurés sur les 142 images de validation.</p>
+</div>
+</div>
+
+</section>
+<section id="fonctions">
+<p class="eyebrow">Fonctions ajoutées</p>
+<h2>Six fonctions en plus, sans un fil de plus</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
+<div class="card blue rise d1"><h3>Mauvaise place</h3><p class="txt">La réservation suit la voiture ; « Mauvaise place! / P1 au lieu de P2 » pendant 4 s et un bip.</p></div>
+<div class="card blue rise d2"><h3>File d’attente</h3><p class="txt">Parking complet : la voiture attend et entre dès qu’une place se libère.</p></div>
+<div class="card blue rise d3"><h3>Seconde chance</h3><p class="txt">Plaque illisible : nouvelle lecture 6 s après, 2 lectures au maximum.</p></div>
+<div class="card green rise d4"><h3>Passes visiteurs</h3><p class="txt">Une plaque autorisée pour quelques heures, qui expire d’elle-même.</p></div>
+<div class="card green rise d5"><h3>Statistiques</h3><p class="txt">Compteurs du jour, durée moyenne de stationnement, heure la plus chargée.</p></div>
+<div class="card green rise d6"><h3>Places libres en direct</h3><p class="txt">Le LCD au repos affiche « Places libres: N » ou « Parking complet ».</p></div>
+</div>
+
+</section>
+<section id="jumeau" class="dark">
+<p class="eyebrow">Jumeau numérique</p>
+<h2>La maquette reproduite en 3D, en temps réel</h2>
+<div class="row grow" style="gap:64px">
+<div class="col" style="flex:1;gap:36px;justify-content:center">
+<div class="rise d1"><h3>Une ligne TWIN par changement</h3><p class="txt">L’ESP32 envoie son état complet à chaque changement, et au plus tard toutes les 2 s.</p></div>
+<div class="rise d2"><h3>La scène du simulateur</h3><p class="txt">Barrières, LED, LCD et voitures, déduites des capteurs.</p></div>
+<div class="rise d3"><h3>Sur le téléphone, en lecture seule</h3><p class="txt">Avec l’option --lan : jumeau seul, plaques masquées. 15 min d’historique, en mémoire uniquement.</p></div>
+</div>
+<div class="ph fade d2" style="width:820px"><p class="txt">[Photo : le jumeau 3D à côté de la maquette]</p></div>
+</div>
+
+</section>
+<section id="tests">
+<p class="eyebrow">Tests</p>
+<h2>230 vérifications automatiques, sans matériel</h2>
+<div class="row">
+<div class="card blue rise d1"><p class="num blue">39</p><h3>Serveur PC</h3><p class="txt">Un faux ESP32 parle le même protocole : plaques connues, inconnues, illisibles, délais, tableau de bord, jumeau, masquage.</p></div>
+<div class="card blue rise d2"><p class="num blue">113</p><h3>Logique du firmware</h3><p class="txt">Durées comparées aux constantes du .ino ; mauvaise place, file d’attente, seconde chance.</p></div>
+<div class="card blue rise d3"><p class="num blue">78</p><h3>Jumeau numérique</h3><p class="txt">Chaque scénario rejoué à partir des seules lignes TWIN : barrières, LCD, voitures.</p></div>
+</div>
+<div class="grow"></div>
+<p class="note rise d4">Côté matériel : un sketch de test par planche de câblage (5 planches), chacune validée avant de passer à la suivante.</p>
+
+</section>
+<section id="resultats">
+<p class="eyebrow">Résultats</p>
+<h2>Une journée d’essais sur la maquette</h2>
+<div class="row grow" style="gap:56px">
+<div class="col" style="flex:1;gap:36px;justify-content:center">
+<div class="rise d1"><p class="num mid blue">141</p><p class="txt"><b>entrées acceptées</b>, 91 % des 155 décisions</p></div>
+<div class="rise d2"><p class="num mid">8</p><p class="txt"><b>plaques inconnues</b> : des lectures erronées, toutes refusées</p></div>
+<div class="rise d3"><p class="num mid">6</p><p class="txt"><b>plaques illisibles</b>, surtout avant la connexion de la caméra</p></div>
+</div>
+<div class="col fade d2" style="width:860px">
+<img src="../dashboard.png" alt="Tableau de bord du PC à la fin des essais : compteurs du jour, état des places et dernières décisions" style="width:860px;height:608px;object-fit:contain;background:#E9E7DF;border-radius:12px">
+<p class="txt" style="margin-top:14px">Tableau de bord à la fin des essais (noms floutés)</p>
+</div>
+</div>
+
+</section>
+<section id="securite">
+<p class="eyebrow">Sécurité et vie privée</p>
+<h2>Refuser par défaut, garder peu de données</h2>
+<div class="row">
+<div class="card orange rise d1">
+<h3>Sûreté de la barrière</h3>
+<p class="big" style="margin-bottom:22px">Pas de réponse, réponse en retard ou plaque illisible : la barrière reste fermée.</p>
+<p class="big" style="margin-bottom:22px">Chaque voiture a son identifiant : une réponse destinée à une voiture déjà partie est ignorée.</p>
+<p class="big">Une panne du PC ou de la caméra bloque l’entrée mais n’ouvre jamais.</p>
+</div>
+<div class="card green rise d2">
+<h3>Données personnelles</h3>
+<p class="big" style="margin-bottom:22px">Tableau de bord limité au PC (127.0.0.1) ; sur le réseau, jumeau seul et plaques masquées.</p>
+<p class="big" style="margin-bottom:22px">Images jamais enregistrées ; journal effacé après 30 jours ; passes visiteurs qui expirent.</p>
+<p class="big">La base parking.db (plaques, noms) n’est pas versionnée dans Git.</p>
+</div>
+</div>
+<div class="grow"></div>
+<p class="note rise d3">Limites connues : la base SQLite et le flux DroidCam ne sont pas chiffrés, et une photo de plaque peut tromper la lecture.</p>
+
+</section>
+<section id="limites">
+<p class="eyebrow">Limites et suites</p>
+<h2>Ce qui reste à améliorer</h2>
+<table class="rise d1">
+<tr><th style="width:36%">Limite observée</th><th>Amélioration possible</th></tr>
+<tr><td>Le PC doit tourner ; chargement des modèles en 10 à 15 s au démarrage</td><td>Caméra embarquée (ESP32-CAM) et lecture sur un serveur toujours allumé</td></tr>
+<tr><td>Flux vidéo et base non chiffrés</td><td>Caméra en USB ou flux chiffré ; base chiffrée</td></tr>
+<tr><td>Une photo de plaque peut tromper la lecture</td><td>Second facteur : badge, code ou contrôle de présence d’un véhicule</td></tr>
+<tr><td>Lignes série corrompues pendant le mouvement d’une barrière</td><td>Déjà traité : lignes invalides ignorées, état renvoyé toutes les 2 s</td></tr>
+<tr><td>Le capteur ultrason de P1 oscille quand une voiture passe près de lui</td><td>Anti-rebond en place (atténue sans supprimer) ; capteur mieux orienté ou blindé</td></tr>
+</table>
+
+</section>
+<section id="demo" class="accent" data-transition="fade">
+<p class="eyebrow">Démonstration en direct</p>
+<h2>Cinq cas, sur la maquette et dans le jumeau</h2>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="row fragment" style="align-items:center;gap:36px"><p class="num mid" style="color:#F6F5F0;width:60px;margin:0">1</p><div class="col"><h3 style="color:#F6F5F0;margin-bottom:4px">Voiture enregistrée</h3><p class="big">Bip, « Bienvenue », place attribuée, guidage par les LED</p></div></div>
+<div class="row fragment" style="align-items:center;gap:36px"><p class="num mid" style="color:#F6F5F0;width:60px;margin:0">2</p><div class="col"><h3 style="color:#F6F5F0;margin-bottom:4px">Plaque inconnue</h3><p class="big">« Plaque inconnue / Veuillez partir », la barrière reste fermée</p></div></div>
+<div class="row fragment" style="align-items:center;gap:36px"><p class="num mid" style="color:#F6F5F0;width:60px;margin:0">3</p><div class="col"><h3 style="color:#F6F5F0;margin-bottom:4px">Mauvaise place</h3><p class="big">La voiture se gare ailleurs : la réservation la suit, le LCD le signale</p></div></div>
+<div class="row fragment" style="align-items:center;gap:36px"><p class="num mid" style="color:#F6F5F0;width:60px;margin:0">4</p><div class="col"><h3 style="color:#F6F5F0;margin-bottom:4px">Parking complet</h3><p class="big">File d’attente, entrée dès qu’une place se libère</p></div></div>
+<div class="row fragment" style="align-items:center;gap:36px"><p class="num mid" style="color:#F6F5F0;width:60px;margin:0">5</p><div class="col"><h3 style="color:#F6F5F0;margin-bottom:4px">Sortie</h3><p class="big">La barrière de sortie s’ouvre, la place repasse au bleu</p></div></div>
+</div>
+
+</section>
+<section id="fin" class="dark">
+<div class="col grow" style="justify-content:center">
+<p class="eyebrow rise">Smart Parking</p>
+<h1 class="rise d1">Merci.</h1>
+<p class="lead rise d2" style="margin-top:28px">Questions ?</p>
+</div>
+<div class="row rise d3" style="justify-content:space-between;border-top:2px solid #2E4470;padding-top:32px">
+<p class="txt">Code, guide de câblage et rapport : github.com/mokhekye9ef/projet-smart-parking</p>
+<p class="txt">Elyes Sallem · Hassen Krichen · Mohamed Amine Rebai</p>
+</div>
+
+</section>
+</body></html>

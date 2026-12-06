@@ -1,0 +1,21 @@
+<section id="securite">
+<p class="eyebrow">Sécurité et vie privée</p>
+<h2>Refuser par défaut, garder peu de données</h2>
+<div class="row">
+<div class="card orange rise d1">
+<h3>Sûreté de la barrière</h3>
+<p class="big" style="margin-bottom:22px">Pas de réponse, réponse en retard ou plaque illisible : la barrière reste fermée.</p>
+<p class="big" style="margin-bottom:22px">Chaque voiture a son identifiant : une réponse destinée à une voiture déjà partie est ignorée.</p>
+<p class="big">Une panne du PC ou de la caméra bloque l’entrée mais n’ouvre jamais.</p>
+</div>
+<div class="card green rise d2">
+<h3>Données personnelles</h3>
+<p class="big" style="margin-bottom:22px">Tableau de bord limité au PC (127.0.0.1) ; sur le réseau, jumeau seul et plaques masquées.</p>
+<p class="big" style="margin-bottom:22px">Images jamais enregistrées ; journal effacé après 30 jours ; passes visiteurs qui expirent.</p>
+<p class="big">La base parking.db (plaques, noms) n’est pas versionnée dans Git.</p>
+</div>
+</div>
+<div class="grow"></div>
+<p class="note rise d3">Limites connues : la base SQLite et le flux DroidCam ne sont pas chiffrés, et une photo de plaque peut tromper la lecture.</p>
+<aside>Deux niveaux. La sûreté : le système est conçu pour que toute erreur aboutisse à un refus. La vie privée : une plaque associée à un nom est une donnée personnelle, donc on limite l’accès, la durée de conservation et ce qui sort du PC. Nous citons aussi honnêtement ce qui n’est pas protégé.</aside>
+</section>
