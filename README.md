@@ -256,7 +256,6 @@ arduino_parking/
   tests/               sketchs de test par étape de câblage
   wiring-esp32.html    guide de câblage + simulation interactive
   esp32-*.svg          planches de câblage
-  parking_uno/         version précédente sur Arduino UNO (4 places, sans plaque)
 laptop/
   plate_server.py      serveur PC : liaison série, OCR, base de plaques, tableau de bord, API du jumeau
   tests/               test du serveur avec un faux ESP32
@@ -269,8 +268,13 @@ simulator/
 smart_parking/         première version (6 places, Wi-Fi)
 test_*/                premiers essais de composants
 page_tools/            scripts qui génèrent les pages et schémas de câblage
+docs/
+  Rapport_Smart_Parking.pdf       rapport du projet
+  Presentation_Smart_Parking.pdf  diapositives de la soutenance
+  dashboard.png                   tableau de bord pendant les essais (noms floutés)
 ```
 
-## Photos et vidéo
+## Rapport, présentation et photos
 
-À compléter : photos du montage dans `docs/photos/`, lien vers la vidéo de démonstration (2 à 3 min).
+Le rapport et les diapositives de la soutenance sont dans [docs/](docs/). Photos du montage et vidéo de
+démonstration (2 à 3 min) : à ajouter dans `docs/photos/`.

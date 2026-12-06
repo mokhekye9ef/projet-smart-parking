@@ -197,7 +197,7 @@ With a fixed iPhone, steady light and printed black-on-white plates this is clos
 <li><b>ESP32 ↔ laptop:</b> the ESP32 stays plugged into the PC; plate requests and answers travel on that <b>USB cable</b> (no Wi-Fi setup on the ESP32). Set <code>SERIAL_PORT</code> in plate_server.py and <b>close the Serial Monitor</b> while it runs.</li>
 <li><b>3.3V logic:</b> every HC-SR04 ECHO goes through a 1 kΩ / 2 kΩ divider (3 dividers: columns 3–6, 8–11, 18–21). FC-51 and buzzer on the 3.3V rail. The Sharp output (max ≈ 3.1V) goes straight to GPIO33.</li>
 <li><b>Spot availability:</b> a spot is assigned only if its sensor sees no car and it is not reserved. The reservation ends when the car parks, or after 30 s. No spot available → 3 short beeps, the barrier stays closed.</li>
-<li><b>GPIO2 and GPIO15</b> drive W5 and W4. They are boot pins: if an upload ever fails to connect, unplug those two LED wires during the upload.</li>
+<li><b>GPIO15 and GPIO2</b> drive W3 and W4. They are boot pins: if an upload ever fails to connect, unplug those two LED wires during the upload.</li>
 <li>Arduino IDE: board <b>ESP32 Dev Module</b>, libraries <b>ESP32Servo</b> and <b>LiquidCrystal_I2C</b>, Serial Monitor 115200.</li></ul></section>
 </main><script>{js}</script></body></html>"""
 for name in ("wiring-esp32.html", "wiring-arduino.html"):
