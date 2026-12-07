@@ -265,9 +265,6 @@ simulator/
   sim/                 portage du firmware, monde 3D, scénarios, modèle du jumeau
   test/                tests du firmware et du jumeau (npm test)
   videos/timelines/    journal de chaque scénario (node timelines.mjs)
-smart_parking/         première version (6 places, Wi-Fi)
-test_*/                premiers essais de composants
-page_tools/            scripts qui génèrent les pages et schémas de câblage
 docs/
   Rapport_Smart_Parking.pdf       rapport du projet
   Synthese_Smart_Parking.pdf      document de synthèse (3 pages ; source dans synthese_src/)
