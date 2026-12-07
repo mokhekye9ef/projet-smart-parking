@@ -407,7 +407,7 @@ class Esp32Link:
         m = re.fullmatch(r"PLATE_REQ (\d+)", line)
         if m:
             req = int(m.group(1))
-            set_state(pending={"id": req, "since": time.time()})
+            set_state(pending={"id": req, "since": time.time()}, entry_plate="")   # new car: forget the last plate
             threading.Thread(target=self.handle_request, args=(req,), daemon=True).start()
             return
         m = re.fullmatch(r"Spot P(\d) (occupied|free)", line)

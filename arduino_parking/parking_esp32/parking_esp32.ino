@@ -68,6 +68,7 @@ const unsigned long CLEAR_MS       = 6000;       // gates close 6 s after the ca
 const unsigned long RESERVE_MS     = 30000;
 const unsigned long RESET_WAIT_MS  = 3000;
 const unsigned long BLINK_MS       = 400;
+const unsigned long WAVE_MS        = 250;        // guide wave: one white LED step
 const unsigned long NOTICE_MS      = 4000;       // "Mauvaise place!" message time
 const unsigned long ALERT_BEEP_MS  = 400;
 const unsigned long TWIN_EVERY_MS  = 2000;       // TWIN heartbeat when nothing changes
@@ -172,6 +173,16 @@ void whiteGuide(int s) {
   for (int i = 0; i < 3; i++) digitalWrite(W_SPOT[i], i == s ? HIGH : LOW);
   digitalWrite(W5_EXIT, LOW);
   guideSpot = s; whiteState = "0000"; whiteState.setCharAt(s, '1');
+}
+// guide wave: the white LEDs light one after another from W2 toward the chosen spot, whose LED stays on
+void whiteWave(unsigned long now) {
+  if (guideSpot < 0) return;
+  int step = (now / WAVE_MS) % (guideSpot + 1);
+  for (int i = 0; i < 3; i++) {
+    bool on = i == guideSpot || i == step;
+    digitalWrite(W_SPOT[i], on ? HIGH : LOW);
+    whiteState.setCharAt(i, on ? '1' : '0');
+  }
 }
 
 void renderSpots(unsigned long now) {
@@ -365,6 +376,7 @@ void loop() {
   // ===== SPOTS + LEDs =====
   updateSpots(now);
   renderSpots(now);
+  whiteWave(now);
   if (resetPending && (long)(now - resetAt) >= 0) { whiteInitial(); resetPending = false; }
   if (alertBeep && now - alertAt >= ALERT_BEEP_MS) { alertBeep = false; if (entryState != CHECKING) buzzer(false); }
 

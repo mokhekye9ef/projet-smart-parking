@@ -33,8 +33,10 @@ async function pollLive() {
   try {
     const r = await (await fetch('/api/twin', { cache: 'no-store' })).json();
     liveAge = r.age; liveConnected = r.connected; liveEvents = r.events || [];
-    if (mode === 'live' && r.line && r.line !== lastLine) {
-      lastLine = r.line;
+    // re-apply when the plates change too: a plate is often read while the TWIN line stays the same
+    const key = r.line + '#' + (r.entry_plate || '') + '#' + JSON.stringify(r.spot_plates || {});
+    if (mode === 'live' && r.line && key !== lastLine) {
+      lastLine = key;
       model.apply(parseTwin(r.line), r.spot_plates, r.entry_plate || '');
     }
   } catch { liveAge = null; liveConnected = false; }
@@ -104,7 +106,7 @@ function panel() {
   $('badge').textContent = badge[0]; $('badge').className = 'badge ' + badge[1];
   $('lcd1').textContent = (fw.lcdL1 || '').padEnd(16).slice(0, 16);
   $('lcd2').textContent = (fw.lcdL2 || '').padEnd(16).slice(0, 16);
-  $('state').textContent = s ? `${s.state} · ${NAMES[s.state] || ''}` : '—';
+  $('state').textContent = s ? `${s.state} · ${NAMES[s.state] || ''}${model.entryPlate && s.state !== 'IDLE' ? ' · ' + model.entryPlate : ''}` : '—';
   $('gates').textContent = `entrée ${Math.round(model.world.gate.entry)}° · sortie ${Math.round(model.world.gate.exit)}°`;
   $('buzz').classList.toggle('on', !!fw.buzzerOn);
   $('spots').innerHTML = [0, 1, 2].map((i) => {

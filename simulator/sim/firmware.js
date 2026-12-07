@@ -14,6 +14,7 @@ export const C = {
   RESERVE_MS: 30000,
   RESET_WAIT_MS: 3000,
   BLINK_MS: 400,
+  WAVE_MS: 250,
   NOTICE_MS: 4000,
   ALERT_BEEP_MS: 400,
   TWIN_EVERY_MS: 2000,
@@ -141,6 +142,15 @@ export class Firmware {
     this.guideSpot = s;
     this.whiteState = [0, 1, 2, 3].map((k) => (k === s ? '1' : '0')).join('');
     this.emit('guide', { spot: s });
+  }
+  // guide wave: the white LEDs light one after another toward the chosen spot, whose LED stays on
+  whiteWave(now) {
+    const g = this.guideSpot;
+    if (g < 0) return;
+    const step = Math.floor(now / C.WAVE_MS) % (g + 1);
+    const w = [0, 1, 2].map((i) => (i === g || i === step ? 1 : 0));
+    w.forEach((v, i) => this.digitalWrite('w', i, v));
+    this.whiteState = w.join('') + '0';
   }
 
   renderSpots(now) {
@@ -328,6 +338,7 @@ export class Firmware {
     // ===== SPOTS + LEDs =====
     this.updateSpots(now);
     this.renderSpots(now);
+    this.whiteWave(now);
     if (this.resetPending && now - this.resetAt >= 0) { this.whiteInitial(); this.resetPending = false; this.emit('ledsReset', {}); }
     if (this.alertBeep && now - this.alertAt >= C.ALERT_BEEP_MS) { this.alertBeep = false; if (this.entryState !== CHECKING) this.buzzer(false); }
 

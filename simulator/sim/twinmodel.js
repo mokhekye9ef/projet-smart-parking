@@ -96,7 +96,7 @@ export class TwinModel {
     fw.entryState = s.state; fw.buzzerOn = s.buzzer; fw.lcdL1 = s.lcd[0]; fw.lcdL2 = s.lcd[1];
     fw.entryGate = s.entry; fw.exitGate = s.exit; fw.exitOpen = s.exit >= 45;
     fw.pins.w = s.white.slice(0, 3).map(Number); fw.pins.w5 = +s.white[3];
-    fw.guideSpot = s.white[3] ? -1 : s.white.slice(0, 3).indexOf(true);
+    fw.guideSpot = s.white[3] ? -1 : s.white.slice(0, 3).lastIndexOf(true);   // the wave ends on the guided spot
     this.world.gateTarget.entry = s.entry; this.world.gateTarget.exit = s.exit;
 
     // first line: show what is already there, no animation
