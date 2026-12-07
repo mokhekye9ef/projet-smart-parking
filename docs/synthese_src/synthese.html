@@ -92,7 +92,7 @@ vague jusqu'à elle → le capteur de la place confirme l'arrivée. La sortie s'
   <li><b>Lecture de plaque</b> : YOLOv8n affiné sur un jeu public Roboflow de 702 images de plaques tunisiennes ;
       une règle « nombre / espace / nombre » écarte les dates et le mot arabe.</li>
   <li><b>Fonctions ajoutées sans câblage</b> : places libres sur le LCD, mauvaise place, file d'attente quand c'est complet,
-      seconde lecture d'une plaque illisible, passes visiteurs, statistiques, jumeau numérique.</li>
+      seconde lecture d'une plaque illisible, statistiques, jumeau numérique.</li>
 </ul>
 <p>Principales difficultés : servos qui tremblaient avec <code>tone()</code> (buzzer passé sur son propre timer),
 images en retard du flux DroidCam (on ne garde que la dernière), serveur à court de mémoire (OCR sur le recadrage seulement).</p>
@@ -121,7 +121,7 @@ Nous avons suivi un principe de minimisation :</p>
   <li>les images de la caméra restent en mémoire et ne sont jamais enregistrées ;</li>
   <li>la base des plaques reste sur le PC, hors du dépôt Git, et le journal s'efface après 30 jours ;</li>
   <li>le tableau de bord n'est accessible que depuis le PC ; le jumeau partagé sur le réseau est en lecture seule, plaques masquées ;</li>
-  <li>les passes visiteurs expirent d'eux-mêmes, et en cas de doute la barrière reste fermée.</li>
+  <li>en cas de doute, la barrière reste fermée : une plaque inconnue est invitée à partir.</li>
 </ul>
 <p>Ce qui manque pour un vrai déploiement : chiffrer la base, faire passer le flux de la caméra par USB ou le chiffrer
 (il circule en clair sur le Wi-Fi), ajouter un second facteur (badge ou code) contre les fausses plaques, et informer
