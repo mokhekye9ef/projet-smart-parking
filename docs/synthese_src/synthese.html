@@ -76,7 +76,7 @@ vague jusqu'à elle → le capteur de la place confirme l'arrivée. La sortie s'
   <tr><th style="width:30%">Choix</th><th>Pourquoi</th></tr>
   <tr><td>L'ESP32 décide, le PC dit seulement oui ou non</td><td>L'ESP32 connaît l'occupation réelle des places. Si le PC tombe, le parking reste sûr.</td></tr>
   <tr><td>Refus par défaut après 8 s sans réponse</td><td>Une panne du PC ou de la caméra n'ouvre jamais la barrière.</td></tr>
-  <tr><td>Liaison USB plutôt que Wi-Fi</td><td>Notre première version passait par le Wi-Fi : il fallait un réseau et une adresse IP le jour de la démo. L'USB n'a rien à configurer et n'ouvre aucun port.</td></tr>
+  <tr><td>Liaison USB plutôt que Wi-Fi</td><td>Le Wi-Fi demande un réseau et une adresse IP le jour de la démo. L'USB n'a rien à configurer et n'ouvre aucun port.</td></tr>
   <tr><td>Numéro de demande dans chaque échange</td><td>Une réponse en retard ne peut pas ouvrir la barrière pour la voiture suivante.</td></tr>
   <tr><td>YOLOv8 puis OCR sur le seul recadrage, vote sur 2 images</td><td>Sur l'image entière, l'OCR lisait le décor et le mot arabe comme des chiffres. Recadrer rend la lecture fiable et rapide ; le vote évite qu'une seule image mal lue décide.</td></tr>
   <tr><td>Trois technologies de capteur de place</td><td>Comparer ultrason, infrarouge tout-ou-rien et infrarouge analogique sur la même maquette.</td></tr>
@@ -87,7 +87,6 @@ vague jusqu'à elle → le capteur de la place confirme l'arrivée. La sortie s'
 <h2>3. Étapes de réalisation</h2>
 <ul>
   <li><b>Essais de composants</b> : chaque capteur et actionneur testé seul.</li>
-  <li><b>Première version</b> : 6 places, Wi-Fi, registres 74HC595. Abandonnée pour sa dépendance au réseau.</li>
   <li><b>Version finale, câblée en 5 planches</b> (alimentation, capteurs barrières, capteurs places, servos/buzzer/LCD, LED),
       chacune validée par un sketch de test avant de passer à la suivante.</li>
   <li><b>Lecture de plaque</b> : YOLOv8n affiné sur un jeu public Roboflow de 702 images de plaques tunisiennes ;
