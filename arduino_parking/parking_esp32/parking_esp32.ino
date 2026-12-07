@@ -1,120 +1,107 @@
-// Automated parking - ESP32 DevKit (30 pins) on its expansion board
-// + LCD 1602 I2C at the entry + licence-plate check (phone camera -> laptop EasyOCR -> ESP32 over the USB cable)
-//
-// USB SERIAL PROTOCOL (115200 baud, one line each):
-//   ESP32 -> laptop : "PLATE_REQ 5"                 a car is at the entry, please read its plate (request #5)
-//   laptop -> ESP32 : "RESULT 5 1 AB123"            plate AB123 registered (1) / "RESULT 5 0 XY999" refused (0)
-//   ESP32 -> laptop : "TWIN <state> <entry angle> <exit angle> <buzzer> <car at entry> <car at exit>
-//                           <occupied P1P2P3> <reserved P1P2P3> <white W2W3W4W5> <LCD line 1>|<LCD line 2>"
-//                     full state for the digital twin, sent when something changes and every 2 s
-//   ESP32 -> laptop : "WRONG_SPOT P1 expected P2"   a guided car parked in another free spot
-//   All other lines are just debug messages. Close the Serial Monitor while plate_server.py runs.
-//
-// Layout (top view, U-shaped road):
-//     ENTRY ↓  W1                     W5  ↑ EXIT
-//           |                             |
-//           |___ W2 _____ W3 _____ W4 ____|
-//                [P1]   [P2]   [P3]
-//
-// ENTRY SEQUENCE
-//   LCD idle : "Approchez-vous" / "Places libres: 2"   ("Parking complet" / "Revenez bientot" when no spot is free)
-//   1. Car at the entry sensor  -> buzzer 3 s, LCD "Lecture plaque", the laptop is asked to read the plate
-//   2. Laptop answers (RESULT line):
-//        plate registered + spot available -> LCD "Bienvenue <plate>" / "Votre place: P2", barrier opens,
-//                                             spot P2 blue flashing, white LEDs guide
-//        plate unknown                     -> LCD "Plaque inconnue" / "Veuillez partir", barrier stays closed
-//                                             until the car leaves
-//        parking full                      -> LCD "Parking complet" / "Attente place..." : the car waits in a
-//                                             queue and is checked again as soon as a spot frees up
-//        no answer within 8 s              -> LCD "Plaque illisible" / "Veuillez partir", ONE automatic retry
-//                                             after 6 s if the car stays
-//   3. LCD goes back to the idle text when the barrier closes (or when the refused car leaves)
-//   4. Wrong spot: if the guided car parks in another free spot, the reservation moves to it, the LCD shows
-//      "Mauvaise place!" / "P1 au lieu de P2" for 4 s and the buzzer beeps once
-//
-// SPOTS: P1 HC-SR04 · P2 FC-51 · P3 Sharp IR · RGB: blue free, blue flashing assigned, green parked
-// WHITE LEDs: W1 entry (5V, always on) · W2/W3/W4 in front of P1/P2/P3 · W5 exit
-//
-// Board: "ESP32 Dev Module" · Libraries: ESP32Servo, LiquidCrystal_I2C (Frank de Brabander)
-
+// Libraries: I2C bus for the LCD, LCD 1602 driver, servo and PWM driver for the ESP32.
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <ESP32Servo.h>
 
-// ---------- Pins ----------
-const int TRIG_ALL   = 13;                       // shared TRIG of the 3 HC-SR04 (entry, exit, P1)
-const int ENTRY_ECHO = 34, EXIT_ECHO = 35, P1_ECHO = 39;   // each ECHO through its 1k/2k divider
+// Entry, exit and P1 sensors (HC-SR04): one shared TRIG pin starts a ping on all three; each ECHO comes back on its own pin through a 1k/2k divider (5 V -> 3.3 V).
+const int TRIG_ALL   = 13;
+const int ENTRY_ECHO = 34, EXIT_ECHO = 35, P1_ECHO = 39;
+// P2 sensor (FC-51 infrared): digital output, LOW when a car is in front of it.
 const int P2_FC51    = 32;
-const int P3_SHARP   = 33;                       // analog (ADC1, works with Wi-Fi)
+// P3 sensor (Sharp GP2Y0A21 infrared): analog voltage, higher when a car is closer.
+const int P3_SHARP   = 33;
+// Buzzer: PWM pin.
 const int BUZZER     = 25;
+// Entry gate and exit gate (SG90 servos): one PWM pin each.
 const int SERVO_ENTRY = 18, SERVO_EXIT = 19;
-const int SPOT_BLUE[3]  = {4, 17, 14};           // P1, P2, P3 blue leg
-const int SPOT_GREEN[3] = {16, 5, 26};           // P1, P2, P3 green leg
-const int W_SPOT[3]     = {23, 15, 2};           // W2, W3, W4 (as wired on the board)
+// Spot lights P1, P2, P3 (RGB LEDs): only the blue and green legs are wired.
+const int SPOT_BLUE[3]  = {4, 17, 14};
+const int SPOT_GREEN[3] = {16, 5, 26};
+// Path lights W2, W3, W4: white LEDs in front of P1, P2, P3. Entry light W1 sits on the 5 V rail, always on, no pin.
+const int W_SPOT[3]     = {23, 15, 2};
+// Exit light W5: white LED at the exit.
 const int W5_EXIT       = 27;
-const int LCD_SDA = 21, LCD_SCL = 22;            // expansion-board I2C header
+// LCD screen: I2C header of the expansion board.
+const int LCD_SDA = 21, LCD_SCL = 22;
 
-// ---------- Settings ----------
-const int ENTRY_CM = 15;                         // entry: detects the car further away (more sensitive)
-const int EXIT_CM  = 6;                          // exit: car must be closer (less sensitive)
+// Entry gate sensor and exit gate sensor: a car is detected under these distances (cm).
+const int ENTRY_CM = 15;
+const int EXIT_CM  = 6;
+// P1 sensor: a car is detected under 8 cm.
 const int SPOT_CM = 8;
-const int P3_CAR_MV = 1800;                      // higher = less sensitive (Sharp: closer object = more mV)
+// P3 sensor: a car is detected above 1800 mV.
+const int P3_CAR_MV = 1800;
+// P2 sensor: output level that means a car.
 const int FC51_CAR_LEVEL = LOW;
+// Entry gate and exit gate: servo angle closed / open.
 const int GATE_CLOSED = 0, GATE_OPEN = 90;
+// Timings: buzzer 3 s, laptop answer within 8 s, unreadable plate read again after 6 s, gates close 6 s after the car, reservation 30 s, path lights reset 3 s after parking, spot light blink 400 ms, path light wave step 250 ms, wrong-spot message 4 s, alert beep 400 ms, digital twin line at least every 2 s, at most 2 plate reads per car.
 const unsigned long BUZZ_MS        = 3000;
-const unsigned long PLATE_WAIT_MS  = 8000;       // max wait for the laptop answer after detection
-const unsigned long REFUSED_SHOW_MS = 6000;      // unreadable plate: retry once after this time if the car stays
-const unsigned long CLEAR_MS       = 6000;       // gates close 6 s after the car has passed
+const unsigned long PLATE_WAIT_MS  = 8000;
+const unsigned long REFUSED_SHOW_MS = 6000;
+const unsigned long CLEAR_MS       = 6000;
 const unsigned long RESERVE_MS     = 30000;
 const unsigned long RESET_WAIT_MS  = 3000;
 const unsigned long BLINK_MS       = 400;
-const unsigned long WAVE_MS        = 250;        // guide wave: one white LED step
-const unsigned long NOTICE_MS      = 4000;       // "Mauvaise place!" message time
+const unsigned long WAVE_MS        = 250;
+const unsigned long NOTICE_MS      = 4000;
 const unsigned long ALERT_BEEP_MS  = 400;
-const unsigned long TWIN_EVERY_MS  = 2000;       // TWIN heartbeat when nothing changes
-const int MAX_CHECKS = 2;                        // plate checks for one car whose plate is unreadable
+const unsigned long TWIN_EVERY_MS  = 2000;
+const int MAX_CHECKS = 2;
 
-LiquidCrystal_I2C lcd(0x27, 16, 2);              // 0x3F on some boards
+// LCD screen: 16 x 2 characters at I2C address 0x27.
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+// Entry gate and exit gate: servo objects.
 Servo entryGate, exitGate;
-ESP32PWM buzzerPwm;                              // buzzer on its own PWM timer (tone() would disturb a servo)
+// Buzzer: on its own PWM timer, so it does not disturb the servos.
+ESP32PWM buzzerPwm;
+// Laptop link (USB serial): the line being received.
 String serialLine = "";
 
-// ---------- State ----------
+// Entry gate logic: IDLE waits for a car, CHECKING reads the plate, OPEN lets the car in, REFUSED keeps the gate closed.
 enum EntryState { IDLE, CHECKING, OPEN, REFUSED };
 const char* STATE_NAME[] = {"IDLE", "CHECKING", "OPEN", "REFUSED"};
 enum RefuseReason { R_UNKNOWN, R_FULL, R_UNREADABLE };
 EntryState entryState = IDLE;
 RefuseReason refuseReason = R_UNKNOWN;
 unsigned long entryTimer = 0, entryClear = 0;
-int  requestId = 0;                              // increases at every check, the laptop answers with it
-int  checks = 0;                                 // plate checks for the car at the entry
-bool sameCar = false;                            // back to IDLE with the car still there (retry / queue)
+int  requestId = 0;
+int  checks = 0;
+bool sameCar = false;
 bool answerReady = false, answerOk = false;
 String answerPlate = "";
 
+// Exit gate: open or closed, and when the car was last seen.
 bool exitOpen = false; unsigned long exitClear = 0;
+// Spot sensors P1, P2, P3: occupied, debounce counters, reservations.
 bool occupied[3] = {false, false, false};
 int  spotCount[3] = {0, 0, 0};
 bool reserved[3] = {false, false, false};
 unsigned long reservedAt[3];
+// Path lights: spot being guided to, and the reset after the car has parked.
 int  guideSpot = -1; bool resetPending = false; unsigned long resetAt = 0;
+// Entry gate sensor and exit gate sensor: debounce counters.
 int  entryCount = 0, exitCount = 0;
+// LCD screen: the two lines shown now.
 String lcdL1 = "", lcdL2 = "";
 
+// LCD screen: wrong-spot message and its short beep.
 bool noticeOn = false; unsigned long noticeAt = 0; String noticeL1 = "", noticeL2 = "";
 bool alertBeep = false; unsigned long alertAt = 0;
 
-// what the outputs are doing, for the TWIN line
+// Digital twin: what the gates, buzzer and path lights are doing.
 int  entryAngle = GATE_CLOSED, exitAngle = GATE_CLOSED;
 bool buzzerOn = false;
-String whiteState = "1111";                      // W2 W3 W4 W5
+String whiteState = "1111";
 String lastTwin = ""; unsigned long lastTwinAt = 0;
 
-// ---------- Helpers ----------
+// Buzzer: on = half-duty PWM, off = 0.
 void buzzer(bool on) { buzzerOn = on; buzzerPwm.writeScaled(on ? 0.5 : 0.0); }
+// Entry gate and exit gate: move the servo and remember the angle.
 void setEntryGate(int a) { entryAngle = a; entryGate.write(a); }
 void setExitGate(int a)  { exitAngle = a;  exitGate.write(a); }
 
+// LCD screen: rewrites both lines only when the text changes.
 void lcdShow(const String& a, const String& b) {
   if (a == lcdL1 && b == lcdL2) return;
   lcdL1 = a; lcdL2 = b;
@@ -123,13 +110,14 @@ void lcdShow(const String& a, const String& b) {
   lcd.setCursor(0, 1); lcd.print(b.substring(0, 16));
 }
 
+// Free spots: spots neither occupied nor reserved.
 int freeSpots() {
   int n = 0;
   for (int i = 0; i < 3; i++) if (!occupied[i] && !reserved[i]) n++;
   return n;
 }
 
-// idle text: a short notice first, then the number of free spots
+// LCD screen at rest: wrong-spot message for 4 s, then the number of free spots, or "Parking complet".
 void lcdIdle(unsigned long now) {
   if (noticeOn && now - noticeAt < NOTICE_MS) { lcdShow(noticeL1, noticeL2); return; }
   noticeOn = false;
@@ -138,43 +126,47 @@ void lcdIdle(unsigned long now) {
   else        lcdShow("Approchez-vous", "Places libres: " + String(n));
 }
 
-long readCm(int echo) {                          // fires all 3 sensors, listens to one
+// Ultrasonic sensors: one ping on the shared TRIG, echo time read on one ECHO pin, converted to cm (999 if no echo), then 30 ms so the echoes die out.
+long readCm(int echo) {
   digitalWrite(TRIG_ALL, LOW);  delayMicroseconds(2);
   digitalWrite(TRIG_ALL, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG_ALL, LOW);
   long us = pulseIn(echo, HIGH, 25000);
-  delay(30);                                     // let all echoes die before the next ping
+  delay(30);
   return us == 0 ? 999 : us / 58;
 }
 
+// Anti-bounce for every sensor: active after 2 of the last 3 readings.
 bool debounce(bool raw, int &count) {
   if (raw) { if (count < 3) count++; } else { if (count > 0) count--; }
   return count >= 2;
 }
 
+// Spot sensors: P1 ultrasonic under 8 cm, P2 FC-51 output LOW, P3 Sharp above 1800 mV (free again only below 75 % of it).
 bool spotRaw(int i) {
   switch (i) {
     case 0:  return readCm(P1_ECHO) < SPOT_CM;
     case 1:  return digitalRead(P2_FC51) == FC51_CAR_LEVEL;
-    default: {                                   // hysteresis: occupied above P3_CAR_MV, free only below 75% of it
+    default: {
       int mv = analogReadMilliVolts(P3_SHARP);
       return occupied[2] ? mv > P3_CAR_MV * 3 / 4 : mv > P3_CAR_MV;
     }
   }
 }
 
-// ---------- White LEDs + spot RGB ----------
+// Path lights W2-W4 and exit light W5: all on when no car is being guided.
 void whiteInitial() {
   for (int i = 0; i < 3; i++) digitalWrite(W_SPOT[i], HIGH);
   digitalWrite(W5_EXIT, HIGH);
   guideSpot = -1; whiteState = "1111";
 }
+// Path lights while guiding: only the chosen spot's light on, exit light off.
 void whiteGuide(int s) {
   for (int i = 0; i < 3; i++) digitalWrite(W_SPOT[i], i == s ? HIGH : LOW);
   digitalWrite(W5_EXIT, LOW);
   guideSpot = s; whiteState = "0000"; whiteState.setCharAt(s, '1');
 }
-// guide wave: the white LEDs light one after another from W2 toward the chosen spot, whose LED stays on
+// Path light wave: the lights come on one after another from W2 toward the chosen spot, one step every 250 ms; the chosen spot's light stays on.
 void whiteWave(unsigned long now) {
   if (guideSpot < 0) return;
   int step = (now / WAVE_MS) % (guideSpot + 1);
@@ -185,6 +177,7 @@ void whiteWave(unsigned long now) {
   }
 }
 
+// Spot lights P1, P2, P3 (RGB): green when occupied, blue when free, blue flashing when reserved.
 void renderSpots(unsigned long now) {
   bool blinkOn = (now / BLINK_MS) % 2;
   for (int i = 0; i < 3; i++) {
@@ -193,6 +186,7 @@ void renderSpots(unsigned long now) {
   }
 }
 
+// Spot sensors P1, P2, P3: a car in its reserved spot ends the reservation; a guided car in another free spot shows "Mauvaise place!" and beeps once; a reservation that is not used ends after 30 s.
 void updateSpots(unsigned long now) {
   for (int i = 0; i < 3; i++) {
     bool occ = debounce(spotRaw(i), spotCount[i]);
@@ -203,7 +197,6 @@ void updateSpots(unsigned long now) {
         reserved[i] = false;
         if (guideSpot == i) { resetPending = true; resetAt = now + RESET_WAIT_MS; }
       } else if (occ && guideSpot >= 0 && guideSpot != i && reserved[guideSpot]) {
-        // the guided car took another free spot: free its reservation at once and tell the driver
         int expected = guideSpot;
         reserved[expected] = false;
         resetPending = true; resetAt = now + RESET_WAIT_MS;
@@ -219,13 +212,14 @@ void updateSpots(unsigned long now) {
   }
 }
 
+// Spot choice: a random spot among the free, non-reserved ones (-1 if none).
 int pickAvailableSpot() {
   int list[3], n = 0;
   for (int i = 0; i < 3; i++) if (!occupied[i] && !reserved[i]) list[n++] = i;
   return n == 0 ? -1 : list[random(n)];
 }
 
-// ---------- Digital twin ----------
+// Digital twin: one TWIN line with the whole state, sent when something changes and at least every 2 s.
 void sendTwin(unsigned long now, bool carIn, bool carOut) {
   char occ[4], res[4];
   for (int i = 0; i < 3; i++) { occ[i] = occupied[i] ? '1' : '0'; res[i] = reserved[i] ? '1' : '0'; }
@@ -239,14 +233,12 @@ void sendTwin(unsigned long now, bool carIn, bool carOut) {
   }
 }
 
-// ---------- USB serial link with plate_server.py ----------
-// reads "RESULT <id> <ok> <plate>" lines sent by the laptop
+// Laptop link (USB serial): "RESULT <id> <ok> <plate>" is taken only for the current request; OPEN_IN, CLOSE_IN, OPEN_OUT, CLOSE_OUT move the gates by hand for tests.
 void readSerial() {
   while (Serial.available()) {
     char ch = Serial.read();
     if (ch == '\n' || ch == '\r') {
       serialLine.trim();
-      // manual test from the Serial Monitor: OPEN_IN / CLOSE_IN / OPEN_OUT / CLOSE_OUT
       if (serialLine == "OPEN_IN")   { setEntryGate(GATE_OPEN);   Serial.println("Entry gate -> OPEN (manual)"); }
       if (serialLine == "CLOSE_IN")  { setEntryGate(GATE_CLOSED); Serial.println("Entry gate -> CLOSED (manual)"); }
       if (serialLine == "OPEN_OUT")  { setExitGate(GATE_OPEN);    Serial.println("Exit gate -> OPEN (manual)"); }
@@ -267,40 +259,49 @@ void readSerial() {
   }
 }
 
-// ---------- Setup ----------
+// Startup: pins, lights, gates, buzzer and LCD.
 void setup() {
   Serial.begin(115200);
+  // Sensors: TRIG as output, the three ECHO pins and the FC-51 as inputs.
   pinMode(TRIG_ALL, OUTPUT);
   pinMode(ENTRY_ECHO, INPUT); pinMode(EXIT_ECHO, INPUT); pinMode(P1_ECHO, INPUT);
   pinMode(P2_FC51, INPUT);
+  // P3 sensor: full 0-3.3 V range on the analog input.
   analogSetPinAttenuation(P3_SHARP, ADC_11db);
+  // Spot lights and path lights: outputs, path lights all on, spot lights blue.
   for (int i = 0; i < 3; i++) { pinMode(SPOT_BLUE[i], OUTPUT); pinMode(SPOT_GREEN[i], OUTPUT); pinMode(W_SPOT[i], OUTPUT); }
   pinMode(W5_EXIT, OUTPUT);
   whiteInitial(); renderSpots(0);
 
+  // Entry gate and exit gate: servos at 50 Hz.
   ESP32PWM::allocateTimer(0); ESP32PWM::allocateTimer(1); ESP32PWM::allocateTimer(2); ESP32PWM::allocateTimer(3);
   entryGate.setPeriodHertz(50); entryGate.attach(SERVO_ENTRY, 500, 2400);
   exitGate.setPeriodHertz(50);  exitGate.attach(SERVO_EXIT, 500, 2400);
+  // Buzzer: 2 kHz tone, off.
   buzzerPwm.attachPin(BUZZER, 2000, 10); buzzer(false);
+  // Entry gate and exit gate: closed at startup.
   setEntryGate(GATE_CLOSED); delay(300); setExitGate(GATE_CLOSED);
 
+  // LCD screen: "Smart Parking / Demarrage...", then the idle text.
   Wire.begin(LCD_SDA, LCD_SCL);
   lcd.init(); lcd.backlight();
   lcdShow("Smart Parking", "Demarrage...");
   delay(1500);
   randomSeed(esp_random());
   lcdIdle(millis());
+  // Laptop link: tells plate_server.py that the board has (re)started.
   Serial.println("Parking ready");
 }
 
-// ---------- Main loop ----------
+// Main loop: laptop link, entry gate, exit gate, spots and lights, digital twin.
 void loop() {
   readSerial();
   unsigned long now = millis();
 
-  // ===== ENTRY =====
+  // Entry gate sensor: a car under 15 cm (debounced).
   bool carIn = debounce(readCm(ENTRY_ECHO) < ENTRY_CM, entryCount);
   switch (entryState) {
+    // Entry gate, waiting: a car arrives -> buzzer on, LCD "Lecture plaque", PLATE_REQ sent to the laptop. No car -> LCD shows the free spots.
     case IDLE:
       if (carIn) {
         if (!sameCar) checks = 0;
@@ -311,16 +312,17 @@ void loop() {
         entryTimer = now;
         entryState = CHECKING;
         lcdShow("Lecture plaque", "Patientez...");
-        Serial.printf("PLATE_REQ %d\n", requestId);          // plate_server.py reacts to this line
+        Serial.printf("PLATE_REQ %d\n", requestId);
       } else {
         sameCar = false;
-        lcdIdle(now);                            // free-spot count follows the spot sensors
+        lcdIdle(now);
       }
       break;
 
+    // Entry gate, reading the plate: the buzzer stops after 3 s; if the car leaves, back to waiting. After the beep: registered plate and free spot -> gate opens, path light wave to the spot, LCD "Bienvenue / Votre place"; unknown plate -> the car is asked to leave ("Plaque inconnue / Veuillez partir"); registered plate but parking full -> the car waits; no answer in 8 s -> "Plaque illisible".
     case CHECKING:
       if (now - entryTimer >= BUZZ_MS) buzzer(false);
-      if (!carIn && now - entryTimer > 1000) { buzzer(false); entryState = IDLE; lcdIdle(now); break; }   // car left
+      if (!carIn && now - entryTimer > 1000) { buzzer(false); entryState = IDLE; lcdIdle(now); break; }
       if (answerReady && now - entryTimer >= BUZZ_MS) {
         int spot = pickAvailableSpot();
         if (answerOk && spot >= 0) {
@@ -338,14 +340,15 @@ void loop() {
           else          { refuseReason = R_UNKNOWN; lcdShow("Plaque inconnue", "Veuillez partir"); }
           Serial.printf("Plate %s refused\n", answerPlate.c_str());
         }
-      } else if (!answerReady && now - entryTimer >= PLATE_WAIT_MS) {     // laptop did not answer
+      } else if (!answerReady && now - entryTimer >= PLATE_WAIT_MS) {
         buzzer(false);
         entryState = REFUSED; entryClear = now; refuseReason = R_UNREADABLE;
         lcdShow("Plaque illisible", "Veuillez partir");
       }
       break;
 
-    case OPEN:                                    // close 6 s after the car has passed, then LCD reset
+    // Entry gate, open: closes 6 s after the car has passed.
+    case OPEN:
       if (carIn) entryClear = now;
       else if (now - entryClear >= CLEAR_MS) {
         setEntryGate(GATE_CLOSED);
@@ -355,17 +358,18 @@ void loop() {
       }
       break;
 
+    // Entry gate, refused: back to waiting when the car leaves. A car waiting for a spot is checked again as soon as one frees up; an unreadable plate is read once more after 6 s; an unknown plate stays refused until the car leaves.
     case REFUSED:
-      if (!carIn) { entryState = IDLE; lcdIdle(now); break; }                 // the car left
-      if (refuseReason == R_FULL && pickAvailableSpot() >= 0) {               // queue: a spot just freed up
+      if (!carIn) { entryState = IDLE; lcdIdle(now); break; }
+      if (refuseReason == R_FULL && pickAvailableSpot() >= 0) {
         sameCar = true; entryState = IDLE;
       } else if (refuseReason == R_UNREADABLE && checks < MAX_CHECKS && now - entryClear >= REFUSED_SHOW_MS) {
-        sameCar = true; entryState = IDLE;                                    // one more try
+        sameCar = true; entryState = IDLE;
       }
-      break;                                      // unknown plate: stays refused until the car leaves
+      break;
   }
 
-  // ===== EXIT =====
+  // Exit gate sensor and exit gate: opens when a car is under 6 cm, closes 6 s after it has passed.
   bool carOut = debounce(readCm(EXIT_ECHO) < EXIT_CM, exitCount);
   if (!exitOpen && carOut) { setExitGate(GATE_OPEN); exitOpen = true; exitClear = now; }
   if (exitOpen) {
@@ -373,12 +377,14 @@ void loop() {
     else if (now - exitClear >= CLEAR_MS) { setExitGate(GATE_CLOSED); exitOpen = false; }
   }
 
-  // ===== SPOTS + LEDs =====
+  // Spot sensors, spot lights and path lights: occupancy, colours, wave, reset 3 s after the guided car parked.
   updateSpots(now);
   renderSpots(now);
   whiteWave(now);
   if (resetPending && (long)(now - resetAt) >= 0) { whiteInitial(); resetPending = false; }
+  // Buzzer: ends the wrong-spot beep after 400 ms.
   if (alertBeep && now - alertAt >= ALERT_BEEP_MS) { alertBeep = false; if (entryState != CHECKING) buzzer(false); }
 
+  // Digital twin: send the state.
   sendTwin(now, carIn, carOut);
 }

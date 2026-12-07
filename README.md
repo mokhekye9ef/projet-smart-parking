@@ -7,7 +7,7 @@ Chaque place détecte elle-même si elle est occupée. La sortie s'ouvre automat
 
 Un **jumeau numérique 3D** reproduit la maquette en temps réel dans le navigateur (ou sur un téléphone) à partir
 des données envoyées par l'ESP32. Toutes les fonctions ajoutées après le câblage (file d'attente, seconde
-chance, détection de mauvaise place, passes visiteurs, statistiques, jumeau) sont **logicielles** : aucun fil
+chance, détection de mauvaise place, statistiques, jumeau) sont **logicielles** : aucun fil
 en plus.
 
 ## Architecture
@@ -41,8 +41,8 @@ Rôles :
 | Sens | Message | Signification |
 |---|---|---|
 | ESP32 → PC | `PLATE_REQ <id>` | une voiture est à l'entrée, lire sa plaque (demande n° id) |
-| PC → ESP32 | `RESULT <id> 1 <plaque>` | plaque enregistrée (ou passe visiteur valide) : l'ESP32 attribue une place libre et ouvre |
-| PC → ESP32 | `RESULT <id> 0 <plaque>` | plaque inconnue ou passe expiré : refus (« Plaque inconnue ») |
+| PC → ESP32 | `RESULT <id> 1 <plaque>` | plaque enregistrée : l'ESP32 attribue une place libre et ouvre |
+| PC → ESP32 | `RESULT <id> 0 <plaque>` | plaque inconnue : refus, le LCD demande de partir (« Plaque inconnue / Veuillez partir ») |
 | (rien) | pas de réponse en 8 s | refus (« Plaque illisible »), puis une seconde tentative |
 | ESP32 → PC | `TWIN <état> <angle entrée> <angle sortie> <buzzer> <voiture entrée> <voiture sortie> <occupées P1P2P3> <réservées P1P2P3> <LED W2W3W4W5> <LCD 1>\|<LCD 2>` | état complet pour le jumeau, à chaque changement et toutes les 2 s |
 | ESP32 → PC | `WRONG_SPOT P1 expected P2` | la voiture guidée vers P2 s'est garée en P1 |
@@ -206,17 +206,15 @@ avec les plaques masquées (`AB•••`) ; le tableau de bord et les commandes
 Sans serveur ni matériel : `cd simulator`, `python -m http.server 8770`, puis
 http://localhost:8770/twin.html?source=sim&scenario=9.
 
-### Plaques enregistrées et passes visiteurs
+### Plaques enregistrées
 Une nouvelle base (`parking.db`) contient trois plaques de démonstration : AB123, CD456, EF789.
 Les plaques tunisiennes s'écrivent indifféremment `"199 TU 199"`, `"199 TUN 199"` ou `"199 تونس 199"` (stockées `199TU199`).
 ```
 python laptop/plate_server.py --plates
 python laptop/plate_server.py --add "TN 123" Sami
-python laptop/plate_server.py --add "VI 001" Visiteur --hours 2
 python laptop/plate_server.py --remove AB123
 ```
-`--hours` crée un **passe visiteur** : la plaque est acceptée pendant ce nombre d'heures, puis refusée
-automatiquement. On peut aussi ajouter un abonné ou un visiteur et retirer une plaque depuis le tableau de bord.
+On peut aussi ajouter ou retirer une plaque depuis le tableau de bord.
 Les plaques sont stockées sans espaces ni tirets (« TN 123 » devient `TN123`).
 
 ### Statistiques
@@ -229,7 +227,7 @@ stationnement (mesurée par les capteurs des places).
 | Test | Commande | Ce qui est vérifié |
 |---|---|---|
 | Matériel, étape par étape | sketchs de [arduino_parking/tests/](arduino_parking/tests/) | chaque capteur et actionneur séparément |
-| Serveur PC sans matériel (39 vérifications) | `python laptop/tests/test_plate_server.py` | un faux ESP32 (même protocole) : plaque connue/inconnue lue par OCR, délai < 8 s, tableau de bord, reconnexion après reset, saisie manuelle, absence de réponse, jumeau (`/api/twin`, historique, fichiers 3D, accès hors dossier refusé), mauvaise place, statistiques, passe visiteur expiré, masquage des plaques, lecture des plaques tunisiennes (nombre / espace / nombre, dates rejetées) |
+| Serveur PC sans matériel (39 vérifications) | `python laptop/tests/test_plate_server.py` | un faux ESP32 (même protocole) : plaque connue/inconnue lue par OCR, délai < 8 s, tableau de bord, reconnexion après reset, saisie manuelle, absence de réponse, jumeau (`/api/twin`, historique, fichiers 3D, accès hors dossier refusé), mauvaise place, statistiques, masquage des plaques, lecture des plaques tunisiennes (nombre / espace / nombre, dates rejetées) |
 | Logique du firmware (113 vérifications) | `cd simulator` puis `npm test` | durées du buzzer, du refus, de la fermeture, de la réservation comparées aux constantes du `.ino` ; mauvaise place, file d'attente, seconde chance, une seule lecture pour une plaque inconnue, battement `TWIN` |
 | Jumeau numérique (78 vérifications) | inclus dans `npm test` | chaque scénario rejoué à partir des seules lignes `TWIN` : LCD, état, barrières, une voiture par place occupée, aucune voiture bloquée, plaques, mauvaise place dans les 4 directions |
 | Simulation 3D | voir [simulator/README.md](simulator/README.md) | 12 scénarios (voiture connue, inconnue, parking complet, PC muet, mauvaise place, file d'attente, seconde chance...) |
@@ -242,7 +240,6 @@ stationnement (mesurée par les capteurs des places).
 - Le serveur de fichiers du jumeau ne sert que le dossier `simulator/` (les chemins `..` sont refusés).
 - Le journal des passages et des stationnements est effacé automatiquement au-delà de 30 jours
   (`RETENTION_DAYS`) ; l'historique du jumeau reste en mémoire 15 minutes seulement, il n'est jamais écrit sur disque.
-- Les passes visiteurs expirent d'eux-mêmes : une plaque n'est pas autorisée plus longtemps que nécessaire.
 - La base `parking.db` (plaques, noms) n'est pas versionnée (`.gitignore`).
 - L'ESP32 refuse l'entrée par défaut : pas de réponse, réponse en retard ou plaque illisible gardent la barrière fermée.
 - Limites connues : la base SQLite et le flux DroidCam ne sont pas chiffrés, et une photo de plaque
