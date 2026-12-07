@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Smart Parking — Document de synthèse</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 10.3pt; line-height: 1.45; color: #1d2433; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2mm; color: #12203A; }
+  h2 { break-after: avoid; font-size: 12.5pt; color: #1667C9; margin: 5.5mm 0 1.5mm; border-bottom: 1px solid #d9dee8; padding-bottom: 1mm; }
+  p { margin: 0 0 2mm; }
+  ul { margin: 0 0 2mm; padding-left: 5mm; } li { margin-bottom: 0.8mm; }
+  .meta { color: #55607a; font-size: 9.3pt; margin-bottom: 3mm; }
+  .lead { background: #F6F5F0; border-left: 3px solid #1667C9; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.3pt; }
+  th, td { border: 1px solid #d9dee8; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; color: #12203A; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f3f7; padding: 0 1mm; border-radius: 1mm; }
+  .fig { text-align: center; margin: 2mm 0 3mm; } .fig small { display: block; color: #55607a; font-size: 8.6pt; margin-top: 1mm; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Smart Parking : parking intelligent à reconnaissance de plaques</h1>
+<div class="meta">
+  ISIMS · Module IoT · Enseignante : Mme Lamia Chaari · Année 2026–2027<br>
+  Elyes Sallem, Hassen Krichen, Mohamed Amine Rebai · Décembre 2026 ·
+  Code : github.com/mokhekye9ef/projet-smart-parking
+</div>
+
+<div class="lead">
+  Nous avons construit la maquette d'un parking de 3 places qui ouvre sa barrière seulement aux voitures
+  dont la plaque est enregistrée. Un ESP32 gère les capteurs et les actionneurs ; un PC portable lit la plaque
+  filmée par un smartphone. Ce document résume le projet ; le rapport complet donne le détail.
+</div>
+
+<h2>1. Architecture du système</h2>
+<div class="fig avoid">
+<svg width="620" height="150" viewBox="0 0 620 150" font-family="Segoe UI, Arial" font-size="11">
+  <rect x="5" y="40" width="120" height="62" rx="8" fill="#F6F5F0" stroke="#55607a"/>
+  <text x="65" y="66" text-anchor="middle" font-weight="700">Smartphone</text>
+  <text x="65" y="82" text-anchor="middle">DroidCam (Wi-Fi)</text>
+  <rect x="200" y="30" width="190" height="82" rx="8" fill="#e8f0fb" stroke="#1667C9"/>
+  <text x="295" y="52" text-anchor="middle" font-weight="700">PC : plate_server.py</text>
+  <text x="295" y="68" text-anchor="middle">YOLOv8 + EasyOCR</text>
+  <text x="295" y="83" text-anchor="middle">base SQLite, tableau de bord</text>
+  <text x="295" y="98" text-anchor="middle">jumeau numérique 3D</text>
+  <rect x="465" y="30" width="150" height="82" rx="8" fill="#12203A"/>
+  <text x="540" y="56" text-anchor="middle" font-weight="700" fill="#fff">ESP32</text>
+  <text x="540" y="73" text-anchor="middle" fill="#cfd8ea">5 capteurs, 2 barrières</text>
+  <text x="540" y="88" text-anchor="middle" fill="#cfd8ea">LCD, buzzer, 8 LED</text>
+  <line x1="125" y1="71" x2="196" y2="71" stroke="#55607a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="160" y="64" text-anchor="middle" font-size="9.5">images</text>
+  <line x1="394" y1="60" x2="461" y2="60" stroke="#1667C9" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="461" y1="84" x2="394" y2="84" stroke="#1667C9" stroke-width="2" marker-end="url(#a)"/>
+  <text x="428" y="22" text-anchor="middle" font-size="9.5">RESULT (PC → ESP32)</text>
+  <text x="428" y="140" text-anchor="middle" font-size="9.5">PLATE_REQ, TWIN (ESP32 → PC)</text>
+  <text x="428" y="76" text-anchor="middle" font-size="9" fill="#55607a">USB</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#55607a"/></marker></defs>
+</svg>
+<small>Deux unités reliées par le câble USB.</small>
+</div>
+<p><b>ESP32</b> (<code>parking_esp32.ino</code>) : lit les capteurs (3 HC-SR04 pour l'entrée, la sortie et P1, un FC-51 pour P2,
+un Sharp analogique pour P3), pilote les 2 servos, le LCD 1602, le buzzer et 8 LED (3 RVB pour l'état des places,
+5 blanches pour le guidage). C'est lui qui choisit la place.</p>
+<p><b>PC</b> (<code>plate_server.py</code>) : quand l'ESP32 envoie <code>PLATE_REQ</code>, il localise la plaque avec YOLOv8,
+lit ses deux nombres avec EasyOCR, consulte la base et répond seulement « enregistrée » ou « inconnue ».
+Il affiche aussi un tableau de bord local et un jumeau numérique 3D alimenté par les lignes <code>TWIN</code> de l'ESP32.</p>
+<p><b>Parcours d'une voiture :</b> détection à moins de 15 cm → bip de 3 s et lecture de la plaque → si elle est
+enregistrée et qu'une place est libre, la barrière s'ouvre, le LCD indique la place et les LED blanches s'allument en
+vague jusqu'à elle → le capteur de la place confirme l'arrivée. La sortie s'ouvre seule quand une voiture s'en approche.</p>
+
+<h2 style="break-before: page">2. Choix de conception justifiés</h2>
+<table class="avoid">
+  <tr><th style="width:30%">Choix</th><th>Pourquoi</th></tr>
+  <tr><td>L'ESP32 décide, le PC dit seulement oui ou non</td><td>L'ESP32 connaît l'occupation réelle des places. Si le PC tombe, le parking reste sûr.</td></tr>
+  <tr><td>Refus par défaut après 8 s sans réponse</td><td>Une panne du PC ou de la caméra n'ouvre jamais la barrière.</td></tr>
+  <tr><td>Liaison USB plutôt que Wi-Fi</td><td>Notre première version passait par le Wi-Fi : il fallait un réseau et une adresse IP le jour de la démo. L'USB n'a rien à configurer et n'ouvre aucun port.</td></tr>
+  <tr><td>Numéro de demande dans chaque échange</td><td>Une réponse en retard ne peut pas ouvrir la barrière pour la voiture suivante.</td></tr>
+  <tr><td>YOLOv8 puis OCR sur le seul recadrage, vote sur 2 images</td><td>Sur l'image entière, l'OCR lisait le décor et le mot arabe comme des chiffres. Recadrer rend la lecture fiable et rapide ; le vote évite qu'une seule image mal lue décide.</td></tr>
+  <tr><td>Trois technologies de capteur de place</td><td>Comparer ultrason, infrarouge tout-ou-rien et infrarouge analogique sur la même maquette.</td></tr>
+  <tr><td>Ponts diviseurs 1 kΩ / 2 kΩ</td><td>L'ECHO des HC-SR04 sort en 5 V, l'ESP32 accepte 3,3 V.</td></tr>
+  <tr><td>Anti-rebond (2 lectures sur 3)</td><td>Une mesure isolée ne change pas l'état d'une place.</td></tr>
+</table>
+
+<h2>3. Étapes de réalisation</h2>
+<ul>
+  <li><b>Essais de composants</b> : chaque capteur et actionneur testé seul.</li>
+  <li><b>Première version</b> : 6 places, Wi-Fi, registres 74HC595. Abandonnée pour sa dépendance au réseau.</li>
+  <li><b>Version finale, câblée en 5 planches</b> (alimentation, capteurs barrières, capteurs places, servos/buzzer/LCD, LED),
+      chacune validée par un sketch de test avant de passer à la suivante.</li>
+  <li><b>Lecture de plaque</b> : YOLOv8n affiné sur un jeu public Roboflow de 702 images de plaques tunisiennes ;
+      une règle « nombre / espace / nombre » écarte les dates et le mot arabe.</li>
+  <li><b>Fonctions ajoutées sans câblage</b> : places libres sur le LCD, mauvaise place, file d'attente quand c'est complet,
+      seconde lecture d'une plaque illisible, passes visiteurs, statistiques, jumeau numérique.</li>
+</ul>
+<p>Principales difficultés : servos qui tremblaient avec <code>tone()</code> (buzzer passé sur son propre timer),
+images en retard du flux DroidCam (on ne garde que la dernière), serveur à court de mémoire (OCR sur le recadrage seulement).</p>
+
+<h2>4. Tests et résultats</h2>
+<table class="avoid">
+  <tr><th style="width:24%">Niveau</th><th>Ce qui est vérifié</th><th style="width:16%">Résultat</th></tr>
+  <tr><td>Composants</td><td>sketchs de test, un par planche</td><td>tous validés</td></tr>
+  <tr><td>Serveur PC</td><td>faux ESP32 : plaques connue/inconnue, délais, tableau de bord, jumeau, masquage des plaques</td><td>39 / 39</td></tr>
+  <tr><td>Logique du firmware</td><td>simulateur, 12 scénarios : bip 3 s, refus 8 s, fermeture 6 s, réservation 30 s</td><td>113 / 113</td></tr>
+  <tr><td>Jumeau numérique</td><td>chaque scénario rejoué à partir des seules lignes <code>TWIN</code></td><td>78 / 78</td></tr>
+  <tr><td>Système complet</td><td>essai sur la maquette, de la détection jusqu'à la place</td><td>réussi</td></tr>
+</table>
+<p>Sur la journée d'essais du 6 décembre 2026, le tableau de bord a compté <b>155 décisions</b> : 141 entrées acceptées (91 %),
+8 plaques « inconnues » et 6 illisibles. Les plaques testées étaient toutes enregistrées : les 8 « inconnues » sont des
+erreurs de lecture, et chacune a donné un refus, jamais une ouverture injustifiée. Une plaque est lue en environ 0,8 s,
+et le détecteur atteint une précision de 0,992 et un rappel de 0,965 sur ses 142 images de validation.</p>
+<div class="fig avoid"><img src="../dashboard.png" style="width:82%; border:1px solid #d9dee8"><small>Tableau de bord du PC à la fin des essais (noms floutés).</small></div>
+<p><b>Limites :</b> le serveur met 10 à 15 s à démarrer et le flux de la caméra doit être actif avant ;
+le capteur de P1 oscille parfois ; la lecture n'a été testée qu'en intérieur, sur des plaques imprimées.</p>
+
+<h2>5. Sécurité et vie privée</h2>
+<p>Une plaque identifie son propriétaire, et le journal dit qui est entré et quand : ce sont des données personnelles.
+Nous avons suivi un principe de minimisation :</p>
+<ul>
+  <li>les images de la caméra restent en mémoire et ne sont jamais enregistrées ;</li>
+  <li>la base des plaques reste sur le PC, hors du dépôt Git, et le journal s'efface après 30 jours ;</li>
+  <li>le tableau de bord n'est accessible que depuis le PC ; le jumeau partagé sur le réseau est en lecture seule, plaques masquées ;</li>
+  <li>les passes visiteurs expirent d'eux-mêmes, et en cas de doute la barrière reste fermée.</li>
+</ul>
+<p>Ce qui manque pour un vrai déploiement : chiffrer la base, faire passer le flux de la caméra par USB ou le chiffrer
+(il circule en clair sur le Wi-Fi), ajouter un second facteur (badge ou code) contre les fausses plaques, et informer
+les usagers comme le prévoit la loi organique tunisienne n° 2004-63 sur les données personnelles.</p>
+
+</body>
+</html>

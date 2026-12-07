@@ -90,7 +90,7 @@ W = [
  ("5 · P1 RGB", "GPIO4 (blue) / GPIO16 (green)", "a27 / a26 (2 wires)", "MF", 2),
  ("5 · P2 RGB", "GPIO17 (blue) / GPIO5 (green)", "a32 / a31 (2 wires)", "MF", 2),
  ("5 · P3 RGB", "GPIO14 (blue) / GPIO26 (green)", "a37 / a36 (2 wires)", "MF", 2),
- ("5 · White LEDs", "GPIO23 / GPIO27 / GPIO15 / GPIO2", "a42 (W2) / a44 (W3) / a46 (W4) / a48 (W5) (4 wires)", "MF", 4),
+ ("5 · White LEDs", "GPIO23 / GPIO15 / GPIO2 / GPIO27", "a42 (W2) / a44 (W3) / a46 (W4) / a48 (W5) (4 wires)", "MF", 4),
  ("5 · White LEDs", "Bottom + rail 5V (col 57)", "a40 (W1, always ON)", "MM"),
  ("5 · LED cathodes", "j25, j30, j35 (RGB −) · j41, j43, j45, j47, j49 (white −)", "Bottom − rail (8 wires)", "MM", 8),
 ]
@@ -200,6 +200,6 @@ With a fixed iPhone, steady light and printed black-on-white plates this is clos
 <li><b>GPIO15 and GPIO2</b> drive W3 and W4. They are boot pins: if an upload ever fails to connect, unplug those two LED wires during the upload.</li>
 <li>Arduino IDE: board <b>ESP32 Dev Module</b>, libraries <b>ESP32Servo</b> and <b>LiquidCrystal_I2C</b>, Serial Monitor 115200.</li></ul></section>
 </main><script>{js}</script></body></html>"""
-for name in ("wiring-esp32.html", "wiring-arduino.html"):
+for name in ("wiring-esp32.html",):
     open(os.path.join(D, name), "w", encoding="utf-8").write(page)
 print("ok", cnt, total, buy)

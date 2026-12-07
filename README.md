@@ -59,7 +59,7 @@ L'identifiant `<id>` change à chaque voiture : une réponse en retard pour une 
 2. Voiture à moins de 15 cm du capteur d'entrée : buzzer 3 s, LCD « Lecture plaque », envoi de `PLATE_REQ`.
 3. Réponse du PC :
    - plaque enregistrée et place libre : LCD « Bienvenue AB123 / Votre place: P2 », la barrière s'ouvre, la LED
-     de P2 clignote en bleu et seule la LED blanche devant P2 reste allumée ;
+     de P2 clignote en bleu et les LED blanches s'allument en vague jusqu'à celle de P2, qui reste allumée ;
    - plaque inconnue : « Plaque inconnue / Veuillez partir », la barrière reste fermée jusqu'au départ de la
      voiture (pas de nouvelle lecture en boucle) ;
    - plaque enregistrée mais parking complet : « Parking complet / Attente place... ». **File d'attente** : la
@@ -270,6 +270,7 @@ test_*/                premiers essais de composants
 page_tools/            scripts qui génèrent les pages et schémas de câblage
 docs/
   Rapport_Smart_Parking.pdf       rapport du projet
+  Synthese_Smart_Parking.pdf      document de synthèse (3 pages ; source dans synthese_src/)
   Presentation_Smart_Parking.pdf  diapositives de la soutenance (aussi en .pptx)
   presentation_src/               sources des diapositives (HTML/CSS) et script d'export
   dashboard.png                   tableau de bord pendant les essais (noms floutés)

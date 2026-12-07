@@ -7,8 +7,8 @@ const RGB_PIN = [["GPIO4","GPIO16"],["GPIO17","GPIO5"],["GPIO14","GPIO26"]];
 const REGISTERED = ["AB123", "CD456", "EF789"];   // plates in the database (demo)
 const PLATE_WAIT_MS = 3000;
 const SENSOR = [{type:"HC-SR04", pin:"GPIO13 / 39"}, {type:"FC-51", pin:"GPIO32"}, {type:"Sharp IR", pin:"GPIO33"}];
-const WHITE = [{n:"W1",pin:"5V",role:"entrance"},{n:"W2",pin:"GPIO23",role:"in front of P1"},{n:"W3",pin:"GPIO27",role:"in front of P2"},
-               {n:"W4",pin:"GPIO15",role:"in front of P3"},{n:"W5",pin:"GPIO2",role:"exit"}];
+const WHITE = [{n:"W1",pin:"5V",role:"entrance"},{n:"W2",pin:"GPIO23",role:"in front of P1"},{n:"W3",pin:"GPIO15",role:"in front of P2"},
+               {n:"W4",pin:"GPIO2",role:"in front of P3"},{n:"W5",pin:"GPIO27",role:"exit"}];
 
 // ---- state (mirrors the ESP32 variables) ----
 let occupied = [false,false,false], reserved = [false,false,false], reservedAt = [0,0,0];
@@ -68,6 +68,7 @@ setInterval(() => {
   const now = performance.now();
   for (let i = 0; i < 3; i++) if (reserved[i] && now - reservedAt[i] >= RESERVE_MS) { reserved[i] = false; if (guideSpot === i) whiteInitial(); log(`P${i+1} reservation expired`); }
   if (resetPending && now >= resetAt) { resetPending = false; whiteInitial(); log("White LEDs reset (all ON)"); }
+  if (guideSpot >= 0) { const st = Math.floor(now / 250) % (guideSpot + 1); for (let i = 0; i < 3; i++) white[i + 1] = i === guideSpot || i === st ? 1 : 0; render(); }   // guide wave toward the spot
   render();
   $("timers").textContent = guideSpot >= 0 ? (resetPending ? `Car parked in P${guideSpot+1} — white LEDs reset in ${((resetAt - now)/1000).toFixed(1)} s`
       : `Guiding to P${guideSpot+1} (blue flashing) — reservation ends in ${((RESERVE_MS - (now - reservedAt[guideSpot]))/1000).toFixed(0)} s`)
